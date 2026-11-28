@@ -1,0 +1,89 @@
+{
+  "breathiness_sources": {
+    "token_value": "src/engines.py L234  [float(note.get('breath',0.0) or 0.0)]*ntok",
+    "feed_value": "src/engines.py L311  np.full((1, mf_exp), npn['breathiness'][0], float32)",
+    "engine_ctor_default": "src/engines.py L170/L176  breathiness=0.0 stored as self.breathiness",
+    "ctor_param_used_in_render": false
+  },
+  "song_breath_fields": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "all_breath_zero": true,
+  "per_note": [
+    {
+      "index": 0,
+      "lyric": "面",
+      "breathiness_unique": [
+        0.0
+      ],
+      "note_breath_field": 0.0,
+      "corr_with_voicing": null
+    },
+    {
+      "index": 1,
+      "lyric": "包",
+      "breathiness_unique": [
+        0.0
+      ],
+      "note_breath_field": 0.0,
+      "corr_with_voicing": null
+    },
+    {
+      "index": 2,
+      "lyric": "会",
+      "breathiness_unique": [
+        0.0
+      ],
+      "note_breath_field": 0.0,
+      "corr_with_voicing": null
+    },
+    {
+      "index": 3,
+      "lyric": "有",
+      "breathiness_unique": [
+        0.0
+      ],
+      "note_breath_field": 0.0,
+      "corr_with_voicing": null
+    },
+    {
+      "index": 4,
+      "lyric": "的",
+      "breathiness_unique": [
+        0.0
+      ],
+      "note_breath_field": 0.0,
+      "corr_with_voicing": null
+    }
+  ],
+  "unique_values_whole_run": [
+    0.0
+  ],
+  "coupling_findings": {
+    "voicing_written_by_breathiness_code": false,
+    "breathiness_written_by_voicing_code": false,
+    "shared_array_or_buffer": false,
+    "shared_loop_or_scaling": false,
+    "self_breathiness_read_in_render": false,
+    "note": "the two channels are built at different lines (L233/L312 voicing vs L234/L311 breathiness) and only meet as separate keys in the same feed dict at L306-L317; no arithmetic combines them"
+  },
+  "grep_hits": {
+    "voicing_lines": [
+      233,
+      312,
+      322,
+      325
+    ],
+    "breathiness_lines": [
+      170,
+      176,
+      234,
+      311
+    ],
+    "overlap": []
+  }
+}

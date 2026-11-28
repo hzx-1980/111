@@ -1,0 +1,138 @@
+{
+  "voicebank": "E:\\svs\\qixuan\\Qixuan_v2.7.0_DiffSinger_OpenUtau",
+  "dsconfig_path": "E:\\svs\\qixuan\\Qixuan_v2.7.0_DiffSinger_OpenUtau\\dsconfig.yaml",
+  "dsconfig_sha256": "94dba50da20964c04224dc351dba16feceeada18a755981f90c3bac315951127",
+  "dsconfig_bytes": 708,
+  "acoustic_dsconfig_kv": {
+    "phonemes": "0101_qixuan_muon1_acoustic.phonemes.json",
+    "languages": "0101_qixuan_muon1_acoustic.languages.json",
+    "use_lang_id": "true",
+    "acoustic": "0101_qixuan_muon1_acoustic.qixuan.onnx",
+    "hidden_size": "384",
+    "vocoder": "pc_nsf_hifigan_44.1k_hop512_128bin_2025.02",
+    "augmentation_args": "",
+    "use_key_shift_embed": "true",
+    "use_speed_embed": "true",
+    "use_energy_embed": "false",
+    "use_breathiness_embed": "true",
+    "use_voicing_embed": "true",
+    "use_tension_embed": "false",
+    "use_continuous_acceleration": "true",
+    "use_variable_depth": "true",
+    "max_depth": "0.6",
+    "sample_rate": "44100",
+    "hop_size": "512",
+    "win_size": "2048",
+    "fft_size": "2048",
+    "num_mel_bins": "128",
+    "mel_fmin": "40",
+    "mel_fmax": "16000",
+    "mel_base": "e",
+    "mel_scale": "slaney"
+  },
+  "sub_models": {
+    "dsdur": {
+      "path": "E:\\svs\\qixuan\\Qixuan_v2.7.0_DiffSinger_OpenUtau\\dsdur\\dsconfig.yaml",
+      "sha256": "29621ac6e7c3f00786ae1c60a4f37e247a5f057760ad8d652e9ef6f93cee49dc",
+      "bytes": 485,
+      "kv": {
+        "phonemes": "0102_qixuan_newdict_dur.phonemes.json",
+        "languages": "0102_qixuan_newdict_dur.languages.json",
+        "use_lang_id": "true",
+        "linguistic": "0102_qixuan_newdict_dur.qixuan.linguistic.onnx",
+        "hidden_size": "256",
+        "predict_dur": "true",
+        "dur": "0102_qixuan_newdict_dur.qixuan.dur.onnx",
+        "variance": "0102_qixuan_newdict_dur.qixuan.variance.onnx",
+        "predict_energy": "false",
+        "predict_breathiness": "true",
+        "predict_voicing": "true",
+        "predict_tension": "false",
+        "use_continuous_acceleration": "true",
+        "sample_rate": "44100",
+        "hop_size": "512"
+      }
+    },
+    "dsvariance": {
+      "path": "E:\\svs\\qixuan\\Qixuan_v2.7.0_DiffSinger_OpenUtau\\dsvariance\\dsconfig.yaml",
+      "sha256": "6bd91504b3aed842e710a8873fead47c16ba41a1ee3744a1d4f5a3a725f30973",
+      "bytes": 452,
+      "kv": {
+        "phonemes": "0102_qixuan_muon1_multivar.phonemes.json",
+        "languages": "0102_qixuan_muon1_multivar.languages.json",
+        "use_lang_id": "true",
+        "linguistic": "0102_qixuan_muon1_multivar.qixuan.linguistic.onnx",
+        "hidden_size": "256",
+        "predict_dur": "false",
+        "variance": "0102_qixuan_muon1_multivar.qixuan.variance.onnx",
+        "predict_energy": "false",
+        "predict_breathiness": "true",
+        "predict_voicing": "true",
+        "predict_tension": "false",
+        "use_continuous_acceleration": "true",
+        "sample_rate": "44100",
+        "hop_size": "512"
+      }
+    },
+    "dspitch": {
+      "path": "E:\\svs\\qixuan\\Qixuan_v2.7.0_DiffSinger_OpenUtau\\dspitch\\dsconfig.yaml",
+      "sha256": "62c3fe37c0729ca7a91bf04ae0fd5f78bdddf3f085e197881fb3c94bba9a27c6",
+      "bytes": 374,
+      "kv": {
+        "phonemes": "0102_qixuan_muon1_pitch.phonemes.json",
+        "languages": "0102_qixuan_muon1_pitch.languages.json",
+        "use_lang_id": "true",
+        "linguistic": "0102_qixuan_muon1_pitch.qixuan.linguistic.onnx",
+        "hidden_size": "256",
+        "predict_dur": "false",
+        "pitch": "0102_qixuan_muon1_pitch.qixuan.pitch.onnx",
+        "use_expr": "true",
+        "use_note_rest": "true",
+        "use_continuous_acceleration": "true",
+        "sample_rate": "44100",
+        "hop_size": "512"
+      }
+    }
+  },
+  "variance_model": {
+    "file": "E:\\svs\\qixuan\\Qixuan_v2.7.0_DiffSinger_OpenUtau\\dsvariance\\0102_qixuan_muon1_multivar.qixuan.variance.onnx",
+    "bytes": 23504232,
+    "predict_voicing": "true",
+    "predict_breathiness": "true",
+    "hidden_size": "256",
+    "gap": "acoustic wants hidden_size=384; dsvariance/linguistic output 256 -> variance outputs curves only, and the code never opens this model"
+  },
+  "phoneme_type_field": {
+    "source": "E:/svs/.../dsvariance/dsdict.yaml 'symbol -> type'",
+    "distinct_values": [
+      "fricative",
+      "liquid",
+      "vowel"
+    ],
+    "zh_symbols_checked": 63,
+    "zh_m_n_ng_are_typed": {
+      "zh/m": "fricative",
+      "zh/n": "fricative",
+      "zh/ng": null
+    },
+    "rule_vs_vb_type_mismatches": [
+      {
+        "symbol": "zh/w",
+        "vb_type": "fricative",
+        "project_voicing": 1.0
+      },
+      {
+        "symbol": "zh/y",
+        "vb_type": "fricative",
+        "project_voicing": 1.0
+      },
+      {
+        "symbol": "zh/y0",
+        "vb_type": "fricative",
+        "project_voicing": 1.0
+      }
+    ],
+    "mismatch_count": 3,
+    "interpretation": "the voicebank's own phoneme taxonomy has no nasal/sonorant class (only vowel/fricative/liquid), so 0.55 is a project-local invention that has no counterpart in the voicebank"
+  }
+}

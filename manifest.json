@@ -1,57 +1,25 @@
 {
  "project_name": "SVS-Agent（AI 自主歌声合成实验）",
- "generated_at": "2026-11-28T17:09:09",
- "archive_version": "stage3-step5a-r2",
- "current_stage": "当前项目进度：Stage3 Step5-A-R2 离线核验完成（下一步：尚无获批的新渲染实验）",
- "note": "扁平结构版本。含 Step5-A / Step5-A-R / Step5-A-R2 全部产物与试听音频（原始渲染与 A/B 归一化副本已区分）。每文件附 sha256；manifest.json 自身不计算 sha256（避免递归）。",
- "sha256_policy": "每个被登记文件一项；manifest.json 自身无 sha256 字段（既有惯例）",
+ "generated_at": "2026-11-28T19:09:04",
+ "archive_version": "stage3-step5b0",
+ "note": "扁平结构版本。含 Stage5-B0 Voicing 可行性研究（判定 C 证据不足）。每文件附 sha256。",
  "entrypoints": {
   "ai_context": "AI_CONTEXT.md",
   "index": "index.html",
-  "readme": "README.md",
   "overview": "project_overview.md",
-  "timeline": "timeline.md",
-  "manifest": "manifest.json",
-  "stage3_step5a_r2_report": "stage3_step5a_r2_offline_verification_report.md",
-  "stage3_step5a_r2_ab_json": "stage3_step5a_r2_ab_identity_alignment.json"
+  "timeline": "timeline.md"
  },
- "audio_policy": {
-  "nature": "audio files are separate binary artifacts, uploaded byte-for-byte (no transcode/normalize/requantize)",
-  "ai_has_listened": false,
-  "listening_source": "user only; user's words for Step5-A-R: 「没啥改变」",
-  "ab_same_batch": false,
-  "ab_note": "A from Stage3-Step2 batch, B from Step5-A-R batch; RMS difference 0.00001 dB and envelope best lag 0 ms, but this cannot prove the only generation difference is vibrato",
-  "included": [
-   "stage3_step5a_r_A_baseline_2notes.wav",
-   "stage3_step5a_r_B_vibrato_2notes.wav",
-   "stage3_step5a_r_ORIGINAL_render_-6.34dBFS.wav"
-  ]
- },
- "file_count": 99,
- "file_count_note": "file_count 含 manifest.json 自身（它与被登记文件一起构成镜像），但 manifest.json 不在 files 数组中",
  "files": [
-  {
-   "filename": ".nojekyll",
-   "path": ".nojekyll",
-   "type": "bin",
-   "stage": "earlier",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "important": false,
-   "readable": true,
-   "size_bytes": 0,
-   "content_url": ""
-  },
   {
    "filename": "AI_CONTEXT.md",
    "path": "AI_CONTEXT.md",
    "type": "md",
    "stage": "earlier",
-   "sha256": "455a234e00d2cc0d8d528b06c8c636803583ebd5933346079f68a26391aefcf8",
+   "sha256": "27d69f9af4fce65494671c005f3aaf60fb8a96f5cef525a87ca73fffba83f36b",
    "important": true,
    "readable": true,
-   "size_bytes": 18933,
-   "content_url": "",
-   "description": "AI 首先阅读的上下文汇总（当前进度：Stage3 Step5-A-R2 离线核验完成）"
+   "size_bytes": 19473,
+   "content_url": ""
   },
   {
    "filename": "PUBLISH.md",
@@ -70,11 +38,10 @@
    "type": "md",
    "stage": "earlier",
    "sha256": "b76855eaaba0a6a2baddbce810185d50db15c7f5dfcc0978d0ae3db63858adb2",
-   "important": true,
+   "important": false,
    "readable": true,
    "size_bytes": 4419,
-   "content_url": "",
-   "description": "资料库说明与 Step5-A-R2 阅读入口"
+   "content_url": ""
   },
   {
    "filename": "audio_diagnosis.md",
@@ -627,18 +594,6 @@
    "content_url": ""
   },
   {
-   "filename": "index.html",
-   "path": "index.html",
-   "type": "html",
-   "stage": "earlier",
-   "sha256": "c706a3854d580f40c0bd11f9415e19c913562a98d7f043f8d8e3b5af2901399a",
-   "important": true,
-   "readable": true,
-   "size_bytes": 15990,
-   "content_url": "",
-   "description": "网页导航（本页）"
-  },
-  {
    "filename": "project_overview.md",
    "path": "project_overview.md",
    "type": "md",
@@ -889,8 +844,7 @@
    "important": false,
    "readable": true,
    "size_bytes": 3848,
-   "content_url": "",
-   "description": "A/B 身份、等响度、时间对齐；含 Step2 源文件路径纠正字段"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r2_ab_identity_alignment_PATH_CORRECTION.md",
@@ -898,11 +852,10 @@
    "type": "md",
    "stage": "stage3-step5a-r2",
    "sha256": "66106a936d742d4977db37e0b61690918305c21086d154af3723af50da2f7628",
-   "important": true,
+   "important": false,
    "readable": true,
    "size_bytes": 4407,
-   "content_url": "",
-   "description": "A/B JSON 中 Step2 源文件路径的纠正说明"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r2_input_f0_recompute.json",
@@ -913,8 +866,7 @@
    "important": false,
    "readable": true,
    "size_bytes": 16464,
-   "content_url": "",
-   "description": "输入 F0 离线复算（稳态 14.995 / 14.997 cents）"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r2_library_readonly_check.json",
@@ -925,8 +877,7 @@
    "important": false,
    "readable": true,
    "size_bytes": 4026,
-   "content_url": "",
-   "description": "资料库只读核查结果"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r2_offline_verification_report.md",
@@ -937,8 +888,7 @@
    "important": true,
    "readable": true,
    "size_bytes": 34664,
-   "content_url": "",
-   "description": "Step5-A-R2 颤音输出离线核验报告（零渲染）"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r2_output_f0_tracking.json",
@@ -949,8 +899,7 @@
    "important": false,
    "readable": true,
    "size_bytes": 57217,
-   "content_url": "",
-   "description": "输出 WAV 音高追踪与 5.5 Hz 拟合（10.17 / 12.75 cents）"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r2_wav_metadata.json",
@@ -961,8 +910,7 @@
    "important": false,
    "readable": true,
    "size_bytes": 19958,
-   "content_url": "",
-   "description": "A/B 与原始渲染 WAV 的元数据与 SHA256"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r_A_baseline_2notes.wav",
@@ -970,11 +918,10 @@
    "type": "wav",
    "stage": "stage3-step5a-r",
    "sha256": "bce9db02e1e7c68c3931b870bad00c17df366f6d5fd7981533185ee50d661196",
-   "important": true,
+   "important": false,
    "readable": true,
    "size_bytes": 133164,
-   "content_url": "",
-   "description": "A 基线（无颤音，来自 Step2 批次；RMS −19.17 dBFS）"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r_B_vibrato_2notes.wav",
@@ -982,11 +929,10 @@
    "type": "wav",
    "stage": "stage3-step5a-r",
    "sha256": "a67f29734e44de520413dec0a3331c84ddb9d91c96bca34b8cabba5638713133",
-   "important": true,
+   "important": false,
    "readable": true,
    "size_bytes": 133164,
-   "content_url": "",
-   "description": "B 实验（有颤音，来自 Step5-A-R 批次；RMS −19.17 dBFS）"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r_ORIGINAL_render_-6.34dBFS.wav",
@@ -997,8 +943,7 @@
    "important": false,
    "readable": true,
    "size_bytes": 133164,
-   "content_url": "",
-   "description": "未归一化的原始渲染（−6.34 dBFS）"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_r_README.md",
@@ -1050,11 +995,10 @@
    "type": "md",
    "stage": "stage3-step5a-r",
    "sha256": "02ee14238fae3a550a17fcdf76f5303bfc92c882003d154ee9efe11b8eea7858",
-   "important": true,
+   "important": false,
    "readable": true,
    "size_bytes": 20860,
-   "content_url": "",
-   "description": "Step5-A-R 2 音符短渲染报告（1.5093 s / 48.96 s / −1.00 dBFS）"
+   "content_url": ""
   },
   {
    "filename": "stage3_step5a_render_log.json",
@@ -1084,11 +1028,98 @@
    "type": "md",
    "stage": "stage3-step5a",
    "sha256": "c21834625efba1640a92c747840e232fa70bfb5855c14616d8c63a484ab738e2",
-   "important": true,
+   "important": false,
    "readable": true,
    "size_bytes": 10310,
-   "content_url": "",
-   "description": "Step5-A 颤音实验报告（渲染超时失败，无音频）"
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_README.md",
+   "path": "stage3_step5b0_README.md",
+   "type": "md",
+   "stage": "stage3-step5b0",
+   "sha256": "fdae23632c0a9ca551877c6aac5243bb7709db7584ef52b3f4ae85a43248d7a7",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2890,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_breathiness_vs_voicing_static.json",
+   "path": "stage3_step5b0_breathiness_vs_voicing_static.json",
+   "type": "json",
+   "stage": "stage3-step5b0",
+   "sha256": "e3fa330b43cca3402f37c4b5e376ba21e360f352f458dde03f06839d9a399538",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2088,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_f0_vs_voicing_static.json",
+   "path": "stage3_step5b0_f0_vs_voicing_static.json",
+   "type": "json",
+   "stage": "stage3-step5b0",
+   "sha256": "878e69c39c7c3624b9b2e394de8ee027285466e5e4eb9029e53d180b76cd22a0",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2666,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_model_config_static.json",
+   "path": "stage3_step5b0_model_config_static.json",
+   "type": "json",
+   "stage": "stage3-step5b0",
+   "sha256": "8f7a1875cc8499a1450c1eae03c3eb5c76caf6dc5b6e814886b4f68b5bc60f87",
+   "important": false,
+   "readable": true,
+   "size_bytes": 5160,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_source_provenance.json",
+   "path": "stage3_step5b0_source_provenance.json",
+   "type": "json",
+   "stage": "stage3-step5b0",
+   "sha256": "6f8080b2390d10588c8be81c22dfa306fd21b86b1a5192732f0d1161d676e31d",
+   "important": false,
+   "readable": true,
+   "size_bytes": 658,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_static_summary.json",
+   "path": "stage3_step5b0_static_summary.json",
+   "type": "json",
+   "stage": "stage3-step5b0",
+   "sha256": "e5b4ebab93da6cf261aaa03b23b9d119c77601fe5deba722726076a8e3cacc59",
+   "important": false,
+   "readable": true,
+   "size_bytes": 970,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_voicing_curves_static.json",
+   "path": "stage3_step5b0_voicing_curves_static.json",
+   "type": "json",
+   "stage": "stage3-step5b0",
+   "sha256": "c00988520aad99e77410703cb6a47e746b7ce579763b954db64d95ddbdd9a9a2",
+   "important": false,
+   "readable": true,
+   "size_bytes": 23452,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step5b0_voicing_smoothing_feasibility_report.md",
+   "path": "stage3_step5b0_voicing_smoothing_feasibility_report.md",
+   "type": "md",
+   "stage": "stage3-step5b0",
+   "sha256": "70000bf9df992160f80ec38c8326f0d8b4bc6b93a2888199819c7ece7acab950",
+   "important": true,
+   "readable": true,
+   "size_bytes": 24311,
+   "content_url": ""
   },
   {
    "filename": "timeline.md",
@@ -1096,11 +1127,10 @@
    "type": "md",
    "stage": "earlier",
    "sha256": "703fc7e8c04aa19824a709ce2cf313ce06c8f39498a3d71913fdecbe034b0f4b",
-   "important": true,
+   "important": false,
    "readable": true,
    "size_bytes": 7993,
-   "content_url": "",
-   "description": "发展时间线（含 Step5-A / 5A-R / 5A-R2 三段）"
+   "content_url": ""
   },
   {
    "filename": "报告.md",

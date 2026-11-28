@@ -1,0 +1,93 @@
+{
+  "f0_sources": {
+    "feed_f0": "src/engines.py L310  np.full((1, mf_exp), hz, float32)",
+    "hz": "src/engines.py L218-L219  hz = 440*2**((midi-69)/12); f0 = [hz]*ntok",
+    "vocoder_f0_seg": "src/engines.py L332-L337  np.full(keep, hz); zeroed only when sil = keep - keep_full > 0",
+    "dead_code": "src/engines.py L143-L157 _f0_from_notes() is never called"
+  },
+  "sil_branch_ever_triggers_in_this_run": null,
+  "per_note": [
+    {
+      "index": 0,
+      "lyric": "面",
+      "unvoiced_frames(v==0)": 0,
+      "f0_hz_on_unvoiced_frames_unique": [],
+      "f0_hz_on_voiced_frames_unique": [
+        391.99542236328125
+      ],
+      "f0_is_constant_across_whole_note": true,
+      "f0_equals_note_hz_everywhere": false,
+      "f0_zero_frames": 0,
+      "v_min": 0.550000011920929,
+      "v_max": 1.0
+    },
+    {
+      "index": 1,
+      "lyric": "包",
+      "unvoiced_frames(v==0)": 5,
+      "f0_hz_on_unvoiced_frames_unique": [
+        329.6275634765625
+      ],
+      "f0_hz_on_voiced_frames_unique": [
+        329.6275634765625
+      ],
+      "f0_is_constant_across_whole_note": true,
+      "f0_equals_note_hz_everywhere": false,
+      "f0_zero_frames": 0,
+      "v_min": 0.0,
+      "v_max": 1.0
+    },
+    {
+      "index": 2,
+      "lyric": "会",
+      "unvoiced_frames(v==0)": 5,
+      "f0_hz_on_unvoiced_frames_unique": [
+        293.6647644042969
+      ],
+      "f0_hz_on_voiced_frames_unique": [
+        293.6647644042969
+      ],
+      "f0_is_constant_across_whole_note": true,
+      "f0_equals_note_hz_everywhere": false,
+      "f0_zero_frames": 0,
+      "v_min": 0.0,
+      "v_max": 1.0
+    },
+    {
+      "index": 3,
+      "lyric": "有",
+      "unvoiced_frames(v==0)": 0,
+      "f0_hz_on_unvoiced_frames_unique": [],
+      "f0_hz_on_voiced_frames_unique": [
+        261.6255798339844
+      ],
+      "f0_is_constant_across_whole_note": true,
+      "f0_equals_note_hz_everywhere": false,
+      "f0_zero_frames": 0,
+      "v_min": 1.0,
+      "v_max": 1.0
+    },
+    {
+      "index": 4,
+      "lyric": "的",
+      "unvoiced_frames(v==0)": 5,
+      "f0_hz_on_unvoiced_frames_unique": [
+        293.6647644042969
+      ],
+      "f0_hz_on_voiced_frames_unique": [
+        293.6647644042969
+      ],
+      "f0_is_constant_across_whole_note": true,
+      "f0_equals_note_hz_everywhere": false,
+      "f0_zero_frames": 0,
+      "v_min": 0.0,
+      "v_max": 1.0
+    }
+  ],
+  "summary": {
+    "unvoiced_frames_all_notes": 15,
+    "frames_with_f0_zero_in_plan": 0,
+    "any_unvoiced_frame_with_nonzero_f0": true,
+    "f0_constant_per_note_all_notes": true
+  }
+}

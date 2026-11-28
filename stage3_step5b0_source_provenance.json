@@ -1,0 +1,18 @@
+{
+  "path": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\src\\engines.py",
+  "sha256": "072839f2db4f6ee7002337e058a3d42f255b5d550f6276b2cf4cb79dbe5f8f84",
+  "sha256_matches_expected": true,
+  "bytes": 29772,
+  "lines_crlf_split": 555,
+  "crlf_count": 554,
+  "bare_lf_count": 0,
+  "note": "554 lines by Get-Content; split on CRLF yields 555 parts because the file ends with a trailing CRLF",
+  "session_created": false,
+  "onnx_imported": false,
+  "model_paths_referenced": {
+    "ACOUSTIC_exists": true,
+    "VOCODER_is_file": false,
+    "ACOUSTIC_bytes": 279965524,
+    "note": "existence check only (stat), file contents never read"
+  }
+}

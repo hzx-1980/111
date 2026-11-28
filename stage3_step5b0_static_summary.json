@@ -1,0 +1,35 @@
+{
+  "script": "diag_voicing_static.py",
+  "fps": 86.1328125,
+  "total_frames": 325,
+  "duration_sec": 3.773,
+  "missing_lyrics": [],
+  "voicing_values": [
+    0.0,
+    0.550000011920929,
+    1.0
+  ],
+  "frames_per_note": [
+    65,
+    65,
+    65,
+    65,
+    65
+  ],
+  "max_abs_interframe_delta": 1.0,
+  "voicing_is_interpolated": false,
+  "unvoiced_frames_total": 15,
+  "breathiness_unique": [
+    0.0
+  ],
+  "crosstalk_between_voicing_and_breathiness": {
+    "voicing_written_by_breathiness_code": false,
+    "breathiness_written_by_voicing_code": false,
+    "shared_array_or_buffer": false,
+    "shared_loop_or_scaling": false,
+    "self_breathiness_read_in_render": false,
+    "note": "the two channels are built at different lines (L233/L312 voicing vs L234/L311 breathiness) and only meet as separate keys in the same feed dict at L306-L317; no arithmetic combines them"
+  },
+  "session_created": false,
+  "onnx_imported": false
+}
