@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "target": "C4(60)",
+      "freq": 261.63,
+      "ac_hz": 261.8,
+      "ac_cents": 1.15,
+      "ac_detected": 1.0,
+      "yin_hz": 261.64,
+      "yin_cents": 0.04,
+      "yin_detected": 1.0
+    },
+    {
+      "target": "D4(62)",
+      "freq": 293.66,
+      "ac_hz": 293.81,
+      "ac_cents": 0.91,
+      "ac_detected": 1.0,
+      "yin_hz": 293.67,
+      "yin_cents": 0.05,
+      "yin_detected": 1.0
+    },
+    {
+      "target": "E4(64)",
+      "freq": 329.63,
+      "ac_hz": 329.77,
+      "ac_cents": 0.72,
+      "ac_detected": 1.0,
+      "yin_hz": 329.64,
+      "yin_cents": 0.06,
+      "yin_detected": 1.0
+    },
+    {
+      "target": "G4(67)",
+      "freq": 392.0,
+      "ac_hz": 392.12,
+      "ac_cents": 0.53,
+      "ac_detected": 1.0,
+      "yin_hz": 392.01,
+      "yin_cents": 0.04,
+      "yin_detected": 1.0
+    },
+    {
+      "target": "A4(69)",
+      "freq": 440.0,
+      "ac_hz": 440.1,
+      "ac_cents": 0.41,
+      "ac_detected": 1.0,
+      "yin_hz": 440.02,
+      "yin_cents": 0.09,
+      "yin_detected": 1.0
+    },
+    {
+      "target": "C5(72)",
+      "freq": 523.25,
+      "ac_hz": 523.34,
+      "ac_cents": 0.31,
+      "ac_detected": 1.0,
+      "yin_hz": 523.29,
+      "yin_cents": 0.14,
+      "yin_detected": 1.0
+    }
+  ],
+  "max_abs_ac_cents": 1.15,
+  "max_abs_yin_cents": 0.14,
+  "min_ac_detected": 1.0,
+  "clip_detector_ok": true
+}

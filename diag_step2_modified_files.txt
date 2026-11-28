@@ -1,0 +1,76 @@
+# Stage 3 第二步 —— 修改文件清单（modified_files.txt）
+
+本阶段**只修改了 1 个项目源码文件**，另有若干仅新增、未改动历史文件的产物。
+
+## 一、被修改的项目源码（唯一）
+
+| 项 | 值 |
+|---|---|
+| 路径 | `C:\Users\730\.dsh\dsh_orb\svs-research\src\engines.py` |
+| 修改前 SHA256(前32) | `4313A9F85C3AA719842194E69095D2CE`，24190 B，489 行 |
+| 修改后 SHA256(前32) | `072839F2DB4F6EE7002337E058A3D42F`，29772 B，554 行 |
+| 备份位置 | `stage3\stage3_step2_backup_2\src\engines.py`（修改前的逐字节副本） |
+
+### 1) P0-1 输出电平管理 —— `_write_wav()`
+
+- 修改前：`if peak > 0.999: wav = wav / peak * 0.999`；不处理 DC；`pcm16 = (pcm*32767).astype("<i2")`。
+- 修改后：
+  - `PEAK_CEILING_DBFS = -1.0` → `PEAK_CEILING = 10**(-1/20) = 0.891251`；
+  - **先**减去整体 DC（一次），**再**仅在"去 DC 后峰值 > 0.8913"时做**一次**线性缩放，未超限时 gain 保持 1.0（**不做任何放大**）；
+  - `np.all(np.isfinite(wav))` 检查，含 NaN/Inf 直接抛错拒写；
+  - 不压缩、不限幅、不加高通、不改采样率、不做 RMS 硬归一；
+  - 返回值中新增 `dcRemoved / peakDcRemoved / ceiling / gain / rescaled`，渲染报告里新增 `level` 字段（含 `gainDb`）。
+- 差异说明：旧代码的 `peak > 0.999` 分支只在"已经满刻度"时触发并把音频顶到 0.999；新代码在同一分支上执行的是"去 DC + 限到 −1 dBFS"，两者是**同一条规则链**，不是两轮归一。
+
+### 2) P0-2 音符交界交叉淡化（原来算了不用）
+
+- 修改前（旧 335–348 行附近）：循环内 `xf = 0.015`、`xf_f = min(round(xf*fps), slot//3, mel_len//3)` 算完后**从未被读取**，拼接一律 `mel_all[start:end] = mel_n` 硬覆盖。
+- 修改后：
+  - `xf_f = max(1, int(round(xf*fps)))` 按 **hop 实际帧率**换算：15 ms × 86.1328 fps = 1.29 → **1 帧 = 11.61 ms**（不是把 15 当帧数）；
+  - 记录上一音符的"逻辑占位终点帧" `prev_end_slot = start + slot` 与模型实产长度 `prev_mel_len`；
+  - **只有在帧级上真的重叠**（`start < prev_end_slot` 且旧音符长度 ≥ `xf_f+1`）时，对重叠区前 `n_overlap = min(start+xf_f, prev_end_slot, end) - start` 帧做**升余弦（0.5−0.5cos）**交叉：`old*(1−w) + new*w`；
+  - **f0 不做数值平均**：前半帧（`n_overlap<2` 时为第 1 帧）保留旧音符音高、后半帧用新音符音高；
+  - 不重叠的帧仍然硬覆盖；**无有效重叠时不伪造混合**；
+  - 渲染报告新增 `crossfade` 字段（`xfFramesTarget / xfMsTarget / applied[] / appliedCount / hardJointCount`），每个音符记录 `startFrame / prevEndFrameSlot / slotGapFrames / xfFrames`，`debug_dump` 时导出每音符 mel 的 `.npy` 以便离线核对。
+- 本曲实测结果：**4 个交界中只有 2 个具备帧级重叠**（1.50 s、3.00 s 各 1 帧，权重各 0.5）；0.75 s 与 2.25 s 是 `round()` 造成的**帧级平接（gap=0）**，没有可混合的数据，保持硬接——这是原代码就存在的时间轴事实，本阶段**没有伪造重叠**。
+
+### 3) P1 时间轴 / 尾部裁切
+
+- 修改前：`total_frames = int(round(end_sec*fps)) + 1`；`ncut = int(round(end_sec*fps))`。
+- 修改后：两处都改为 `int(np.ceil(end_sec*fps - 1e-6))`（取整方向由舍入改为向上）。
+- **审计结论（必须先读）**：对本曲 `end_sec=3.75`，`round → 323`、`ceil → 323`，**两者相同**；修正前后都是 323 帧 = 165376 样本 = 3.75002 s。也就是说第一步报告推测的"末尾被截掉 1024 样本"在本曲上**不成立**（`3.75*86.1328 = 322.998` 恰好略小于 323）。本次修改只是消除"正好在 .5 帧附近会少 1 帧"的潜在风险，**不是**对已消失问题的修复。渲染报告新增 `timeline` 字段（mel 帧数 / f0 帧数 / hop / 声码器输出样本 / WAV 样本 / round 与 ceil 的两个值），可直接核对。
+- 未做：没有为了让尾部"听起来完整"而添加任何静音或延长。
+
+## 二、新增（未改动任何历史文件）
+
+| 文件 | 作用 |
+|---|---|
+| `stage3\step2\render_once.py` | 唯一一次受控渲染的驱动（steps=20，逐音符内存检查 <350 MB 中止，写 render_log.txt） |
+| `stage3\step2\step2_analysis.py` | 轻量验证工具（A 电平 / B 交界 / C 音高 / D 频谱），纯 numpy |
+| `stage3\step2\f0_validate.py` | P2 音高异常帧**只验证**（不改算法） |
+| `stage3\step2\check_xf_applied.py` | 用导出的 mel `.npy` 离线核对"淡化是否真的进入拼接" |
+| `stage3\step2\render_log.txt` | 渲染全过程日志（逐音符时间戳、内存、边界帧、淡化记录） |
+| `stage3\step2\render_once\render_summary.json` | 渲染报告原始 JSON |
+| `stage3\step2\render_once\s3s2_fixed_steps20_5notes.wav` | **本次渲染的修复后音频（供试听）** |
+| `stage3\step2\render_once\s3s2_fixed_steps20_5notes_mel_n1..5.npy` | 每音符 mel 导出（65×128 float32，共 167 KB），仅用于证明淡化生效 |
+| `stage3\step2\before_after_metrics.json` | 修复前 / 修复后 A–D 全部指标 |
+| `stage3\step2\f0_validation.json` | 音高验证 |
+| `stage3\step2\xf_applied_check.json` | 淡化生效性离线核对 |
+| `stage3\step2\analysis_baseline_selftest.json` | 分析工具在 baseline 上的自检（复现第一步数字） |
+| `stage3\step2\p01_offline_result.json`、`p01_offline_from_steps40.wav` | P0-1 离线等价性验证（对 baseline 施加同一套电平规则） |
+| `stage3\step2\step2_report.md`、`rollback_instructions.md` | 本阶段报告与回滚说明 |
+
+## 三、备份
+
+- `stage3\stage3_step2_backup\` —— **已存在**（上一轮/第一步创建），按规则**未覆盖、未改动**。
+- `stage3\stage3_step2_backup_2\` —— 本阶段新建（唯一目录名），包含：
+  - `src\`：`engines.py`（修改前，24190 B）、`run_stage2_test.py`、`audio_metrics.py`、`phonemize.py`、`song.json`
+  - `stage3\`：`audio_diagnosis.md`、`audit_steps40/8/soft.json`、`deep_steps40.json`、`deep_dive.py`、`hypotheses*`、`wav_audit.py`、`loudness_test.py`、`check_vocoder.py`、`perframe.txt`、`hypo_out.txt`、`loudness_out.txt`、`vocoder_io.json`
+  - 全部 19 个文件已逐字节读取校验可读。
+
+## 四、未触碰
+
+- `E:\svs` 下任何文件（只读：模型、词典、phonemes/languages json）。
+- `out\*.wav`（4 个基准/历史音频）与 `stage3\*.wav`（3 个候选）——SHA256 前16位与第一步清单 `baseline_wav_manifest.json` 完全一致。
+- `audio_diagnosis.md`、`报告.md`、`阶段2报告.md`、`stage3\SVS-Agent_Stage3_Review.zip`、`stage3\review_package\` 全部未改动。
+- 未安装/卸载/升级任何包；未下载任何文件；未联网；未训练模型；未换声线或声码器。

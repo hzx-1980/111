@@ -1,0 +1,24 @@
+[00:33:55] === Stage3 step2 受控渲染开始（唯一一次）=== {"pid": 15216, "python": "3.13.12", "numpy": "2.5.5"}
+[00:33:55] 内存(开始) {"loadPct": 83, "availMB": 1350, "totalMB": 8170}
+[00:33:55] 歌曲 {"file": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\src\\song.json", "notes": 5, "endSec": 3.75, "steps": 20, "depth": 0.6, "threads": 3, "sampleRate": 44100, "hop": 512}
+[00:33:55] 引擎 {"engine": "diffsinger-onnx", "available": true, "reason": "steps=20 depth=0.6 threads=3"}
+[00:34:04] 模型加载完成 {"loadSec": 8.87, "loadPct": 87, "availMB": 985, "totalMB": 8170}
+[00:34:06] 静态规划 {"totalFrames": 325, "durationSec": 3.773, "missing": [], "estAcousticSec": 66.1, "estVocoderSec": 23.1}
+[00:34:27] 音符 1/5 {"lyric": "面", "midi": 67, "melFrames": 65, "keepFull": 65, "startFrame": 0, "slotGapFrames": null, "xfFrames": 0, "acousticSec": 20.46, "availMB": 875, "loadPct": 89}
+[00:34:42] 音符 2/5 {"lyric": "包", "midi": 64, "melFrames": 65, "keepFull": 65, "startFrame": 65, "slotGapFrames": 0, "xfFrames": 0, "acousticSec": 15.61, "availMB": 1013, "loadPct": 87}
+[00:35:00] 音符 3/5 {"lyric": "会", "midi": 62, "melFrames": 65, "keepFull": 65, "startFrame": 129, "slotGapFrames": -1, "xfFrames": 1, "acousticSec": 17.7, "availMB": 982, "loadPct": 87}
+[00:35:16] 音符 4/5 {"lyric": "有", "midi": 60, "melFrames": 65, "keepFull": 65, "startFrame": 194, "slotGapFrames": 0, "xfFrames": 0, "acousticSec": 16.33, "availMB": 1033, "loadPct": 87}
+[00:35:33] 音符 5/5 {"lyric": "的", "midi": 62, "melFrames": 65, "keepFull": 65, "startFrame": 258, "slotGapFrames": -1, "xfFrames": 1, "acousticSec": 16.46, "availMB": 1040, "loadPct": 87}
+[00:35:58] 渲染返回 {"ok": true, "renderSec": 111.42, "error": null, "wavPath": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes.wav"}
+[00:35:58] 时间轴审计 {"fps": 86.1328, "hop": 512, "sampleRate": 44100, "endSec": 3.75, "totalFramesBefore": 324, "melFrames": 323, "f0Frames": 323, "framesFromEndSec_round": 323, "framesFromEndSec_ceil": 323, "vocoderSamples": 165376, "melFramesTimesHop": 165376, "wavSamples": 165376, "vocoderMinusMelHop": 0}
+[00:35:58] 电平 {"peakPreNorm": 0.9999957084655762, "dcRemoved": -0.013294709846377373, "peakDcRemoved": 1.0132904052734375, "ceiling": 0.8912509381337456, "gain": 0.8795612131482096, "rescaled": true, "gainDb": -1.115}
+[00:35:58] 交叉淡化 {"enabled": true, "xfFramesTarget": 1, "xfMsTarget": 15.0, "appliedCount": 2, "hardJointCount": 2}
+[00:35:58]   淡化交界 {"note": 3, "boundarySec": 1.5, "xfFrames": 1, "xfMs": 11.61, "prevEndFrame": 130, "newStartFrame": 129, "mixFrom_frame": 129, "mixTo_frame": 129, "mixFrom_sec": 1.4977, "mixTo_sec": 1.4977, "oldNote": 2, "ramp": "raised-cosine-0.5-0.5cos"}
+[00:35:58]   淡化交界 {"note": 5, "boundarySec": 3.0, "xfFrames": 1, "xfMs": 11.61, "prevEndFrame": 259, "newStartFrame": 258, "mixFrom_frame": 258, "mixTo_frame": 258, "mixFrom_sec": 2.9954, "mixTo_sec": 2.9954, "oldNote": 4, "ramp": "raised-cosine-0.5-0.5cos"}
+[00:35:58]   音符记录 {"note": 1, "lyric": "面", "midi": 67, "t0": 0.0, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 0, "startFrameCeil": 0, "endFrame": 65, "prevEndFrameSlot": null, "slotGapFrames": null, "xfFrames": 0, "acousticSec": 20.46}
+[00:35:58]   音符记录 {"note": 2, "lyric": "包", "midi": 64, "t0": 0.75, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 65, "startFrameCeil": 65, "endFrame": 130, "prevEndFrameSlot": 65, "slotGapFrames": 0, "xfFrames": 0, "acousticSec": 15.61}
+[00:35:58]   音符记录 {"note": 3, "lyric": "会", "midi": 62, "t0": 1.5, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 129, "startFrameCeil": 130, "endFrame": 194, "prevEndFrameSlot": 130, "slotGapFrames": -1, "xfFrames": 1, "acousticSec": 17.7}
+[00:35:58]   音符记录 {"note": 4, "lyric": "有", "midi": 60, "t0": 2.25, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 194, "startFrameCeil": 194, "endFrame": 259, "prevEndFrameSlot": 194, "slotGapFrames": 0, "xfFrames": 0, "acousticSec": 16.33}
+[00:35:58]   音符记录 {"note": 5, "lyric": "的", "midi": 62, "t0": 3.0, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 258, "startFrameCeil": 259, "endFrame": 323, "prevEndFrameSlot": 259, "slotGapFrames": -1, "xfFrames": 1, "acousticSec": 16.46}
+[00:35:58] 耗时 {"acousticSec": 86.62, "vocoderSec": 24.8, "totalSec": 111.42, "realTimeFactor": 29.71}
+[00:35:58] 内存(结束) {"loadPct": 87, "availMB": 1032, "totalMB": 8170}

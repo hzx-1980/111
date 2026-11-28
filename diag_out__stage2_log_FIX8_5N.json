@@ -1,0 +1,287 @@
+{
+  "startedAt": "2026-11-27 22:51:58",
+  "steps": 8,
+  "timeoutSec": 280.0,
+  "threads": 3,
+  "notes": 5,
+  "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_FIX8_5N.wav",
+  "mem": [
+    {
+      "t": 0.0,
+      "loadPct": 77,
+      "availMB": 1859
+    },
+    {
+      "t": 7.9,
+      "loadPct": 81,
+      "availMB": 1477
+    },
+    {
+      "t": 67.8,
+      "loadPct": 82,
+      "availMB": 1441
+    }
+  ],
+  "loadSec": 7.88,
+  "renderSec": 59.88,
+  "ok": true,
+  "error": null,
+  "report": {
+    "engine": "diffsinger-onnx",
+    "steps": 8,
+    "depth": 0.6,
+    "layout": "per-note (T==F)",
+    "frames": 323,
+    "audioSec": 3.75,
+    "acousticSec": 34.15,
+    "vocoderSec": 23.63,
+    "totalSec": 57.78,
+    "realTimeFactor": 15.41,
+    "notes": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "t0": 0.0,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 6.66
+      },
+      {
+        "note": 2,
+        "lyric": "包",
+        "midi": 64,
+        "t0": 0.75,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 5.86
+      },
+      {
+        "note": 3,
+        "lyric": "会",
+        "midi": 62,
+        "t0": 1.5,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 6.61
+      },
+      {
+        "note": 4,
+        "lyric": "有",
+        "midi": 60,
+        "t0": 2.25,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 6.28
+      },
+      {
+        "note": 5,
+        "lyric": "的",
+        "midi": 62,
+        "t0": 3.0,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 7.57
+      }
+    ],
+    "plan": {
+      "missing": [],
+      "fps": 86.1328125,
+      "totalFrames": 325,
+      "durationSec": 3.773,
+      "estAcousticSec": 26.4,
+      "estVocoderSec": 23.1
+    },
+    "peakPreNorm": 0.9999988079071045
+  },
+  "noteTimings": [
+    {
+      "note": 1,
+      "lyric": "面",
+      "midi": 67,
+      "t0": 0.0,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 6.66,
+      "t": 17.8,
+      "loadPct": 82,
+      "availMB": 1458
+    },
+    {
+      "note": 2,
+      "lyric": "包",
+      "midi": 64,
+      "t0": 0.75,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 5.86,
+      "t": 23.7,
+      "loadPct": 82,
+      "availMB": 1453
+    },
+    {
+      "note": 3,
+      "lyric": "会",
+      "midi": 62,
+      "t0": 1.5,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 6.61,
+      "t": 30.3,
+      "loadPct": 82,
+      "availMB": 1422
+    },
+    {
+      "note": 4,
+      "lyric": "有",
+      "midi": 60,
+      "t0": 2.25,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 6.28,
+      "t": 36.6,
+      "loadPct": 82,
+      "availMB": 1450
+    },
+    {
+      "note": 5,
+      "lyric": "的",
+      "midi": 62,
+      "t0": 3.0,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 7.57,
+      "t": 44.1,
+      "loadPct": 82,
+      "availMB": 1433
+    }
+  ],
+  "metrics": {
+    "file": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_FIX8_5N.wav",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitDepth": 16,
+    "samples": 165376,
+    "durationSec": 3.75,
+    "peak": 0.998962,
+    "peakDbFS": -0.01,
+    "rms": 0.518477,
+    "rmsDbFS": -5.71,
+    "crestDb": 5.7,
+    "clipCount": 0,
+    "nearClipCount": 6620,
+    "clipping": false,
+    "dcOffset": -0.012405,
+    "silenceRatio": 0.0,
+    "framesBelowMinus60dB": 0,
+    "firstSoundSec": 0.0,
+    "lastSoundSec": 3.75,
+    "f0": {
+      "method": "ac_norm (primary) + yin (cross-check)",
+      "frames": 638,
+      "voicedFrames": 595,
+      "voicedRatio": 0.933,
+      "medianHz": 293.9,
+      "p05Hz": 261.72,
+      "p95Hz": 391.99,
+      "jumpFrames": 14,
+      "lowConfFrames": 43
+    },
+    "perNote": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "targetHz": 392.0,
+        "win": [
+          0.15,
+          0.6
+        ],
+        "voicedFrames": 77,
+        "measuredHz": 390.95,
+        "cents": -4.6,
+        "absCents": 4.6,
+        "centsIqr": 4.1,
+        "present": true
+      },
+      {
+        "note": 2,
+        "lyric": "包",
+        "midi": 64,
+        "targetHz": 329.63,
+        "win": [
+          0.9,
+          1.35
+        ],
+        "voicedFrames": 77,
+        "measuredHz": 329.83,
+        "cents": 1.1,
+        "absCents": 1.1,
+        "centsIqr": 3.0,
+        "yinHz": 329.8,
+        "yinCents": 0.9,
+        "present": true
+      },
+      {
+        "note": 3,
+        "lyric": "会",
+        "midi": 62,
+        "targetHz": 293.66,
+        "win": [
+          1.65,
+          2.1
+        ],
+        "voicedFrames": 77,
+        "measuredHz": 293.61,
+        "cents": -0.3,
+        "absCents": 0.3,
+        "centsIqr": 2.9,
+        "yinHz": 293.69,
+        "yinCents": 0.2,
+        "present": true
+      },
+      {
+        "note": 4,
+        "lyric": "有",
+        "midi": 60,
+        "targetHz": 261.63,
+        "win": [
+          2.4,
+          2.85
+        ],
+        "voicedFrames": 74,
+        "measuredHz": 261.87,
+        "cents": 1.6,
+        "absCents": 1.6,
+        "centsIqr": 2.2,
+        "present": true
+      },
+      {
+        "note": 5,
+        "lyric": "的",
+        "midi": 62,
+        "targetHz": 293.66,
+        "win": [
+          3.15,
+          3.6
+        ],
+        "voicedFrames": 78,
+        "measuredHz": 293.56,
+        "cents": -0.6,
+        "absCents": 0.6,
+        "centsIqr": 2.8,
+        "present": true
+      }
+    ],
+    "pitch": {
+      "notesMeasured": 5,
+      "notesTotal": 5,
+      "medianAbsCents": 1.1,
+      "maxAbsCents": 4.6,
+      "p95AbsCents": 4.0,
+      "within25cents": 5,
+      "within50cents": 5
+    }
+  },
+  "finishedAt": "2026-11-27 22:53:26"
+}

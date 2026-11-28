@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-11-27 22:15:51",
+  "steps": 8,
+  "timeoutSec": 180.0,
+  "threads": 3,
+  "notes": 2,
+  "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_steps8_n2--fullmel.wav",
+  "mem": [
+    {
+      "t": 0.0,
+      "loadPct": 78,
+      "availMB": 1726
+    },
+    {
+      "t": 4.8,
+      "loadPct": 83,
+      "availMB": 1360
+    }
+  ],
+  "loadSec": 4.82,
+  "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Mul node. Name:'/fs2/Mul_1' Status Message: N:\\_work\\1\\s\\onnxruntime\\core/providers/cpu/math/element_wise_ops.h:563 onnxruntime::BroadcastIterator::Init axis == 1 || axis == largest was false. Attempting to broadcast an axis by a dimension other than 1. 2 by 65\n",
+  "partialSeconds": 2.5,
+  "noteTimings": []
+}

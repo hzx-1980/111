@@ -1,0 +1,57 @@
+{
+ "_note": "本文件由 render_log.txt 解析重建。原始进程在写完 WAV、npy、全部日志行之后，因 render_once.py 末尾一个日志调用签名错误（log(msg, path) 传了 2 个位置参数）崩溃，render_summary.json 未被写出。未重跑渲染；下列数值逐条摘自 render_log.txt（2026-11-28 00:33:55–00:35:58），可用 grep 复核。",
+ "ok": true,
+ "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes.wav",
+ "renderSec": 111.42,
+ "startedAt": "2026-11-28 00:33:55",
+ "finishedAt": "2026-11-28 00:35:58",
+ "pid": 15216,
+ "python": "3.13.12",
+ "numpy": "2.5.5",
+ "settings": {"steps": 20, "depth": 0.6, "threads": 3, "maxSeconds": 600, "tailTrim": true, "debugDump": true,
+               "sampleRate": 44100, "hop": 512, "notes": 5, "songSec": 3.75},
+ "mem": {
+  "start": {"loadPct": 83, "availMB": 1350, "totalMB": 8170},
+  "afterLoad": {"loadPct": 87, "availMB": 985, "totalMB": 8170, "loadSec": 8.87},
+  "perNote": [
+   {"note": 1, "availMB": 875, "loadPct": 89},
+   {"note": 2, "availMB": 1013, "loadPct": 87},
+   {"note": 3, "availMB": 982, "loadPct": 87},
+   {"note": 4, "availMB": 1033, "loadPct": 87},
+   {"note": 5, "availMB": 1040, "loadPct": 87}
+  ],
+  "end": {"loadPct": 87, "availMB": 1032, "totalMB": 8170}
+ },
+ "report": {
+  "timeline": {"fps": 86.1328, "hop": 512, "sampleRate": 44100, "endSec": 3.75, "totalFramesBefore": 324,
+               "melFrames": 323, "f0Frames": 323, "framesFromEndSec_round": 323, "framesFromEndSec_ceil": 323,
+               "vocoderSamples": 165376, "melFramesTimesHop": 165376, "wavSamples": 165376,
+               "vocoderMinusMelHop": 0},
+  "level": {"peakPreNorm": 0.9999957084655762, "dcRemoved": -0.013294709846377373,
+            "peakDcRemoved": 1.0132904052734375, "ceiling": 0.8912509381337456,
+            "gain": 0.8795612131482096, "rescaled": true, "gainDb": -1.115},
+  "crossfade": {"enabled": true, "xfFramesTarget": 1, "xfMsTarget": 15.0, "appliedCount": 2, "hardJointCount": 2,
+                "applied": [
+                 {"note": 3, "boundarySec": 1.5, "xfFrames": 1, "xfMs": 11.61, "prevEndFrame": 130, "newStartFrame": 129,
+                  "mixFrom_frame": 129, "mixTo_frame": 129, "mixFrom_sec": 1.4977, "mixTo_sec": 1.4977, "oldNote": 2,
+                  "ramp": "raised-cosine-0.5-0.5cos"},
+                 {"note": 5, "boundarySec": 3.0, "xfFrames": 1, "xfMs": 11.61, "prevEndFrame": 259, "newStartFrame": 258,
+                  "mixFrom_frame": 258, "mixTo_frame": 258, "mixFrom_sec": 2.9954, "mixTo_sec": 2.9954, "oldNote": 4,
+                  "ramp": "raised-cosine-0.5-0.5cos"}
+                ]},
+  "notes": [
+   {"note": 1, "lyric": "面", "midi": 67, "t0": 0.0, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 0, "startFrameCeil": 0, "endFrame": 65, "prevEndFrameSlot": null, "slotGapFrames": null, "xfFrames": 0, "acousticSec": 20.46},
+   {"note": 2, "lyric": "包", "midi": 64, "t0": 0.75, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 65, "startFrameCeil": 65, "endFrame": 130, "prevEndFrameSlot": 65, "slotGapFrames": 0, "xfFrames": 0, "acousticSec": 15.61},
+   {"note": 3, "lyric": "会", "midi": 62, "t0": 1.5, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 129, "startFrameCeil": 130, "endFrame": 194, "prevEndFrameSlot": 130, "slotGapFrames": -1, "xfFrames": 1, "acousticSec": 17.7},
+   {"note": 4, "lyric": "有", "midi": 60, "t0": 2.25, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 194, "startFrameCeil": 194, "endFrame": 259, "prevEndFrameSlot": 194, "slotGapFrames": 0, "xfFrames": 0, "acousticSec": 16.33},
+   {"note": 5, "lyric": "的", "midi": 62, "t0": 3.0, "melFrames": 65, "slotFrames": 65, "keepFull": 65, "startFrame": 258, "startFrameCeil": 259, "endFrame": 323, "prevEndFrameSlot": 259, "slotGapFrames": -1, "xfFrames": 1, "acousticSec": 16.46}
+  ],
+  "acousticSec": 86.62, "vocoderSec": 24.8, "totalSec": 111.42, "realTimeFactor": 29.71
+ },
+ "wavProbe": {"nchannels": 1, "sampwidth": 2, "framerate": 44100, "nframes": 165376, "bytes": 330796,
+              "codec": "pcm_s16le", "durationSec": 3.7500226757369615},
+ "incidents": [
+  "render_once.py 末尾 log(\"WAV\", path, **probe) 传了 2 个位置参数 → 渲染完成、全部日志已写、WAV 与 5 个 .npy 已落盘之后抛 TypeError，进程退出码 1。已只修日志调用本身（不影响声音），未重跑。",
+  "step2_analysis.py / f0_validate.py 首次运行时各有一个未绑定的局部变量（del silent_near / del prev_note_end），已修正后重跑分析；分析工具不参与渲染。"
+ ]
+}

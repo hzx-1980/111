@@ -1,0 +1,535 @@
+﻿{
+    "tool":  "stage3_step3/manifest_current.py (静态清单：仅列目录 + 计算哈希，未打开/解析文件内容)",
+    "generatedAt":  "2026-11-28T01:56:20",
+    "projectRoot":  "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research",
+    "note":  "不含 stage3\\review_package\\ 与 stage3\\stage3_step2_backup* 历史备份副本；本阶段未修改任何被列文件。",
+    "fileCount":  86,
+    "files":  [
+                  {
+                      "path":  "audio_diagnosis.md",
+                      "bytes":  35907,
+                      "sha256":  "9d7478d276fc2c8191ecc3a5f6be4d313fcc3f39da4ab5c5e08939ea96feca00",
+                      "lastWrite":  "2026-11-27T23:50:43"
+                  },
+                  {
+                      "path":  "报告.md",
+                      "bytes":  75712,
+                      "sha256":  "8dfe28b2f523998b219e3d795d0ad3129b8907d510e889f3aed9209cd5e86047",
+                      "lastWrite":  "2026-11-27T21:40:13"
+                  },
+                  {
+                      "path":  "阶段2报告.md",
+                      "bytes":  35444,
+                      "sha256":  "5bf8115c03be8be39ac1dea49464a950c820c35819cd4b643c2e10981dfc9709",
+                      "lastWrite":  "2026-11-27T23:04:45"
+                  },
+                  {
+                      "path":  "out\\render_smoke_PIPELINE40.json",
+                      "bytes":  3739,
+                      "sha256":  "f99c662ce8fb5b4d0cd53e27882c574b1fed15626d8c99c9960633f0bc5c5305",
+                      "lastWrite":  "2026-11-27T23:02:58"
+                  },
+                  {
+                      "path":  "out\\route_check.json",
+                      "bytes":  1712,
+                      "sha256":  "f021472e34f26867b8257bbe484e8856eeabcfdbe788f4b254f1bd1f8c171474",
+                      "lastWrite":  "2026-11-27T23:00:25"
+                  },
+                  {
+                      "path":  "out\\selfcheck_audio.json",
+                      "bytes":  1446,
+                      "sha256":  "de0267450d94cb68b9b73995c3223dff8b4924a2ff1e5f4d96ed26dfbffc5a6b",
+                      "lastWrite":  "2026-11-27T22:44:26"
+                  },
+                  {
+                      "path":  "out\\smoke.mid",
+                      "bytes":  211,
+                      "sha256":  "e1d5f5cd56ac37aa382b70f06596d5dfd22827514c7f56fd566c78d1e606f76a",
+                      "lastWrite":  "2026-11-27T23:01:02"
+                  },
+                  {
+                      "path":  "out\\smoke.ustx",
+                      "bytes":  1512,
+                      "sha256":  "88b7495ba557be568d7449cf158da68602b82d6148905f69aa2aa64451a5f699",
+                      "lastWrite":  "2026-11-27T23:01:02"
+                  },
+                  {
+                      "path":  "out\\stage2_log_chk8n2_fullmel.json",
+                      "bytes":  3840,
+                      "sha256":  "b8e8f2b67583c0ad7247ed591907dd09927e9a258d9281af7e954bf816261e8f",
+                      "lastWrite":  "2026-11-27T22:37:18"
+                  },
+                  {
+                      "path":  "out\\stage2_log_chk8n2_tailtrim.json",
+                      "bytes":  3842,
+                      "sha256":  "dc4c924ef56ea69bb1835a6d065896a3f21f7f08141669bb5acf39cebf87252b",
+                      "lastWrite":  "2026-11-27T22:36:34"
+                  },
+                  {
+                      "path":  "out\\stage2_log_FINAL40.json",
+                      "bytes":  6145,
+                      "sha256":  "b13ba34c68677b374609f41cfaaf731415263f69dc82b3ca5e86c1900ec98eed",
+                      "lastWrite":  "2026-11-27T22:55:38"
+                  },
+                  {
+                      "path":  "out\\stage2_log_fix8n2.json",
+                      "bytes":  3772,
+                      "sha256":  "ec55abcdae9388a8c4d6ea9519aac087c6c6c88805c70a00183996e1ccd652bf",
+                      "lastWrite":  "2026-11-27T22:39:48"
+                  },
+                  {
+                      "path":  "out\\stage2_log_FIX8_5N.json",
+                      "bytes":  6080,
+                      "sha256":  "0649507d4a4f564689b3634644a0a121819d07146a9dc33a283a29083908a717",
+                      "lastWrite":  "2026-11-27T22:53:26"
+                  },
+                  {
+                      "path":  "out\\stage2_log_FULL5.json",
+                      "bytes":  6240,
+                      "sha256":  "6624cdeb3b7448fb81a05c88249d20f9ec621d4bab9d3660929d3b4e9bf15131",
+                      "lastWrite":  "2026-11-27T22:49:26"
+                  },
+                  {
+                      "path":  "out\\stage2_log_PIPELINE40.json",
+                      "bytes":  6103,
+                      "sha256":  "e41b250718b5981f9df85a32b7b32a3c39df5f67d9a8a7cd6e82eba60a063357",
+                      "lastWrite":  "2026-11-27T23:02:57"
+                  },
+                  {
+                      "path":  "out\\stage2_log_s40n2.json",
+                      "bytes":  3776,
+                      "sha256":  "17928973ede2a3b80e6e6171469a98e98e4d37643745408d3292bd2033b75699",
+                      "lastWrite":  "2026-11-27T22:42:56"
+                  },
+                  {
+                      "path":  "out\\stage2_log_s8n1full.json",
+                      "bytes":  2945,
+                      "sha256":  "e33d6de51a29cfc1d9be4cf1cd1b11cc7349c65fd8eac6778ef550f78b51912e",
+                      "lastWrite":  "2026-11-27T22:28:09"
+                  },
+                  {
+                      "path":  "out\\stage2_log_s8n2--fullmel.json",
+                      "bytes":  3644,
+                      "sha256":  "be4b560deb37f8ea4fa5280393d1fb3424bfeb0b19503f682f18d3824f7bb340",
+                      "lastWrite":  "2026-11-27T22:18:57"
+                  },
+                  {
+                      "path":  "out\\stage2_log_s8n2--tailtrim.json",
+                      "bytes":  3542,
+                      "sha256":  "b66399f66d0918474852ad3bbe8dbb7ed1873a350d4a1eb558a3fa5324607b95",
+                      "lastWrite":  "2026-11-27T22:18:12"
+                  },
+                  {
+                      "path":  "out\\stage2_log_s8n2full.json",
+                      "bytes":  3530,
+                      "sha256":  "06206bad5c7662799d21db475df6439a6e930ffdbd0e55b2b805d5a942e58852",
+                      "lastWrite":  "2026-11-27T22:21:29"
+                  },
+                  {
+                      "path":  "out\\stage2_log_steps8_n2--fullmel.json",
+                      "bytes":  817,
+                      "sha256":  "dff5f5070f0b6c1aed6f19e92a84e2b12cbbc9d247ab40154f7b5130928d58bf",
+                      "lastWrite":  "2026-11-27T22:15:58"
+                  },
+                  {
+                      "path":  "out\\validator_selftest.json",
+                      "bytes":  1466,
+                      "sha256":  "436226e9774b1411acb6a9da84857b2ec993b996036b69049c372953263e41d8",
+                      "lastWrite":  "2026-11-27T23:00:48"
+                  },
+                  {
+                      "path":  "out\\面包会有的smoketest_mock-sine_.wav",
+                      "bytes":  330794,
+                      "sha256":  "819fc66de520c9b44ae271d2fd92547116c34037bf0ed6a0fa58eefa0cb9550d",
+                      "lastWrite":  "2026-11-27T22:06:09"
+                  },
+                  {
+                      "path":  "out\\面包会有的_steps40_short.wav",
+                      "bytes":  330796,
+                      "sha256":  "edca87fdfdd7ffb07e862fba1f44f6ac8c5ff1d4350a5bfbb522c78015964ce3",
+                      "lastWrite":  "2026-11-27T23:02:46"
+                  },
+                  {
+                      "path":  "out\\面包会有的_steps40_温和版.wav",
+                      "bytes":  330796,
+                      "sha256":  "51625c9a26dc709715de8e0cea1a17ee510fd39eedb88c1a794f413678c23468",
+                      "lastWrite":  "2026-11-27T23:13:26"
+                  },
+                  {
+                      "path":  "out\\面包会有的_steps8_short.wav",
+                      "bytes":  330796,
+                      "sha256":  "ffeb089f5d72619f363e94781d235b53f7e3b2c28992cc96d00882395407d540",
+                      "lastWrite":  "2026-11-27T22:53:06"
+                  },
+                  {
+                      "path":  "src\\audio_metrics.py",
+                      "bytes":  9686,
+                      "sha256":  "0be9c175118b71567de20d8e078d07b898e7a176b9de0d29087e8d3428e8093a",
+                      "lastWrite":  "2026-11-27T22:38:00"
+                  },
+                  {
+                      "path":  "src\\check_routes.py",
+                      "bytes":  7924,
+                      "sha256":  "94a603d6c3a4fa1e452848ea3d4b4374f07e99499e5fb2690f0edf0a7a807035",
+                      "lastWrite":  "2026-11-27T22:58:32"
+                  },
+                  {
+                      "path":  "src\\engines.py",
+                      "bytes":  29772,
+                      "sha256":  "072839f2db4f6ee7002337e058a3d42f255b5d550f6276b2cf4cb79dbe5f8f84",
+                      "lastWrite":  "2026-11-28T00:32:01"
+                  },
+                  {
+                      "path":  "src\\phonemize.py",
+                      "bytes":  4608,
+                      "sha256":  "33e167a5083719e725b186b735b703ebdcda7ec6ad03fd26a7db8a325ec07176",
+                      "lastWrite":  "2026-11-27T22:05:11"
+                  },
+                  {
+                      "path":  "src\\render_smoke.py",
+                      "bytes":  4368,
+                      "sha256":  "80b363349a6c3a8f8651986cdefabe056e13792f67a5b3915904734dca4179ad",
+                      "lastWrite":  "2026-11-27T23:00:53"
+                  },
+                  {
+                      "path":  "src\\run_stage2_test.py",
+                      "bytes":  5826,
+                      "sha256":  "7e442e381f3c0fe12aed4a3c923c02de8897b734040ab3bef0257948368f4c0f",
+                      "lastWrite":  "2026-11-27T22:17:16"
+                  },
+                  {
+                      "path":  "src\\selfcheck_ae.py",
+                      "bytes":  2548,
+                      "sha256":  "d4d25fd43d0ece934102e5be9ac1e3a15ccdfd05303abfd795ccd8dea1628379",
+                      "lastWrite":  "2026-11-27T22:43:31"
+                  },
+                  {
+                      "path":  "src\\song.json",
+                      "bytes":  1527,
+                      "sha256":  "0ca4e268ad1e84b9cd4965cde2eaa30c2e44e0c030adeecf10a7b1c4dc1e7204",
+                      "lastWrite":  "2026-11-27T22:03:52"
+                  },
+                  {
+                      "path":  "src\\song2midi.py",
+                      "bytes":  5233,
+                      "sha256":  "da7cdfd20bd8fcdf5b771d5c3490a0c24ef54b26e9acc546271c969bfca9b889",
+                      "lastWrite":  "2026-11-27T22:04:43"
+                  },
+                  {
+                      "path":  "src\\song2ustx.py",
+                      "bytes":  3922,
+                      "sha256":  "0123f08ac0b9ec7dca6b15e361a11ba21b3f60f59b610ae1d870308573ef133f",
+                      "lastWrite":  "2026-11-27T22:05:06"
+                  },
+                  {
+                      "path":  "src\\validate_song.py",
+                      "bytes":  11793,
+                      "sha256":  "5be9a5a195d46e09a8776c808dcd08cd3eef55305d787191d40eb0dc1da5384e",
+                      "lastWrite":  "2026-11-27T22:04:04"
+                  },
+                  {
+                      "path":  "src\\verify_song_json.py",
+                      "bytes":  2402,
+                      "sha256":  "524a06eb1483e06433da9f4c24f294f146f0bf5ab49bc1ba198b814e7b620cec",
+                      "lastWrite":  "2026-11-27T23:00:40"
+                  },
+                  {
+                      "path":  "src\\__pycache__\\audio_metrics.cpython-313.pyc",
+                      "bytes":  17658,
+                      "sha256":  "212e36e18154c51846653d2125816eeadce2ab806054b359993daebf3c25a945",
+                      "lastWrite":  "2026-11-27T22:38:11"
+                  },
+                  {
+                      "path":  "src\\__pycache__\\check_routes.cpython-313.pyc",
+                      "bytes":  14450,
+                      "sha256":  "32c77673efba84b021d5bb2231d9e2e28da55d1340bbe24d21073b15266d67df",
+                      "lastWrite":  "2026-11-27T22:58:40"
+                  },
+                  {
+                      "path":  "src\\__pycache__\\engines.cpython-313.pyc",
+                      "bytes":  36659,
+                      "sha256":  "8a4fddf2fbe376df2cfb204b93ff69594544f05991335b00f69ff8d1d65759eb",
+                      "lastWrite":  "2026-11-28T00:41:58"
+                  },
+                  {
+                      "path":  "src\\__pycache__\\phonemize.cpython-313.pyc",
+                      "bytes":  7480,
+                      "sha256":  "45445da1c59b05f0ff46c81c319d2d6a46f3927ca4d711595de6ca82005fe202",
+                      "lastWrite":  "2026-11-27T22:06:06"
+                  },
+                  {
+                      "path":  "src\\__pycache__\\validate_song.cpython-313.pyc",
+                      "bytes":  16428,
+                      "sha256":  "b2445bc33824c716fe6bacbf3b63af70e7e1bcbd5d996a64737bacd6cbc640ca",
+                      "lastWrite":  "2026-11-27T23:00:47"
+                  },
+                  {
+                      "path":  "stage3\\audit_soft.json",
+                      "bytes":  21231,
+                      "sha256":  "43bef1e7a9887687faa0f82bbb1853d285614ebd618fd8865f68ff604ecfd7c7",
+                      "lastWrite":  "2026-11-27T23:42:19"
+                  },
+                  {
+                      "path":  "stage3\\audit_steps40.json",
+                      "bytes":  21101,
+                      "sha256":  "cbeb1385af2e538a8ae022798511dbbaeed4ccacc761e34c4253b9d168cfea27",
+                      "lastWrite":  "2026-11-27T23:42:01"
+                  },
+                  {
+                      "path":  "stage3\\audit_steps8.json",
+                      "bytes":  21104,
+                      "sha256":  "db3cc0a742c67e79c140e9da70e807649bc628dcfbfd6fc26f126b6441060547",
+                      "lastWrite":  "2026-11-27T23:42:23"
+                  },
+                  {
+                      "path":  "stage3\\candidate_A_peak_0.205.wav",
+                      "bytes":  330796,
+                      "sha256":  "823463334265d7755450bba04ac60750d978f5dca830af841d2b2c4e675f7ae2",
+                      "lastWrite":  "2026-11-27T23:46:37"
+                  },
+                  {
+                      "path":  "stage3\\candidate_B_rms_-16.wav",
+                      "bytes":  330796,
+                      "sha256":  "7cd468c0413d4d17963bbf9fe9e322d717c66b494167ca21b5bba881abb2758a",
+                      "lastWrite":  "2026-11-27T23:46:38"
+                  },
+                  {
+                      "path":  "stage3\\candidate_C_rms_-20.wav",
+                      "bytes":  330796,
+                      "sha256":  "18499a7b575b951d6328c298ba7e801a498f7d4a6e3b631a6e42b83f792efd4e",
+                      "lastWrite":  "2026-11-27T23:46:38"
+                  },
+                  {
+                      "path":  "stage3\\check_vocoder.py",
+                      "bytes":  2004,
+                      "sha256":  "9e8aaec4b2bff7d3a8e870360ec91ac825579acd58c90042ebecac29f3ee3567",
+                      "lastWrite":  "2026-11-27T23:45:20"
+                  },
+                  {
+                      "path":  "stage3\\deep_dive.py",
+                      "bytes":  13584,
+                      "sha256":  "5d85a8bf029881f97320f83bf03725d982d2b19bee6a12c85245df3a3609c442",
+                      "lastWrite":  "2026-11-27T23:42:55"
+                  },
+                  {
+                      "path":  "stage3\\deep_steps40.json",
+                      "bytes":  158081,
+                      "sha256":  "f78e892e68d0620d14cd0c9524f2682675d289a3e42fda1d6f2ac528b9e0376b",
+                      "lastWrite":  "2026-11-27T23:43:10"
+                  },
+                  {
+                      "path":  "stage3\\hypothesis_tests.py",
+                      "bytes":  7480,
+                      "sha256":  "3f7463d78f3c063dd0cd7c31e1ebd168e3e2c58d5d2f7e7e1fed8af2f438845a",
+                      "lastWrite":  "2026-11-27T23:44:59"
+                  },
+                  {
+                      "path":  "stage3\\hypo_out.txt",
+                      "bytes":  3086,
+                      "sha256":  "3def480219ea26d10fb56011e3de49faa059f096315f4aaaeb9b9c4e7f498c93",
+                      "lastWrite":  "2026-11-27T23:45:15"
+                  },
+                  {
+                      "path":  "stage3\\loudness_out.txt",
+                      "bytes":  1024,
+                      "sha256":  "bda478d32c97e8a84f843260a790985bd34f66543cfb24c3babd9c8ed7edef23",
+                      "lastWrite":  "2026-11-27T23:46:39"
+                  },
+                  {
+                      "path":  "stage3\\loudness_test.py",
+                      "bytes":  3688,
+                      "sha256":  "5bd9d56308155f129b36a5de62effca86160d2cb031608528ebb13a2fba72b83",
+                      "lastWrite":  "2026-11-27T23:46:00"
+                  },
+                  {
+                      "path":  "stage3\\perframe.txt",
+                      "bytes":  27202,
+                      "sha256":  "a87af98daab29b12656cc010ec49cbd72d2819903aed91973d52a2ea1ff5f1eb",
+                      "lastWrite":  "2026-11-27T23:43:50"
+                  },
+                  {
+                      "path":  "stage3\\step2_outdir.txt",
+                      "bytes":  63,
+                      "sha256":  "502e0a238e57e6dd5b4a70693ccf07248311acd759dbc4b5f5b95e2103a9f674",
+                      "lastWrite":  "2026-11-28T00:23:02"
+                  },
+                  {
+                      "path":  "stage3\\SVS-Agent_Stage3_Review.zip",
+                      "bytes":  2382637,
+                      "sha256":  "b51e4f3c00e8bd8766b8a2a110713d890be48cac94ec1ac85759ae55a8794100",
+                      "lastWrite":  "2026-11-28T00:05:09"
+                  },
+                  {
+                      "path":  "stage3\\vocoder_io.json",
+                      "bytes":  849,
+                      "sha256":  "c09c1115b86867da277296146b2774affce2746cbb0bc2585ae317cf66ef45da",
+                      "lastWrite":  "2026-11-27T23:45:41"
+                  },
+                  {
+                      "path":  "stage3\\wav_audit.py",
+                      "bytes":  19139,
+                      "sha256":  "28e89c4f6ed6a92a1acb557c8d7ceafca0f7dd58d9318fe166548688916e1d79",
+                      "lastWrite":  "2026-11-27T23:41:38"
+                  },
+                  {
+                      "path":  "stage3\\step2\\analysis_baseline_selftest.json",
+                      "bytes":  61484,
+                      "sha256":  "1be3be03d45e444009ff225172674e22f780cad97ea64ddcdeb923cfd11c04cc",
+                      "lastWrite":  "2026-11-28T00:33:39"
+                  },
+                  {
+                      "path":  "stage3\\step2\\before_after_metrics.json",
+                      "bytes":  29280,
+                      "sha256":  "60cba8d4306ca240c3ac099d470531f013d0644ea7989474e15d36e230276ea4",
+                      "lastWrite":  "2026-11-28T00:37:01"
+                  },
+                  {
+                      "path":  "stage3\\step2\\boundary_diagnostics.json",
+                      "bytes":  6171,
+                      "sha256":  "a0b33838e048c910e20318daf5fb234ab75672d5d8be2a79822bb726c2fcef56",
+                      "lastWrite":  "2026-11-28T01:06:14"
+                  },
+                  {
+                      "path":  "stage3\\step2\\check_xf_applied.py",
+                      "bytes":  2998,
+                      "sha256":  "b8c93026b0e9c1fd70cb34abd381c5bbde44aa6cf3e20efadfd21c45f305d607",
+                      "lastWrite":  "2026-11-28T00:36:26"
+                  },
+                  {
+                      "path":  "stage3\\step2\\f0_validate.py",
+                      "bytes":  4773,
+                      "sha256":  "ee707167f22d665707db023403d768eba40a6e5e10e7e1e56552703187e44ba8",
+                      "lastWrite":  "2026-11-28T00:36:54"
+                  },
+                  {
+                      "path":  "stage3\\step2\\f0_validation.json",
+                      "bytes":  20793,
+                      "sha256":  "9982693d6274c3293eee72ad6057e1901a94659677a44efcc5cb069572905ff8",
+                      "lastWrite":  "2026-11-28T00:37:16"
+                  },
+                  {
+                      "path":  "stage3\\step2\\modified_files.txt",
+                      "bytes":  6869,
+                      "sha256":  "40ed093ec8e21835144dbfb81444344f99cebae4a429e6bf0280ad47bd8701d1",
+                      "lastWrite":  "2026-11-28T00:40:11"
+                  },
+                  {
+                      "path":  "stage3\\step2\\p01_offline_from_steps40.wav",
+                      "bytes":  330796,
+                      "sha256":  "478395fe90795a87344eef813f8fd7de5afd9b8124ce92643e41d46fbfa2b338",
+                      "lastWrite":  "2026-11-28T00:38:00"
+                  },
+                  {
+                      "path":  "stage3\\step2\\p01_offline_result.json",
+                      "bytes":  2172,
+                      "sha256":  "271adfa7f49c1de543bb945826c5c1d0ae72d3e99bb5f0e27cc345c9785b81e3",
+                      "lastWrite":  "2026-11-28T00:38:00"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_log.txt",
+                      "bytes":  4619,
+                      "sha256":  "bf80fe8d793e59405e23227c7ad44bd02f37a22fb69c32eeac014b1536868ecc",
+                      "lastWrite":  "2026-11-28T00:35:58"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once.py",
+                      "bytes":  6418,
+                      "sha256":  "fa4fa5d23f2864385571f1ddecae2beda33ea309ff817e3cb9948f87de4c90a3",
+                      "lastWrite":  "2026-11-28T00:36:16"
+                  },
+                  {
+                      "path":  "stage3\\step2\\rollback_instructions.md",
+                      "bytes":  4068,
+                      "sha256":  "d430e37870020986fb4bfc9cc675f0f85c27ebbe44452f08dfe4bd4ca43f56da",
+                      "lastWrite":  "2026-11-28T00:40:19"
+                  },
+                  {
+                      "path":  "stage3\\step2\\s3s2_fixed_steps20_舒适版.wav",
+                      "bytes":  330796,
+                      "sha256":  "e03bc173460a3b983d67e316eae31a810e949b6b0f914211f35012d1fc07221f",
+                      "lastWrite":  "2026-11-28T00:51:03"
+                  },
+                  {
+                      "path":  "stage3\\step2\\step2_analysis.py",
+                      "bytes":  16961,
+                      "sha256":  "01a46f24aac4a2b24c9aa28fd94f3ffb3bf38b703e9b7300aef3b98303b358a9",
+                      "lastWrite":  "2026-11-28T00:36:46"
+                  },
+                  {
+                      "path":  "stage3\\step2\\step2_report.md",
+                      "bytes":  27588,
+                      "sha256":  "278875b078f6fb2f4b28767c2fe6579de9f56ef5b4d3fa6ea3456c4c9f2ee121",
+                      "lastWrite":  "2026-11-28T00:41:40"
+                  },
+                  {
+                      "path":  "stage3\\step2\\verify_p01_offline.py",
+                      "bytes":  5826,
+                      "sha256":  "10229732c092eb63e4cbaea3416b7e9719a7e0f0d99182a4c21962c4c9b85078",
+                      "lastWrite":  "2026-11-28T00:23:59"
+                  },
+                  {
+                      "path":  "stage3\\step2\\xf_applied_check.json",
+                      "bytes":  1435,
+                      "sha256":  "9be795779c793430565d6412a27ac895463fcd1bc455ed6ad41d131e04639e7c",
+                      "lastWrite":  "2026-11-28T00:36:42"
+                  },
+                  {
+                      "path":  "stage3\\step2\\简洁总结.md",
+                      "bytes":  5412,
+                      "sha256":  "dab54c51030e6c6a50cfbfe08966fcd5c8edf7de1c73c6f37b8923917f44f2d1",
+                      "lastWrite":  "2026-11-28T01:07:13"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once\\render_summary.json",
+                      "bytes":  4660,
+                      "sha256":  "f96345038bb21c5ee614145a6ff365eb37ce265c85a17d92d626b1eed6d3f649",
+                      "lastWrite":  "2026-11-28T00:40:41"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes.wav",
+                      "bytes":  330796,
+                      "sha256":  "248f68198bc2935d4c90d65bd65822b18b4902ade13a3f3fa6736d5bde17afd0",
+                      "lastWrite":  "2026-11-28T00:35:58"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes_mel_n1.npy",
+                      "bytes":  33408,
+                      "sha256":  "cf51a5611c7aeae960701ed49bef1f89946fef164a7e895c5a8312dd8060fbc5",
+                      "lastWrite":  "2026-11-28T00:34:27"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes_mel_n2.npy",
+                      "bytes":  33408,
+                      "sha256":  "c9e2e7da105204ad2d3c26256f20c7407a8eb956f40614be9ab6ce307be3c341",
+                      "lastWrite":  "2026-11-28T00:34:42"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes_mel_n3.npy",
+                      "bytes":  33408,
+                      "sha256":  "b1a9fcd9a0be9d5b4be1e871bc35055479b9aeda252033f79a196aa2569d154d",
+                      "lastWrite":  "2026-11-28T00:35:00"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes_mel_n4.npy",
+                      "bytes":  33408,
+                      "sha256":  "7f6c178c7cd6e0e6c16faf3d1ad52fd2cf1c558c07961adc411f3891d92a64cb",
+                      "lastWrite":  "2026-11-28T00:35:16"
+                  },
+                  {
+                      "path":  "stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes_mel_n5.npy",
+                      "bytes":  33408,
+                      "sha256":  "2318fb618f5a0e1641751188bdc26cb8e00ff09c04353e09ac61a0e6fe0a6e05",
+                      "lastWrite":  "2026-11-28T00:35:33"
+                  }
+              ],
+    "declaredButAbsent":  [
+                              {
+                                  "path":  "stage3\\step2\\boundary_diagnostics.json",
+                                  "status":  "已存在于磁盘（非缺失）"
+                              },
+                              {
+                                  "path":  "stage3\\audio_diagnosis.md",
+                                  "status":  "缺失：实际位置为项目根 audio_diagnosis.md"
+                              }
+                          ]
+}

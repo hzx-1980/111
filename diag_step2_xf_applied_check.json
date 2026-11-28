@@ -1,0 +1,91 @@
+{
+ "melShapes": [
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ]
+ ],
+ "frames": {
+  "129": {
+   "prevContentL2": 51.41532,
+   "newFrame0L2": 21.35543
+  },
+  "258": {
+   "prevContentL2": 50.23494,
+   "newFrame0L2": 26.10533
+  }
+ },
+ "notes": [
+  {
+   "note": 1,
+   "start": 0,
+   "slotEnd": 65,
+   "melEnd": 65,
+   "xf": 0,
+   "mixedWeightNew": null
+  },
+  {
+   "note": 2,
+   "start": 65,
+   "slotEnd": 130,
+   "melEnd": 130,
+   "xf": 0,
+   "mixedWeightNew": null
+  },
+  {
+   "note": 3,
+   "start": 129,
+   "slotEnd": 194,
+   "melEnd": 194,
+   "xf": 1,
+   "mixedWeightNew": 0.5,
+   "mixedVsNewL2": 20.35202,
+   "oldContentL2_afterRemix_vsNew": 40.70404,
+   "mixedIsConvexAvg": true
+  },
+  {
+   "note": 4,
+   "start": 194,
+   "slotEnd": 259,
+   "melEnd": 259,
+   "xf": 0,
+   "mixedWeightNew": null
+  },
+  {
+   "note": 5,
+   "start": 258,
+   "slotEnd": 323,
+   "melEnd": 323,
+   "xf": 1,
+   "mixedWeightNew": 0.5,
+   "mixedVsNewL2": 15.56383,
+   "oldContentL2_afterRemix_vsNew": 31.12766,
+   "mixedIsConvexAvg": true
+  }
+ ],
+ "exactMatch_framesWithoutCrossfade": {
+  "frame65_vs_mel2_frame0": true,
+  "frame194_vs_mel4_frame0": true
+ },
+ "crossfadeFramesDifferFromRaw": {
+  "frame129_differs_from_mel3_frame0": true,
+  "frame258_differs_from_mel5_frame0": true
+ },
+ "nanOrInf": 0
+}

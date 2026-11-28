@@ -1,0 +1,146 @@
+﻿{
+ "H1_level_shape": {
+  "raw_rms_dbfs": -5.4,
+  "raw_dc": -0.01417,
+  "raw_peak_after_dc": 1.01314,
+  "gain_applied_db": -13.8,
+  "soft_version": {
+   "rms_dbfs": -19.18,
+   "peak": 0.2045,
+   "dc": -0.0029,
+   "relBands": {
+    "20-200": 0.045,
+    "200-1000": 50.604,
+    "1000-4000": 45.776,
+    "4000-8000": 2.642,
+    "8000-16000": 0.917
+   }
+  },
+  "raw_relBands": {
+   "20-200": 0.045,
+   "200-1000": 50.605,
+   "1000-4000": 45.776,
+   "4000-8000": 2.643,
+   "8000-16000": 0.917
+  }
+ },
+ "H1b_quantization_alias": {
+  "at_peak_0999": {
+   "peak": 0.999,
+   "max_abs_diff": 1.38593,
+   "p999_abs_diff": 1.37646,
+   "est_nyquist_artifact_db_rel_peak": 2.8
+  },
+  "at_peak_0102": {
+   "peak": 0.102,
+   "max_abs_diff": 0.14151,
+   "p999_abs_diff": 0.14053,
+   "est_nyquist_artifact_db_rel_peak": 2.8
+  },
+  "at_peak_0102_soft": {
+   "peak": 0.102,
+   "max_abs_diff": 0.14151,
+   "p999_abs_diff": 0.14053,
+   "est_nyquist_artifact_db_rel_peak": 2.8
+  },
+  "observed_wav": {
+   "max_abs_diff": 1.28806,
+   "p999_abs_diff": 0.76142,
+   "min_nonzero_diff": 3.052e-05,
+   "lsb": 3.052e-05
+  }
+ },
+ "H2_flatness_control": {
+  "note": "同一套谱平坦度算法作用在已知纯音上：平坦度应该极小（<0.001）；若 >0.05 说明算法/量化本身就制造噪声",
+  "pure_sine_float": {
+   "flatnessAll_median": 0.0,
+   "flatnessAbove8k_median": 0.06781
+  },
+  "pure_sine_16bit_quantized": {
+   "flatnessAll_median": 0.0,
+   "flatnessAbove8k_median": 0.56412
+  },
+  "3harm_float": {
+   "flatnessAll_median": 0.0,
+   "flatnessAbove8k_median": 0.08321
+  },
+  "3harm_16bit_quantized": {
+   "flatnessAll_median": 0.0,
+   "flatnessAbove8k_median": 0.56139
+  },
+  "observed_wav": {
+   "flatnessAll_median": 0.00579,
+   "flatnessAbove8k_median": 0.10309
+  }
+ },
+ "H3_steps_compare": {
+  "面包会有的_steps40_short.wav": {
+   "relBands": {
+    "20-200": 0.045,
+    "200-1000": 50.605,
+    "1000-4000": 45.776,
+    "4000-8000": 2.643,
+    "8000-16000": 0.917
+   },
+   "rms": -5.4,
+   "peak": 0.99896,
+   "dc": -0.01417
+  },
+  "面包会有的_steps40_温和版.wav": {
+   "relBands": {
+    "20-200": 0.045,
+    "200-1000": 50.604,
+    "1000-4000": 45.776,
+    "4000-8000": 2.642,
+    "8000-16000": 0.917
+   },
+   "rms": -19.18,
+   "peak": 0.2045,
+   "dc": -0.0029
+  },
+  "面包会有的_steps8_short.wav": {
+   "relBands": {
+    "20-200": 0.043,
+    "200-1000": 43.223,
+    "1000-4000": 53.457,
+    "4000-8000": 2.374,
+    "8000-16000": 0.888
+   },
+   "rms": -5.71,
+   "peak": 0.99896,
+   "dc": -0.0124
+  }
+ },
+ "H4_perNoteLoudness": [
+  {
+   "note": 1,
+   "lyric": "面",
+   "rmsDb": -5.3,
+   "peak": 0.999
+  },
+  {
+   "note": 2,
+   "lyric": "包",
+   "rmsDb": -4.8,
+   "peak": 0.9987
+  },
+  {
+   "note": 3,
+   "lyric": "会",
+   "rmsDb": -6.1,
+   "peak": 0.9986
+  },
+  {
+   "note": 4,
+   "lyric": "有",
+   "rmsDb": -5.8,
+   "peak": 0.9988
+  },
+  {
+   "note": 5,
+   "lyric": "的",
+   "rmsDb": -5.0,
+   "peak": 0.999
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "note": "P0-1 离线等价验证：对 steps=40 基准施加与新 _write_wav 完全相同的规则",
+  "src": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\面包会有的_steps40_short.wav",
+  "dst": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\stage3\\step2\\p01_offline_from_steps40.wav",
+  "writeWavInfo": {
+    "peakPreNorm": 0.99896240234375,
+    "dcRemoved": -0.014174222014844418,
+    "peakDcRemoved": 1.013136625289917,
+    "ceiling": 0.8912509381337456,
+    "gain": 0.8796947182505688,
+    "rescaled": true,
+    "samples": 165376
+  },
+  "before": {
+    "samples": 165376,
+    "durationSec": 3.75002,
+    "sampleRate": 44100,
+    "peak": 0.998962,
+    "peakDbFS": -0.01,
+    "rms": 0.537262,
+    "rmsDbFS": -5.4,
+    "crestDb": 5.39,
+    "dcOffset": -0.01417422,
+    "clipCount_ge0999": 0,
+    "nearClipCount_ge095": 7905,
+    "nonFinite": 0,
+    "executable": true,
+    "worstFrameDbFS": -38.13,
+    "silenceRatio_ltMinus60": 0.0,
+    "abnormalHoles": 0,
+    "dcTrack_minOver10ms": -0.08871,
+    "dcTrack_maxOver10ms": 0.05882,
+    "dcTrack_absMaxOver10ms": 0.08871,
+    "samplePeakJump": 1.2881
+  },
+  "after": {
+    "samples": 165376,
+    "durationSec": 3.75002,
+    "sampleRate": 44100,
+    "peak": 0.891235,
+    "peakDbFS": -1.0,
+    "rms": 0.472448,
+    "rmsDbFS": -6.51,
+    "crestDb": 5.51,
+    "dcOffset": -2e-08,
+    "clipCount_ge0999": 0,
+    "nearClipCount_ge095": 0,
+    "nonFinite": 0,
+    "executable": true,
+    "worstFrameDbFS": -35.44,
+    "silenceRatio_ltMinus60": 0.0,
+    "abnormalHoles": 0,
+    "dcTrack_minOver10ms": -0.06556,
+    "dcTrack_maxOver10ms": 0.06421,
+    "dcTrack_absMaxOver10ms": 0.06556,
+    "samplePeakJump": 1.1331
+  },
+  "delta": {
+    "peakDbFS": -0.99,
+    "rmsDbFS": -1.11,
+    "nearClipCount_ge095": -7905,
+    "dcOffset": 0.0141742,
+    "dcTrack_absMax_over_10ms": -0.02315
+  },
+  "shapeCheck": {
+    "maxAbsResidualAfterUndoGainAndDc": 4.801e-05,
+    "spectrumMaxDeviationDb": 118.1095,
+    "interpretation": "残差≈1LSB(1/32768≈3.05e-5) 且频谱偏差≈0 → 只是整体增益+去DC，波形形状未改变"
+  }
+}

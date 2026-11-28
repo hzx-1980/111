@@ -1,0 +1,135 @@
+{
+  "startedAt": "2026-11-27 22:27:42",
+  "steps": 8,
+  "timeoutSec": 180.0,
+  "threads": 3,
+  "notes": 1,
+  "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_s8n1full.wav",
+  "mem": [
+    {
+      "t": 0.0,
+      "loadPct": 81,
+      "availMB": 1520
+    },
+    {
+      "t": 8.9,
+      "loadPct": 86,
+      "availMB": 1118
+    },
+    {
+      "t": 23.3,
+      "loadPct": 86,
+      "availMB": 1066
+    }
+  ],
+  "loadSec": 8.93,
+  "renderSec": 14.33,
+  "ok": true,
+  "error": null,
+  "report": {
+    "engine": "diffsinger-onnx",
+    "steps": 8,
+    "depth": 0.6,
+    "layout": "per-note (T==F)",
+    "frames": 66,
+    "audioSec": 0.766,
+    "acousticSec": 6.63,
+    "vocoderSec": 5.56,
+    "totalSec": 12.19,
+    "realTimeFactor": 15.91,
+    "notes": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "t0": 0.0,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 5.42
+      }
+    ],
+    "plan": {
+      "missing": [],
+      "fps": 86.1328125,
+      "totalFrames": 65,
+      "durationSec": 0.755,
+      "estAcousticSec": 5.3,
+      "estVocoderSec": 4.6
+    },
+    "peakPreNorm": 0.9998615980148315
+  },
+  "noteTimings": [
+    {
+      "note": 1,
+      "lyric": "面",
+      "midi": 67,
+      "t0": 0.0,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 5.42,
+      "t": 17.7,
+      "loadPct": 86,
+      "availMB": 1118
+    }
+  ],
+  "metrics": {
+    "file": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_s8n1full.wav",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitDepth": 16,
+    "samples": 33792,
+    "durationSec": 0.7663,
+    "peak": 0.998962,
+    "peakDbFS": -0.01,
+    "rms": 0.508201,
+    "rmsDbFS": -5.88,
+    "crestDb": 5.87,
+    "clipCount": 0,
+    "nearClipCount": 1327,
+    "clipping": false,
+    "dcOffset": -0.023244,
+    "silenceRatio": 0.0,
+    "framesBelowMinus60dB": 0,
+    "firstSoundSec": 0.0,
+    "lastSoundSec": 0.7662,
+    "f0": {
+      "method": "ac_norm (primary) + yin (cross-check)",
+      "frames": 124,
+      "voicedFrames": 124,
+      "voicedRatio": 1.0,
+      "medianHz": 391.28,
+      "p05Hz": 387.98,
+      "p95Hz": 392.9,
+      "jumpFrames": 2,
+      "lowConfFrames": 10
+    },
+    "perNote": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "targetHz": 392.0,
+        "win": [
+          0.15,
+          0.6
+        ],
+        "voicedFrames": 68,
+        "measuredHz": 391.17,
+        "cents": -3.6,
+        "absCents": 3.6,
+        "centsIqr": 4.7,
+        "present": true
+      }
+    ],
+    "pitch": {
+      "notesMeasured": 1,
+      "notesTotal": 1,
+      "medianAbsCents": 3.6,
+      "maxAbsCents": 3.6,
+      "p95AbsCents": 3.6,
+      "within25cents": 1,
+      "within50cents": 1
+    }
+  },
+  "finishedAt": "2026-11-27 22:28:09"
+}

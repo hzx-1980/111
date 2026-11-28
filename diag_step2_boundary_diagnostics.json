@@ -1,0 +1,320 @@
+{
+ "note": "由 xf_applied_check.json + before_after_metrics.json 汇总生成（原报告未单独产出本文件名）",
+ "sr": 44100,
+ "hop": 512,
+ "fps": 86.1328125,
+ "boundariesSec": [
+  0.75,
+  1.5,
+  2.25,
+  3.0
+ ],
+ "melShapes": [
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ],
+  [
+   65,
+   128
+  ]
+ ],
+ "crossfadeApplied": [
+  {
+   "note": 1,
+   "start": 0,
+   "slotEnd": 65,
+   "melEnd": 65,
+   "xf": 0,
+   "mixedWeightNew": null
+  },
+  {
+   "note": 2,
+   "start": 65,
+   "slotEnd": 130,
+   "melEnd": 130,
+   "xf": 0,
+   "mixedWeightNew": null
+  },
+  {
+   "note": 3,
+   "start": 129,
+   "slotEnd": 194,
+   "melEnd": 194,
+   "xf": 1,
+   "mixedWeightNew": 0.5,
+   "mixedVsNewL2": 20.35202,
+   "oldContentL2_afterRemix_vsNew": 40.70404,
+   "mixedIsConvexAvg": true
+  },
+  {
+   "note": 4,
+   "start": 194,
+   "slotEnd": 259,
+   "melEnd": 259,
+   "xf": 0,
+   "mixedWeightNew": null
+  },
+  {
+   "note": 5,
+   "start": 258,
+   "slotEnd": 323,
+   "melEnd": 323,
+   "xf": 1,
+   "mixedWeightNew": 0.5,
+   "mixedVsNewL2": 15.56383,
+   "oldContentL2_afterRemix_vsNew": 31.12766,
+   "mixedIsConvexAvg": true
+  }
+ ],
+ "mixedFrameL2": {
+  "129": {
+   "prevContentL2": 51.41532,
+   "newFrame0L2": 21.35543
+  },
+  "258": {
+   "prevContentL2": 50.23494,
+   "newFrame0L2": 26.10533
+  }
+ },
+ "sourceFiles": [
+  "xf_applied_check.json",
+  "before_after_metrics.json"
+ ],
+ "perFileBoundaryMetrics": {
+  "面包会有的_steps40_short.wav": {
+   "B_boundary": {
+    "adjacentCorr_median": 0.9366,
+    "adjacentCorr_p01": 0.6582,
+    "adjacentCorr_min": 0.5502,
+    "boundaryCorr": [
+     {
+      "boundarySec": 0.75,
+      "minCorrIn50ms": 0.5597,
+      "atSec": 0.7663,
+      "relMs": 16.3
+     },
+     {
+      "boundarySec": 1.5,
+      "minCorrIn50ms": 0.5502,
+      "atSec": 1.5093,
+      "relMs": 9.3
+     },
+     {
+      "boundarySec": 2.25,
+      "minCorrIn50ms": 0.7796,
+      "atSec": 2.2291,
+      "relMs": -20.9
+     },
+     {
+      "boundarySec": 3.0,
+      "minCorrIn50ms": 0.5627,
+      "atSec": 2.9954,
+      "relMs": -4.6
+     }
+    ],
+    "boundaryCorrMean": 0.613,
+    "boundaryCorrMin": 0.5502,
+    "ratioBoundaryToMedian": 0.655,
+    "envelopeJump_10ms": [
+     {
+      "boundarySec": 0.75,
+      "maxJumpDbPer10ms": -19.72,
+      "atSec": 0.72
+     },
+     {
+      "boundarySec": 1.5,
+      "maxJumpDbPer10ms": -11.88,
+      "atSec": 1.48
+     },
+     {
+      "boundarySec": 2.25,
+      "maxJumpDbPer10ms": 13.07,
+      "atSec": 2.25
+     },
+     {
+      "boundarySec": 3.0,
+      "maxJumpDbPer10ms": 6.82,
+      "atSec": 3.0
+     }
+    ],
+    "envelopeDip": [
+     {
+      "boundarySec": 0.75,
+      "minEnvDb": -38.14,
+      "maxEnvDb": -2.33,
+      "dipDb": 35.81
+     },
+     {
+      "boundarySec": 1.5,
+      "minEnvDb": -20.18,
+      "maxEnvDb": -2.38,
+      "dipDb": 17.8
+     },
+     {
+      "boundarySec": 2.25,
+      "minEnvDb": -29.39,
+      "maxEnvDb": -2.08,
+      "dipDb": 27.31
+     },
+     {
+      "boundarySec": 3.0,
+      "minEnvDb": -16.16,
+      "maxEnvDb": -2.77,
+      "dipDb": 13.4
+     }
+    ],
+    "singleFrameHoles": [],
+    "dcStepAtBoundary": [
+     {
+      "boundarySec": 0.75,
+      "dcBefore10ms": -0.00035,
+      "dcAfter10ms": 0.00139,
+      "step": 0.00174
+     },
+     {
+      "boundarySec": 1.5,
+      "dcBefore10ms": 0.00318,
+      "dcAfter10ms": -0.00025,
+      "step": -0.00343
+     },
+     {
+      "boundarySec": 2.25,
+      "dcBefore10ms": -0.00694,
+      "dcAfter10ms": 0.00036,
+      "step": 0.0073
+     },
+     {
+      "boundarySec": 3.0,
+      "dcBefore10ms": -0.00187,
+      "dcAfter10ms": -0.01481,
+      "step": -0.01294
+     }
+    ]
+   }
+  },
+  "s3s2_fixed_steps20_5notes.wav": {
+   "B_boundary": {
+    "adjacentCorr_median": 0.9355,
+    "adjacentCorr_p01": 0.6716,
+    "adjacentCorr_min": 0.5071,
+    "boundaryCorr": [
+     {
+      "boundarySec": 0.75,
+      "minCorrIn50ms": 0.6621,
+      "atSec": 0.7663,
+      "relMs": 16.3
+     },
+     {
+      "boundarySec": 1.5,
+      "minCorrIn50ms": 0.6962,
+      "atSec": 1.5209,
+      "relMs": 20.9
+     },
+     {
+      "boundarySec": 2.25,
+      "minCorrIn50ms": 0.6578,
+      "atSec": 2.2291,
+      "relMs": -20.9
+     },
+     {
+      "boundarySec": 3.0,
+      "minCorrIn50ms": 0.5071,
+      "atSec": 2.9954,
+      "relMs": -4.6
+     }
+    ],
+    "boundaryCorrMean": 0.6308,
+    "boundaryCorrMin": 0.5071,
+    "ratioBoundaryToMedian": 0.674,
+    "envelopeJump_10ms": [
+     {
+      "boundarySec": 0.75,
+      "maxJumpDbPer10ms": -17.95,
+      "atSec": 0.72
+     },
+     {
+      "boundarySec": 1.5,
+      "maxJumpDbPer10ms": 13.06,
+      "atSec": 1.5
+     },
+     {
+      "boundarySec": 2.25,
+      "maxJumpDbPer10ms": -17.08,
+      "atSec": 2.22
+     },
+     {
+      "boundarySec": 3.0,
+      "maxJumpDbPer10ms": 13.87,
+      "atSec": 3.0
+     }
+    ],
+    "envelopeDip": [
+     {
+      "boundarySec": 0.75,
+      "minEnvDb": -34.0,
+      "maxEnvDb": -3.3,
+      "dipDb": 30.7
+     },
+     {
+      "boundarySec": 1.5,
+      "minEnvDb": -28.11,
+      "maxEnvDb": -3.28,
+      "dipDb": 24.83
+     },
+     {
+      "boundarySec": 2.25,
+      "minEnvDb": -34.62,
+      "maxEnvDb": -2.81,
+      "dipDb": 31.81
+     },
+     {
+      "boundarySec": 3.0,
+      "minEnvDb": -23.67,
+      "maxEnvDb": -2.85,
+      "dipDb": 20.81
+     }
+    ],
+    "singleFrameHoles": [],
+    "dcStepAtBoundary": [
+     {
+      "boundarySec": 0.75,
+      "dcBefore10ms": 0.01183,
+      "dcAfter10ms": 0.01285,
+      "step": 0.00103
+     },
+     {
+      "boundarySec": 1.5,
+      "dcBefore10ms": 0.01557,
+      "dcAfter10ms": 0.01114,
+      "step": -0.00443
+     },
+     {
+      "boundarySec": 2.25,
+      "dcBefore10ms": 0.01093,
+      "dcAfter10ms": 0.00872,
+      "step": -0.00221
+     },
+     {
+      "boundarySec": 3.0,
+      "dcBefore10ms": 0.01304,
+      "dcAfter10ms": 0.00636,
+      "step": -0.00668
+     }
+    ]
+   }
+  }
+ }
+}

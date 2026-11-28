@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "面包会有的 (smoke test)",
+    "language": "zh",
+    "bpm": 80,
+    "key": "C",
+    "timeSig": [4, 4],
+    "sampleRate": 44100,
+    "creator": "SVS-Agent stage2",
+    "usage": "personal-noncommercial",
+    "licenseNote": "Voicebank Qixuan v2.7.0 — see E:\\svs\\qixuan\\Qixuan_v2.7.0_DiffSinger_OpenUtau\\Terms_of_Use.zh-CN.pdf. No redistribution / no commercial use assumed."
+  },
+  "sections": [
+    { "id": "s1", "name": "A", "start": 0.0, "end": 3.75, "label": "verse" }
+  ],
+  "tracks": [
+    {
+      "id": "vocal",
+      "name": "Lead Vocal",
+      "singer": "qixuan-v2.7.0-diffsinger",
+      "engineHint": "diffsinger-onnx",
+      "notes": [
+        { "t0": 0.0,  "dur": 0.75, "midi": 67, "lyric": "面", "slur": false, "alias": null, "vel": 1.0, "vib": 0.0, "port": 0.0, "fall": 0.0, "breath": 0.0 },
+        { "t0": 0.75, "dur": 0.75, "midi": 64, "lyric": "包", "slur": false, "alias": null, "vel": 1.0, "vib": 0.0, "port": 0.0, "fall": 0.0, "breath": 0.0 },
+        { "t0": 1.5,  "dur": 0.75, "midi": 62, "lyric": "会", "slur": false, "alias": null, "vel": 1.0, "vib": 0.0, "port": 0.0, "fall": 0.0, "breath": 0.0 },
+        { "t0": 2.25, "dur": 0.75, "midi": 60, "lyric": "有", "slur": false, "alias": null, "vel": 1.0, "vib": 0.0, "port": 0.0, "fall": 0.0, "breath": 0.0 },
+        { "t0": 3.0,  "dur": 0.75, "midi": 62, "lyric": "的", "slur": false, "alias": null, "vel": 1.0, "vib": 0.0, "port": 0.0, "fall": 0.0, "breath": 0.0 }
+      ]
+    }
+  ]
+}

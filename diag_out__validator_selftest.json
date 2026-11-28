@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "case": "baseline 正常",
+      "expectOk": true,
+      "gotOk": true,
+      "errorCodes": [],
+      "pass": true
+    },
+    {
+      "case": "重叠音符",
+      "expectOk": false,
+      "gotOk": false,
+      "errorCodes": [
+        "S3"
+      ],
+      "pass": true
+    },
+    {
+      "case": "dur<=0",
+      "expectOk": false,
+      "gotOk": false,
+      "errorCodes": [
+        "S3"
+      ],
+      "pass": true
+    },
+    {
+      "case": "超音域",
+      "expectOk": false,
+      "gotOk": false,
+      "errorCodes": [
+        "S4"
+      ],
+      "pass": true
+    },
+    {
+      "case": "slur 出现在首音符",
+      "expectOk": false,
+      "gotOk": false,
+      "errorCodes": [
+        "S6"
+      ],
+      "pass": true
+    },
+    {
+      "case": "参数越界 vib=5",
+      "expectOk": false,
+      "gotOk": false,
+      "errorCodes": [
+        "S10"
+      ],
+      "pass": true
+    },
+    {
+      "case": "段落重叠",
+      "expectOk": false,
+      "gotOk": false,
+      "errorCodes": [
+        "S2"
+      ],
+      "pass": true
+    },
+    {
+      "case": "歌词缺失",
+      "expectOk": false,
+      "gotOk": false,
+      "errorCodes": [
+        "S5"
+      ],
+      "pass": true
+    },
+    {
+      "case": "melisma 合法",
+      "expectOk": true,
+      "gotOk": true,
+      "errorCodes": [],
+      "pass": true
+    }
+  ],
+  "allPass": true
+}

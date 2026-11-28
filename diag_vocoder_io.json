@@ -1,0 +1,63 @@
+﻿{
+ "path": "E:\\svs\\vocoder_2025.02.onnx",
+ "sizeBytes": 56616643,
+ "producer": [
+  "pytorch",
+  "1.13.1"
+ ],
+ "inputs": [
+  {
+   "name": "mel",
+   "dims": [
+    1,
+    "n_frames",
+    128
+   ],
+   "elem": "FLOAT"
+  },
+  {
+   "name": "f0",
+   "dims": [
+    1,
+    "n_frames"
+   ],
+   "elem": "FLOAT"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "waveform",
+   "dims": [
+    1,
+    "n_samples"
+   ],
+   "elem": "FLOAT"
+  }
+ ],
+ "opset": [
+  "ai.onnx:15"
+ ],
+ "directConsumers": [
+  {
+   "op": "Transpose",
+   "name": "/Transpose",
+   "in": [
+    "mel"
+   ],
+   "out": [
+    "/Transpose_output_0"
+   ]
+  },
+  {
+   "op": "Unsqueeze",
+   "name": "/generator/Unsqueeze",
+   "in": [
+    "f0",
+    "/generator/Constant_output_0"
+   ],
+   "out": [
+    "/generator/Unsqueeze_output_0"
+   ]
+  }
+ ]
+}

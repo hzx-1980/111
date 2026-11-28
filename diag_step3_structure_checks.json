@@ -1,0 +1,304 @@
+{
+  "tool": "stage3/step3 (Stage3 Step3 静态诊断)",
+  "generatedAt": "2026-11-28T02:0x+08:00",
+  "nature": "本文件只汇总【已存在文件中的数值】与【源码行号引用】，不包含任何新推理/渲染/测量。",
+  "evidencePolicy": "凡 source 字段标注为 exists 的，数值逐字取自对应文件；标注为 derived 的，由前者做算术得出；标注为 unverified 的，本阶段无法核实。",
+
+  "sourceVersion": {
+    "engines.py": {
+      "path": "src/engines.py",
+      "bytes": 29772,
+      "lines": 554,
+      "sha256_prefix32": "072839F2DB4F6EE7002337E058A3D42F",
+      "note": "当前生效版本（Stage3 Step2 修改后）"
+    },
+    "older_snapshots": [
+      {"path": "stage3/stage3_step2_backup_2/src/engines.py", "bytes": 24190, "sha256_prefix32": "4313A9F85C3AA719842194E69095D2CE", "note": "Step2 修改前（已含 Step1 电平修复）"},
+      {"path": "stage3/review_package/src/engines.py", "bytes": 22116, "sha256_prefix32": "C3F99068321F421B012A77C6726FCBA3", "note": "Stage3 第一步打包副本，更旧，不得当当前版本"}
+    ]
+  },
+
+  "acousticModel": {
+    "path": "E:/svs/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/0101_qixuan_muon1_acoustic.qixuan.onnx",
+    "bytes": 279965524,
+    "bytesSource": "exists (directory listing)",
+    "onnxOpenedThisStage": false,
+    "dsconfig": {
+      "source": "exists: E:/svs/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsconfig.yaml",
+      "hidden_size": 384,
+      "use_lang_id": true,
+      "use_key_shift_embed": true,
+      "use_speed_embed": true,
+      "use_energy_embed": false,
+      "use_breathiness_embed": true,
+      "use_voicing_embed": true,
+      "use_tension_embed": false,
+      "use_continuous_acceleration": true,
+      "use_variable_depth": true,
+      "max_depth": 0.6,
+      "sample_rate": 44100,
+      "hop_size": 512,
+      "win_size": 2048,
+      "fft_size": 2048,
+      "num_mel_bins": 128,
+      "mel_fmin": 40,
+      "mel_fmax": 16000,
+      "mel_base": "e",
+      "mel_scale": "slaney",
+      "vocoder": "pc_nsf_hifigan_44.1k_hop512_128bin_2025.02"
+    },
+    "phonemes": {"source": "exists: 0101_qixuan_muon1_acoustic.phonemes.json", "symbols": 149, "note": "AP=1, EP=2, GS=3, SP=4"},
+    "languages": {"source": "exists: 0101_qixuan_muon1_acoustic.languages.json", "value": {"en": 1, "ja": 2, "zh": 3}},
+    "codeFeedKeys": {
+      "source": "src/engines.py L306-L317",
+      "keys": ["tokens", "languages", "durations", "f0", "breathiness", "voicing", "gender", "velocity", "depth", "steps"],
+      "output": "mel"
+    }
+  },
+
+  "vocoder": {
+    "path": "E:/svs/vocoder_2025.02.onnx",
+    "bytes": 56616643,
+    "ioSource": "exists: stage3/vocoder_io.json",
+    "producer": ["pytorch", "1.13.1"],
+    "opset": ["ai.onnx:15"],
+    "inputs": [
+      {"name": "mel", "dims": [1, "n_frames", 128], "elem": "FLOAT"},
+      {"name": "f0", "dims": [1, "n_frames"], "elem": "FLOAT"}
+    ],
+    "outputs": [{"name": "waveform", "dims": [1, "n_samples"], "elem": "FLOAT"}],
+    "directConsumers": [
+      {"op": "Transpose", "name": "/Transpose", "in": ["mel"]},
+      {"op": "Unsqueeze", "name": "/generator/Unsqueeze", "in": ["f0", "/generator/Constant_output_0"]}
+    ],
+    "yaml": {
+      "source": "exists: E:/svs/vocoder.yaml",
+      "name": "pc_nsf_hifigan_44.1k_hop512_128bin_2025.02",
+      "sample_rate": 44100,
+      "hop_size": 512,
+      "win_size": 2048,
+      "fft_size": 2048,
+      "num_mel_bins": 128,
+      "mel_fmin": 40,
+      "mel_fmax": 16000,
+      "mel_base": "e",
+      "mel_scale": "slaney",
+      "pitch_controllable": true
+    }
+  },
+
+  "compatibility": {
+    "method": "逐项比对 acoustic dsconfig / vocoder yaml / vocoder_io / engines.py 常量",
+    "items": [
+      {"id": "K1", "name": "sample_rate", "acoustic": 44100, "vocoder": 44100, "code": 44100, "verdict": "MATCH"},
+      {"id": "K2", "name": "hop_size", "acoustic": 512, "vocoder": 512, "code": 512, "verdict": "MATCH"},
+      {"id": "K3", "name": "win/fft", "acoustic": "2048/2048", "vocoder": "2048/2048", "code": "unused", "verdict": "MATCH"},
+      {"id": "K4", "name": "num_mel_bins", "acoustic": 128, "vocoder": 128, "code": 128, "verdict": "MATCH"},
+      {"id": "K5", "name": "mel_fmin/fmax", "acoustic": "40/16000", "vocoder": "40/16000", "code": "unused", "verdict": "MATCH"},
+      {"id": "K6", "name": "mel_base/scale", "acoustic": "e/slaney", "vocoder": "e/slaney", "code": "unused", "verdict": "MATCH"},
+      {"id": "K7", "name": "f0_channel", "acoustic": 1, "vocoder": 1, "code": "reshape(1,-1)", "verdict": "MATCH"},
+      {"id": "K8", "name": "mel_frames==f0_frames", "value": 323, "source": "exists: stage3/step2/render_once/render_summary.json timeline", "verdict": "MATCH"},
+      {"id": "K9", "name": "voicebank_vocoder_pairing", "value": "pc_nsf_hifigan_44.1k_hop512_128bin_2025.02 (same in both)", "verdict": "MATCH"},
+      {"id": "K11", "name": "language_id_table", "value": "zh=3 used everywhere; other languages untested", "verdict": "CONDITIONAL"},
+      {"id": "K12", "name": "f0_semantics", "value": "vocoder pitch_controllable=true; code feeds piecewise-constant f0 with 1-frame steps; whether f0==0 is a valid unvoiced marker is not statically verifiable", "verdict": "UNVERIFIED"}
+    ],
+    "summary": "形状/采样率/mel 参数 100% 自洽；未发现形状类硬错误。数值刻度与 f0 语义无法静态证明。"
+  },
+
+  "timeline": {
+    "source": "exists: stage3/step2/render_once/render_summary.json",
+    "sr": 44100,
+    "hop": 512,
+    "fps": 86.1328125,
+    "frameMs": 11.61,
+    "endSec": 3.75,
+    "totalFramesPreAlloc": 324,
+    "melFrames": 323,
+    "f0Frames": 323,
+    "vocoderSamples": 165376,
+    "melFramesTimesHop": 165376,
+    "wavSamples": 165376,
+    "roundVsCeil": {"round": 323, "ceil": 323},
+    "derived": {"endSecTimesFps": 322.998, "wavDurationSec": 3.7500226757369615},
+    "notes": [
+      {"note": 1, "lyric": "面", "midi": 67, "t0": 0.0, "startRound": 0, "startCeil": 0, "slot": 65, "melFrames": 65, "end": 65, "prevEndSlot": null, "gap": null, "xfFrames": 0},
+      {"note": 2, "lyric": "包", "midi": 64, "t0": 0.75, "startRound": 65, "startCeil": 65, "slot": 65, "melFrames": 65, "end": 130, "prevEndSlot": 65, "gap": 0, "xfFrames": 0},
+      {"note": 3, "lyric": "会", "midi": 62, "t0": 1.5, "startRound": 129, "startCeil": 130, "slot": 65, "melFrames": 65, "end": 194, "prevEndSlot": 130, "gap": -1, "xfFrames": 1},
+      {"note": 4, "lyric": "有", "midi": 60, "t0": 2.25, "startRound": 194, "startCeil": 194, "slot": 65, "melFrames": 65, "end": 259, "prevEndSlot": 194, "gap": 0, "xfFrames": 0},
+      {"note": 5, "lyric": "的", "midi": 62, "t0": 3.0, "startRound": 258, "startCeil": 259, "slot": 65, "melFrames": 65, "end": 323, "prevEndSlot": 259, "gap": -1, "xfFrames": 1}
+    ],
+    "findings": [
+      {"id": "T5", "text": "帧级空洞：无（gap 只出现 0 与 -1）", "verdict": "PASS"},
+      {"id": "T6", "text": "尾部截断：无（第 5 音符 end=323，ncut=323）", "verdict": "PASS"},
+      {"id": "T8", "text": "音符落点抖动：音符 3 / 5 比精确时刻早 1 帧（11.61 ms），原因 start 与 slot 各自 round", "verdict": "RISK_EXISTS_NOT_MAIN_CAUSE"}
+    ]
+  },
+
+  "crossfade": {
+    "source": "exists: stage3/step2/xf_applied_check.json + stage3/step2/boundary_diagnostics.json",
+    "targetFrames": 1,
+    "targetMs": 15.0,
+    "appliedCount": 2,
+    "hardJointCount": 2,
+    "applied": [
+      {"boundarySec": 1.5, "frame": 129, "oldNote": 2, "newNote": 3, "mixedWeightNew": 0.5, "prevContentL2": 51.41532, "newFrame0L2": 21.35543, "mixedIsConvexAvg": true},
+      {"boundarySec": 3.0, "frame": 258, "oldNote": 4, "newNote": 5, "mixedWeightNew": 0.5, "prevContentL2": 50.23494, "newFrame0L2": 26.10533, "mixedIsConvexAvg": true}
+    ],
+    "notApplied": [
+      {"boundarySec": 0.75, "frame": 65, "reason": "gap=0 帧级平接，无重叠数据（不得伪造）"},
+      {"boundarySec": 2.25, "frame": 194, "reason": "gap=0 帧级平接，无重叠数据（不得伪造）"}
+    ],
+    "derived": {"energyRatioPrevToNew_at_1.5s": 2.41, "energyRatioPrevToNew_at_3.0s": 1.92, "mixedFramesTotalMs": 23.22}
+  },
+
+  "structuralChecks": {
+    "source": "src/engines.py (29772 B) 逐行阅读",
+    "items": [
+      {"id": "C1", "claim": "只加载 acoustic + vocoder 两个 session", "evidence": "_make_sessions() L68-L79", "class": "source"},
+      {"id": "C2", "claim": "dsdur / dsvariance / dspitch 从未被 InferenceSession 打开", "evidence": "grep 全 src 只命中 L164 与 L191（注释与 capabilities 字符串）", "class": "source"},
+      {"id": "C3", "claim": "f0 每音符为常数方波", "evidence": "L310 np.full((1,mf_exp),hz)；L332 np.full(keep,hz)", "class": "source"},
+      {"id": "C4", "claim": "breathiness 恒 0 / velocity 恒 1 / gender 恒 0", "evidence": "L234, L230, L236 + song.json breath=0 vel=1.0", "class": "source"},
+      {"id": "C5", "claim": "voicing 只有 3 种取值（0.0 / 0.55 / 1.0），阶梯无过渡", "evidence": "L221-L229 + L319-L325", "class": "source"},
+      {"id": "C6", "claim": "辅音时长 = round(0.055*44100/512) = 5 帧 = 58 ms，对全部音素相同", "evidence": "_alloc() L200-L207", "class": "source"},
+      {"id": "C7", "claim": "每音符 mel 长度 = slot（65 帧），由 durations 切分强制实现", "evidence": "L298-L304 mf_exp=sum(durs_row)=65；render_summary.json 实产 65", "class": "source+exists"},
+      {"id": "C8", "claim": "song.json 的 vib/port/fall 字段引擎完全不读", "evidence": "note_plan() L210-L239 只读 vel/breath/gender/lyric/midi/t0/dur", "class": "source"},
+      {"id": "C9", "claim": "_f0_from_notes() 是死代码", "evidence": "L143-L157 定义，render() 内无引用", "class": "source"},
+      {"id": "C10", "claim": "模型在应唱区自产的静音帧没有任何处理", "evidence": "L328-L337 只处理 sil=keep-keep_full>0 的尾部", "class": "source"},
+      {"id": "C11", "claim": "mel 未做任何归一/裁剪直接送声码器", "evidence": "L411-L413", "class": "source"},
+      {"id": "C12", "claim": "voicing / breathiness 是模型声明要用的 embed，却被常数覆盖", "evidence": "dsconfig use_breathiness_embed=true / use_voicing_embed=true vs C3/C4", "class": "source+exists"}
+    ]
+  },
+
+  "auxModels": {
+    "note": "三个辅助模型均未接入（源码事实）。以下为只读 dsconfig.yaml 的静态信息。",
+    "allReadOnlyFrom": "E:/svs/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/",
+    "items": [
+      {"family": "dsdur", "file": "0102_qixuan_newdict_dur.qixuan.linguistic.onnx", "bytes": 25409976, "hidden_size": 256},
+      {"family": "dsdur", "file": "0102_qixuan_newdict_dur.qixuan.dur.onnx", "bytes": 14341523},
+      {"family": "dsdur", "config": {"predict_dur": true, "predict_breathiness": true, "predict_voicing": true, "predict_energy": false, "predict_tension": false, "sample_rate": 44100, "hop_size": 512},
+       "danglingReference": "dsconfig 声明的 variance 文件 0102_qixuan_newdict_dur.qixuan.variance.onnx 在目录中不存在"},
+      {"family": "dsvariance", "file": "0102_qixuan_muon1_multivar.qixuan.linguistic.onnx", "bytes": 25443762, "hidden_size": 256},
+      {"family": "dsvariance", "file": "0102_qixuan_muon1_multivar.qixuan.variance.onnx", "bytes": 23504232},
+      {"family": "dsvariance", "config": {"predict_dur": false, "predict_breathiness": true, "predict_voicing": true, "predict_tension": false, "sample_rate": 44100, "hop_size": 512}},
+      {"family": "dspitch", "file": "0102_qixuan_muon1_pitch.qixuan.linguistic.onnx", "bytes": 25397794, "hidden_size": 256},
+      {"family": "dspitch", "file": "0102_qixuan_muon1_pitch.qixuan.pitch.onnx", "bytes": 59525074},
+      {"family": "dspitch", "config": {"use_expr": true, "use_note_rest": true, "sample_rate": 44100, "hop_size": 512}}
+    ],
+    "findings": [
+      {"id": "D1", "text": "hidden_size：acoustic=384，三个辅助模型 linguistic=256；跨模型 encoder 拼接不可直接连通", "class": "exists"},
+      {"id": "D2", "text": "phonemize 极简解析器只从 entries: 行开始（实测在 dsdict-zh.yaml 第 294 行），不会误读 symbols: 段（146 项）", "class": "source+exists"},
+      {"id": "D3", "text": "存在 4 份不同的 *.phonemes.json（acoustic/dur/multivar/pitch，字节 2339/2306/2339/2300）；接入时必须换表，否则 ID 错位", "class": "exists"},
+      {"id": "D4", "text": "dspitch use_note_rest=true，说明 rest 由 durations 展开建模（与 durations 语义疑点同源）", "class": "exists"}
+    ]
+  },
+
+  "durationsSemantics": {
+    "status": "UNVERIFIED_HYPOTHESIS",
+    "codeFacts": {
+      "n_frames_computed": "round(note.dur * fps) = 65",
+      "alloc": "cons=round(0.055*44100/512)=4.74->min(max(3,5), max(3,65//3)) = 5 ; vowel = 60",
+      "durations_fed": [5, 60],
+      "F": 65,
+      "slot": 65,
+      "source": "src/engines.py L210-L239 / L298-L309 / L340-L341"
+    },
+    "observation": "代码把 durations 当作帧数并用其累加和作为条件数组长度 F；F 恰好等于 slot，因此 mel 总长永远等于 note.dur，模型没有输出 rest 或自决时长的空间。",
+    "possibleImplication": "若 acoustic 对 durations 的解释不是帧而是其它单位（或若 dur 模型本应给出 ph_dur 帧数而此处由启发式代替），则模型的时长/收尾行为可能与训练分布偏离。",
+    "howToFalsify": "读取 dsdur.dur.onnx 与 acoustic.onnx 的 IO 与关键节点（Expand/CumSum/Cast），以及 DiffSinger 的 ph_dur->frame 换算；均不需要推理。",
+    "verdict": "本阶段无法判定；列为实验 E1。"
+  },
+
+  "historicalDataConsistency": {
+    "focus": "1-4 kHz 占比不一致",
+    "entries": [
+      {"source": "exists: stage3/audit_steps40.json", "measurement": "out/面包会有的_steps40_short.wav", "field": "spectrum.bands['1000-4000Hz'].energyPct", "value": 45.753, "totalPower": 2158069263.258696, "nfft": 262144, "includesDC": true},
+      {"source": "exists: stage3/audit_steps8.json", "measurement": "out/面包会有的_steps8_short.wav", "field": "spectrum.bands['1000-4000Hz'].energyPct", "value": 53.428, "totalPower": 2007025761.3133183, "nfft": 262144},
+      {"source": "exists: stage3/audit_soft.json", "measurement": "out/面包会有的_steps40_温和版.wav", "field": "spectrum.bands['1000-4000Hz'].energyPct", "value": 45.754, "totalPower": 90437200.70360611, "note": "与 steps40 几乎一致 → 温和版为纯增益"},
+      {"source": "exists: stage3/deep_steps40.json", "measurement": "steps40", "field": "harmonicSummary.bandMedian['2k-4k']", "value": 21.9, "note": "口径=非谐波残差内部频带中位数，不可与全能量占比比较"},
+      {"source": "exists: stage3/hypo_out.txt / stage3/loudness_out.txt", "measurement": "steps40 / 温和版 / 候选A/B/C", "field": "relBands['1000-4000']", "value": 45.776, "note": "与 audit 的 45.753 差 0.023 个百分点 → 同一口径"},
+      {"source": "exists: stage3/step2/before_after_metrics.json", "measurement": "steps40 / steps20", "field": "files.*.D_spectrum.bandPct['1000-4000']", "value": [56.76, 56.33], "nfft": 262144, "note": "同时 200-1000 为 38.57/39.89，而 audit 的 200-1000 为 50.58 → 差约 11-12 个百分点，方向相反，说明是分母口径差"}
+    ],
+    "gap": {"value": "56.76 - 45.753 = 11.007 个百分点（1-4kHz）；50.58 - 38.57 = 12.01（200-1kHz）"},
+    "conclusion": "UNRESOLVABLE_STATICALLY",
+    "reportRule": "不得作为确定性结论引用；本阶段不为此重跑高负载分析（用户明令）。"
+  },
+
+  "listedButAbsent": [
+    {"declared": "stage3/audit_steps40.json 等 8 个 Stage3 第一步数据文件", "status": "存在"},
+    {"declared": "stage3/step2/boundary_diagnostics.json", "status": "存在（派生汇总文件，非原始测量）"},
+    {"declared": "stage3/audio_diagnosis.md", "status": "该路径不存在；实际为项目根 audio_diagnosis.md"},
+    {"declared": "dsdur/dsconfig.yaml 中 variance 文件", "status": "该 onnx 不存在（配置悬空引用）"}
+  ],
+
+  "candidateRootCauses": {
+    "note": "全部为候选，未经验证；排序依据为静态证据强度。",
+    "rumble": [
+      {"rank": 1, "id": "R1", "title": "元音能量压在基频、频谱倾斜过陡（厚/闷/糊）", "evidence": "deep_steps40.harmonicSummary.h2minusH1_dB_median=-3.1; audit_steps40.spectrum.topSpectralPeaks[0]=293.7Hz relDb 0.0; strongestLFPeak_energyPctOfTotalAbove20Hz=1.512", "strength": "MEDIUM_STRONG"},
+      {"rank": 2, "id": "R2", "title": "f0==0 段被 pc_nsf_hifigan 以 hop 频率(86.13Hz)激励", "evidence": "阶段2报告.md §3.2 实测记录；当前 keep_full==mel==65 理论上无 rest 尾；f0_all 未落盘", "strength": "WEAK_MEDIUM_UNVERIFIED"},
+      {"rank": 3, "id": "R3", "title": "交界处低频台阶/冲击", "evidence": "boundary_diagnostics.dcStepAtBoundary (before -0.01294 @3.0s, after -0.00668); audio_diagnosis §2.6 DC 局部负峰 -0.03~-0.05", "strength": "MEDIUM"},
+      {"rank": 4, "id": "R4", "title": "交界 -18dB 凹陷后接瞬态", "evidence": "boundary_diagnostics.envelopeJump_10ms: 0.75s -17.95dB, 2.25s -17.08dB; envelopeDip 30.7/31.8dB", "strength": "MEDIUM"},
+      {"rank": 5, "id": "R5", "title": "逐音符独立渲染造成每字独立发声", "evidence": "§10 结构；xf_applied_check prevContentL2 ≈50 vs newFrame0L2 ≈21-26", "strength": "MEDIUM"},
+      {"rank": 6, "id": "R6", "title": "真低频", "verdict": "EXCLUDED", "evidence": "audit_steps40 bands 20-200Hz=0.045%, 20-60Hz=0.009%, 无 50/60/86Hz 峰"},
+      {"rank": 7, "id": "R7", "title": "DC 偏移", "verdict": "EXCLUDED", "evidence": "dcPowerPct=0.0369; 修复后 DC≈0"}
+    ],
+    "harshness": [
+      {"rank": 1, "id": "S1", "title": "breathiness/voicing 被常数/二值阶梯替代，与训练分布不匹配", "evidence": "engines.py L221-L229/L234/L313-L315; dsconfig use_voicing_embed=true/use_breathiness_embed=true; dsvariance predict_breathiness/voicing=true", "strength": "MEDIUM_STRONG"},
+      {"rank": 2, "id": "S2", "title": "1-4kHz 能量占比偏高", "evidence": "口径 B: 56.76%/56.33%/53.43%; 口径 A: 45.753% — 口径不统一", "strength": "MEDIUM_BUT_CALIBER_AMBIGUOUS"},
+      {"rank": 3, "id": "S3", "title": "非谐波残差（毛/颗粒）", "evidence": "deep_steps40.harmonicSummary residualPctMedian=12.9%, hnrDbMedian=8.2dB, bandMedian 800-2k=56.9%, 2k-4k=21.9%", "strength": "MEDIUM"},
+      {"rank": 4, "id": "S4", "title": "声码器输入刻度不匹配", "evidence": "L411-L413 无归一；无人可静态核实", "strength": "WEAK_HYPOTHESIS"},
+      {"rank": 5, "id": "S5", "title": "过零率异常高", "evidence": "before_after_metrics D_spectrum.zeroCrossingsPerSec 3665/3487", "strength": "MEDIUM"},
+      {"rank": 6, "id": "S6", "title": "steps=20 采样噪声", "evidence": "f0_validation anomalyCount 11 -> 25; steps8 1-4k 53.4% vs steps40 45.8%", "strength": "WEAK_MEDIUM"},
+      {"rank": 7, "id": "S7", "title": "电平过高", "verdict": "EXCLUDED_AS_ROOT_CAUSE", "evidence": "Step2 降 -1.1dB 后用户仍报刺耳；纯增益版相对频带逐位相同"},
+      {"rank": 8, "id": "S8", "title": ">8kHz 嘶声", "verdict": "EXCLUDED", "evidence": "audit_steps40 bands 8000-16000Hz=0.916%"}
+    ],
+    "timbre": [
+      {"rank": 1, "id": "N1", "title": "f0 是常数方波（无起音滑音/颤音/漂移）", "evidence": "L310/L332；vib/port/fall 未读取"},
+      {"rank": 2, "id": "N2", "title": "元音时长恒为 slot-5，无收缩/释放", "evidence": "_alloc L200-L207; 5 音符元音均 60 帧"},
+      {"rank": 3, "id": "N3", "title": "辅音时长对所有音素固定 58ms", "evidence": "_alloc；m/b/h/y/d 全部 5 帧"},
+      {"rank": 4, "id": "N4", "title": "逐音符独立前向，无乐句上下文", "evidence": "render() 循环 L285"},
+      {"rank": 5, "id": "N5", "title": "voicing 取值分布与训练时不同", "evidence": "L221-L229"},
+      {"rank": 6, "id": "N6", "title": "durations 单位疑点", "evidence": "durationsSemantics", "strength": "UNVERIFIED"},
+      {"rank": 7, "id": "N7", "title": "gender 恒 0 且 key_shift/speed embed 未被使用", "evidence": "dsconfig vs L236/L313"}
+    ],
+    "discontinuity": [
+      {"rank": 1, "id": "B1", "title": "每音符独立起落（-18dB 收尾 / +13dB 起音）", "status": "EXISTS"},
+      {"rank": 2, "id": "B2", "title": "交界 mel 能量级差约 2 倍", "status": "EXISTS"},
+      {"rank": 3, "id": "B3", "title": "2 个交界硬接", "status": "EXISTS_USER_ACCEPTED"},
+      {"rank": 4, "id": "B4", "title": "start/slot 各自 round 造成 ±0.5 帧抖动", "status": "EXISTS"},
+      {"rank": 5, "id": "B5", "title": "1 帧混合压在辅音起音帧", "status": "APPLIED_LIMITED_EFFECT"},
+      {"rank": 6, "id": "B6", "title": "样本级爆音", "verdict": "EXCLUDED"},
+      {"rank": 7, "id": "B7", "title": "帧级空洞", "verdict": "EXCLUDED"}
+    ]
+  },
+
+  "futureExperiments": {
+    "status": "PROPOSED_ONLY_NOT_EXECUTED",
+    "requireApprovalEach": true,
+    "zeroRender": [
+      {"id": "E0", "title": "plan() 静态核对（不加载模型）", "cost": "秒级", "answers": ["C7/C5/C6 的可复现落盘证据"]},
+      {"id": "E1", "title": "ONNX IO 静态检查（只读图结构，不建 session）", "cost": "秒级-分钟级/个", "answers": ["U1 durations 语义", "辅助模型接口"]},
+      {"id": "E2", "title": "4 份 phonemes.json 的 ID 表 diff", "cost": "秒级", "answers": ["K-1"]},
+      {"id": "E3", "title": "离线枚举 f0_all（不推理）", "cost": "秒级", "answers": ["U2 是否存在等长 f0==0 段"]}
+    ],
+    "singleRender": [
+      {"id": "E4", "singleVariable": "breathiness/voicing 曲线", "cost": "steps=20 5音符 ≈ 110-120s"},
+      {"id": "E5", "singleVariable": "f0 起音滑音 + 颤音", "cost": "同上"},
+      {"id": "E6", "singleVariable": "辅音时长按音素分档", "cost": "同上"},
+      {"id": "E7", "singleVariable": "steps 20 -> 40", "cost": "≈ 180-230s（最贵，最后做）"}
+    ],
+    "notRecommended": ["延长交界淡化", "盲目 EQ/压缩/限幅/高通", "一次接多个辅助模型", "整句一次前向", "训练/微调", "批量或长音频渲染"]
+  },
+
+  "thisStageActions": {
+    "modifiedSource": false,
+    "renderedAudio": false,
+    "ranInference": false,
+    "openedOnnx": false,
+    "installedPackages": false,
+    "downloadedFiles": false,
+    "modifiedVoicebank": false,
+    "killedProcesses": false,
+    "listened": false,
+    "presented": "静态审查 + 本诊断 JSON + 归档压缩包"
+  }
+}

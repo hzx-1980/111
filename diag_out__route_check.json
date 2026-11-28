@@ -1,0 +1,76 @@
+{
+  "startedAt": "2026-11-27 22:58:49",
+  "qixuan": {
+    "cpu": {
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "SSE42": true,
+      "AVX": true,
+      "AVX2": false,
+      "FMA3": true,
+      "F16C": true,
+      "AVX512F": false,
+      "processor": "AMD64 Family 21 Model 16 Stepping 1, AuthenticAMD"
+    },
+    "sessionCreateSec": 6.02,
+    "rssAfterLoad": {
+      "workingSetMB": 383,
+      "peakWorkingSetMB": 391
+    },
+    "trap": {
+      "tokens": 4,
+      "condF": 130,
+      "melFrames": 130,
+      "expectedIfCorrect": 130
+    },
+    "stepsCurve": [
+      {
+        "steps": 8,
+        "ok": true,
+        "totalSec": 31.85,
+        "audioSec": 3.7500226757369615,
+        "realtimeFactor": 8.5,
+        "vocoderSec": 12.55,
+        "rss": {
+          "workingSetMB": 435,
+          "peakWorkingSetMB": 496
+        }
+      },
+      {
+        "steps": 20,
+        "ok": true,
+        "totalSec": 54.89,
+        "audioSec": 3.7500226757369615,
+        "realtimeFactor": 14.6,
+        "vocoderSec": 12.66,
+        "rss": {
+          "workingSetMB": 435,
+          "peakWorkingSetMB": 497
+        }
+      }
+    ],
+    "rssFinal": {
+      "workingSetMB": 435,
+      "peakWorkingSetMB": 497
+    }
+  },
+  "cantor": {
+    "cantorBinary": null,
+    "cargo": null,
+    "rustc": null,
+    "link": null,
+    "cl": null,
+    "windowsSdk": false,
+    "msvc": false,
+    "otoIniDirs": []
+  },
+  "openutau": {
+    "openUtauDirs": [],
+    "dotnet": "C:\\Program Files\\dotnet\\dotnet.EXE"
+  },
+  "finishedAt": "2026-11-27 23:00:25"
+}

@@ -1,0 +1,174 @@
+{
+  "startedAt": "2026-11-27 22:39:04",
+  "steps": 8,
+  "timeoutSec": 200.0,
+  "threads": 3,
+  "notes": 2,
+  "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_fix8n2.wav",
+  "mem": [
+    {
+      "t": 0.0,
+      "loadPct": 79,
+      "availMB": 1682
+    },
+    {
+      "t": 8.9,
+      "loadPct": 83,
+      "availMB": 1349
+    },
+    {
+      "t": 35.2,
+      "loadPct": 83,
+      "availMB": 1326
+    }
+  ],
+  "loadSec": 8.92,
+  "renderSec": 26.28,
+  "ok": true,
+  "error": null,
+  "report": {
+    "engine": "diffsinger-onnx",
+    "steps": 8,
+    "depth": 0.6,
+    "layout": "per-note (T==F)",
+    "frames": 129,
+    "audioSec": 1.498,
+    "acousticSec": 14.0,
+    "vocoderSec": 10.82,
+    "totalSec": 24.82,
+    "realTimeFactor": 16.58,
+    "notes": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "t0": 0.0,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 5.94
+      },
+      {
+        "note": 2,
+        "lyric": "包",
+        "midi": 64,
+        "t0": 0.75,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "acousticSec": 7.1
+      }
+    ],
+    "plan": {
+      "missing": [],
+      "fps": 86.1328125,
+      "totalFrames": 130,
+      "durationSec": 1.509,
+      "estAcousticSec": 10.6,
+      "estVocoderSec": 9.2
+    },
+    "peakPreNorm": 0.9999509453773499
+  },
+  "noteTimings": [
+    {
+      "note": 1,
+      "lyric": "面",
+      "midi": 67,
+      "t0": 0.0,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 5.94,
+      "t": 17.3,
+      "loadPct": 84,
+      "availMB": 1306
+    },
+    {
+      "note": 2,
+      "lyric": "包",
+      "midi": 64,
+      "t0": 0.75,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "acousticSec": 7.1,
+      "t": 24.4,
+      "loadPct": 84,
+      "availMB": 1237
+    }
+  ],
+  "metrics": {
+    "file": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_fix8n2.wav",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitDepth": 16,
+    "samples": 66048,
+    "durationSec": 1.4977,
+    "peak": 0.998962,
+    "peakDbFS": -0.01,
+    "rms": 0.452669,
+    "rmsDbFS": -6.88,
+    "crestDb": 6.87,
+    "clipCount": 0,
+    "nearClipCount": 859,
+    "clipping": false,
+    "dcOffset": -0.003777,
+    "silenceRatio": 0.0,
+    "framesBelowMinus60dB": 0,
+    "firstSoundSec": 0.0,
+    "lastSoundSec": 1.4977,
+    "f0": {
+      "method": "ac_norm (primary) + yin (cross-check)",
+      "frames": 250,
+      "voicedFrames": 211,
+      "voicedRatio": 0.844,
+      "medianHz": 86.14,
+      "p05Hz": 86.13,
+      "p95Hz": 392.52,
+      "jumpFrames": 19,
+      "lowConfFrames": 39
+    },
+    "perNote": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "targetHz": 392.0,
+        "win": [
+          0.15,
+          0.6
+        ],
+        "voicedFrames": 69,
+        "measuredHz": 391.27,
+        "cents": -3.2,
+        "absCents": 3.2,
+        "centsIqr": 5.0,
+        "present": true
+      },
+      {
+        "note": 2,
+        "lyric": "包",
+        "midi": 64,
+        "targetHz": 329.63,
+        "win": [
+          0.9,
+          1.35
+        ],
+        "voicedFrames": 77,
+        "measuredHz": 86.13,
+        "cents": -2323.4,
+        "absCents": 2323.4,
+        "centsIqr": 0.0,
+        "yinHz": 86.13,
+        "yinCents": -2323.4,
+        "present": true
+      }
+    ],
+    "pitch": {
+      "notesMeasured": 2,
+      "notesTotal": 2,
+      "medianAbsCents": 1163.3,
+      "maxAbsCents": 2323.4,
+      "p95AbsCents": 2207.4,
+      "within25cents": 1,
+      "within50cents": 1
+    }
+  },
+  "finishedAt": "2026-11-27 22:39:48"
+}

@@ -1,0 +1,78 @@
+{
+  "song": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\src\\song.json",
+  "steps": 40,
+  "maxnotes": 0,
+  "tag": "PIPELINE40",
+  "stages": {
+    "validate": {
+      "exit": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "stats": {
+        "notes": 5,
+        "durationSec": 3.75,
+        "midiRange": [
+          60,
+          67
+        ],
+        "bpm": 80
+      }
+    },
+    "midi": {
+      "exit": 0,
+      "path": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\smoke.mid",
+      "bytes": 211,
+      "stdout": "WROTE C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\smoke.mid  211 bytes  tracks=2  mode=absolute"
+    },
+    "ustx": {
+      "exit": 0,
+      "path": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\smoke.ustx",
+      "bytes": 1512
+    },
+    "phonemize": {
+      "exit": 0,
+      "stdout": "dsdict entries=603  phoneme symbols=149  languages={'en': 1, 'ja': 2, 'zh': 3}\n  OK  #1 面  midi=67  0.00s  mian  ['zh/m', 'zh/ian'] -> [29, 86]\n  OK  #2 包  midi=64  0.75s  bao  ['zh/b', 'zh/ao'] -> [66, 10]\n  OK  #3 会  midi=62  1.50s  hui  ['zh/h', 'zh/ui'] -> [23, 108]\n  OK  #4 有  midi=60  2.25s  you  ['zh/y', 'zh/iu'] -> [117, 95]\n  OK  #5 的  midi=62  3.00s  de  ['zh/d', 'zh/e'] -> [70, 80]\nmissing=0"
+    },
+    "render": {
+      "exit": 0,
+      "stdout_tail": "[load] 6.18s {'t': 6.2, 'loadPct': 79, 'availMB': 1686}\n[note 1/5] 面 midi=67 mel=65f 15.59s avail=1578MB load=80%\n[note 2/5] 包 midi=64 mel=65f 16.83s avail=1613MB load=80%\n[note 3/5] 会 midi=62 mel=65f 15.13s avail=1667MB load=79%\n[note 4/5] 有 midi=60 mel=65f 16.89s avail=1675MB load=79%\n[note 5/5] 的 midi=62 mel=65f 14.88s avail=1668MB load=79%\n[render] ok=True total=94.55s err=None\n{\n \"durationSec\": 3.75,\n \"sampleRate\": 44100,\n \"peak\": 0.998962,\n \"peakDbFS\": -0.01,\n \"rmsDbFS\": -5.4,\n \"crestDb\": 5.39,\n \"clipCount\": 0,\n \"clipping\": false,\n \"silenceRatio\": 0.0,\n \"f0\": {\n  \"method\": \"ac_norm (primary) + yin (cross-check)\",\n  \"frames\": 638,\n  \"voicedFrames\": 592,\n  \"voicedRatio\": 0.928,\n  \"medianHz\": 293.98,\n  \"p05Hz\": 261.65,\n  \"p95Hz\": 392.09,\n  \"jumpFrames\": 21,\n  \"lowConfFrames\": 46\n },\n \"pitch\": {\n  \"notesMeasured\": 5,\n  \"notesTotal\": 5,\n  \"medianAbsCents\": 0.5,\n  \"maxAbsCents\": 3.1,\n  \"p95AbsCents\": 2.9,\n  \"within25cents\": 5,\n  \"within50cents\": 5\n }\n}\n   note1 面 target=392.0Hz measured=391.52Hz cents=-2.1 present=True\n   note2 包 target=329.63Hz measured=329.65Hz cents=0.1 present=True\n   note3 会 target=293.66Hz measured=293.59Hz cents=-0.4 present=True\n   note4 有 target=261.63Hz measured=262.1Hz cents=3.1 present=True\n   note5 的 target=293.66Hz measured=293.57Hz cents=-0.5 present=True"
+    }
+  },
+  "result": {
+    "ok": true,
+    "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\out\\qixuan_smoke_PIPELINE40.wav",
+    "renderSec": 94.55,
+    "error": null,
+    "metrics": {
+      "durationSec": 3.75,
+      "sampleRate": 44100,
+      "peak": 0.998962,
+      "rmsDbFS": -5.4,
+      "clipCount": 0,
+      "clipping": false,
+      "silenceRatio": 0.0,
+      "f0": {
+        "method": "ac_norm (primary) + yin (cross-check)",
+        "frames": 638,
+        "voicedFrames": 592,
+        "voicedRatio": 0.928,
+        "medianHz": 293.98,
+        "p05Hz": 261.65,
+        "p95Hz": 392.09,
+        "jumpFrames": 21,
+        "lowConfFrames": 46
+      },
+      "pitch": {
+        "notesMeasured": 5,
+        "notesTotal": 5,
+        "medianAbsCents": 0.5,
+        "maxAbsCents": 3.1,
+        "p95AbsCents": 2.9,
+        "within25cents": 5,
+        "within50cents": 5
+      }
+    }
+  },
+  "ok": true
+}

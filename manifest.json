@@ -1,0 +1,941 @@
+{
+ "project_name": "SVS-Agent（AI 自主歌声合成实验）",
+ "generated_at": "2026-11-28T10:52:54",
+ "archive_version": "stage3-step4",
+ "note": "扁平结构版本（用于 GitHub 网页上传）。所有内容与原始文件一致，仅文件名扁平化。",
+ "entrypoints": {
+  "ai_context": "AI_CONTEXT.md",
+  "index": "index.html",
+  "overview": "project_overview.md",
+  "timeline": "timeline.md"
+ },
+ "files": [
+  {
+   "filename": "song.json",
+   "path": "src__song.json",
+   "type": "json",
+   "stage": "src",
+   "description": "统一音乐数据源（5音符测试用例）",
+   "important": true,
+   "readable": true,
+   "size_bytes": 1527,
+   "content_url": ""
+  },
+  {
+   "filename": "voicebank_dsconfig.yaml",
+   "path": "stage3__step4__source_snapshot__voicebank_dsconfig.yaml",
+   "type": "yaml",
+   "stage": "stage3",
+   "description": "声学模型配置（44.1kHz/hop512/128mel/各embed开关）",
+   "important": false,
+   "readable": true,
+   "size_bytes": 708,
+   "content_url": ""
+  },
+  {
+   "filename": "render_smoke_PIPELINE40.json",
+   "path": "diag_out__render_smoke_PIPELINE40.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3739,
+   "content_url": ""
+  },
+  {
+   "filename": "route_check.json",
+   "path": "diag_out__route_check.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 1712,
+   "content_url": ""
+  },
+  {
+   "filename": "selfcheck_audio.json",
+   "path": "diag_out__selfcheck_audio.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 1446,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_FINAL40.json",
+   "path": "diag_out__stage2_log_FINAL40.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 6145,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_FIX8_5N.json",
+   "path": "diag_out__stage2_log_FIX8_5N.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 6080,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_FULL5.json",
+   "path": "diag_out__stage2_log_FULL5.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 6240,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_PIPELINE40.json",
+   "path": "diag_out__stage2_log_PIPELINE40.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 6103,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_chk8n2_fullmel.json",
+   "path": "diag_out__stage2_log_chk8n2_fullmel.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3840,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_chk8n2_tailtrim.json",
+   "path": "diag_out__stage2_log_chk8n2_tailtrim.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3842,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_fix8n2.json",
+   "path": "diag_out__stage2_log_fix8n2.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3772,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_s40n2.json",
+   "path": "diag_out__stage2_log_s40n2.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3776,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_s8n1full.json",
+   "path": "diag_out__stage2_log_s8n1full.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2945,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_s8n2--fullmel.json",
+   "path": "diag_out__stage2_log_s8n2--fullmel.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3644,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_s8n2--tailtrim.json",
+   "path": "diag_out__stage2_log_s8n2--tailtrim.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3542,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_s8n2full.json",
+   "path": "diag_out__stage2_log_s8n2full.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3530,
+   "content_url": ""
+  },
+  {
+   "filename": "stage2_log_steps8_n2--fullmel.json",
+   "path": "diag_out__stage2_log_steps8_n2--fullmel.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 817,
+   "content_url": ""
+  },
+  {
+   "filename": "validator_selftest.json",
+   "path": "diag_out__validator_selftest.json",
+   "type": "json",
+   "stage": "root",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 1466,
+   "content_url": ""
+  },
+  {
+   "filename": "audit_soft.json",
+   "path": "diag_audit_soft.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 21231,
+   "content_url": ""
+  },
+  {
+   "filename": "audit_steps40.json",
+   "path": "diag_audit_steps40.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 21101,
+   "content_url": ""
+  },
+  {
+   "filename": "audit_steps8.json",
+   "path": "diag_audit_steps8.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 21104,
+   "content_url": ""
+  },
+  {
+   "filename": "check_vocoder.py",
+   "path": "diag_check_vocoder.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2004,
+   "content_url": ""
+  },
+  {
+   "filename": "deep_dive.py",
+   "path": "diag_deep_dive.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 13584,
+   "content_url": ""
+  },
+  {
+   "filename": "deep_steps40.json",
+   "path": "diag_deep_steps40.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 158081,
+   "content_url": ""
+  },
+  {
+   "filename": "hypo_out.txt",
+   "path": "diag_hypo_out.txt",
+   "type": "txt",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3086,
+   "content_url": ""
+  },
+  {
+   "filename": "hypothesis_tests.py",
+   "path": "diag_hypothesis_tests.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 7480,
+   "content_url": ""
+  },
+  {
+   "filename": "loudness_out.txt",
+   "path": "diag_loudness_out.txt",
+   "type": "txt",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 1024,
+   "content_url": ""
+  },
+  {
+   "filename": "loudness_test.py",
+   "path": "diag_loudness_test.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3688,
+   "content_url": ""
+  },
+  {
+   "filename": "perframe.txt",
+   "path": "diag_perframe.txt",
+   "type": "txt",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 27202,
+   "content_url": ""
+  },
+  {
+   "filename": "analysis_baseline_selftest.json",
+   "path": "diag_step2_analysis_baseline_selftest.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 61484,
+   "content_url": ""
+  },
+  {
+   "filename": "before_after_metrics.json",
+   "path": "diag_step2_before_after_metrics.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 29280,
+   "content_url": ""
+  },
+  {
+   "filename": "boundary_diagnostics.json",
+   "path": "diag_step2_boundary_diagnostics.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 6171,
+   "content_url": ""
+  },
+  {
+   "filename": "check_xf_applied.py",
+   "path": "diag_step2_check_xf_applied.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2998,
+   "content_url": ""
+  },
+  {
+   "filename": "f0_validate.py",
+   "path": "diag_step2_f0_validate.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 4773,
+   "content_url": ""
+  },
+  {
+   "filename": "f0_validation.json",
+   "path": "diag_step2_f0_validation.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 20793,
+   "content_url": ""
+  },
+  {
+   "filename": "modified_files.txt",
+   "path": "diag_step2_modified_files.txt",
+   "type": "txt",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 6869,
+   "content_url": ""
+  },
+  {
+   "filename": "p01_offline_result.json",
+   "path": "diag_step2_p01_offline_result.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2172,
+   "content_url": ""
+  },
+  {
+   "filename": "render_log.txt",
+   "path": "diag_step2_render_log.txt",
+   "type": "txt",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 4619,
+   "content_url": ""
+  },
+  {
+   "filename": "render_once.py",
+   "path": "diag_step2_render_once.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 6418,
+   "content_url": ""
+  },
+  {
+   "filename": "rollback_instructions.md",
+   "path": "diag_step2_rollback_instructions.md",
+   "type": "md",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 4068,
+   "content_url": ""
+  },
+  {
+   "filename": "step2_analysis.py",
+   "path": "diag_step2_step2_analysis.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 16961,
+   "content_url": ""
+  },
+  {
+   "filename": "verify_p01_offline.py",
+   "path": "diag_step2_verify_p01_offline.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 5826,
+   "content_url": ""
+  },
+  {
+   "filename": "xf_applied_check.json",
+   "path": "diag_step2_xf_applied_check.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 1435,
+   "content_url": ""
+  },
+  {
+   "filename": "step2_outdir.txt",
+   "path": "diag_step2_outdir.txt",
+   "type": "txt",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 63,
+   "content_url": ""
+  },
+  {
+   "filename": "manifest_current.json",
+   "path": "diag_step3_manifest_current.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 27742,
+   "content_url": ""
+  },
+  {
+   "filename": "structure_checks.json",
+   "path": "diag_step3_structure_checks.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 22608,
+   "content_url": ""
+  },
+  {
+   "filename": "engines.py",
+   "path": "diag_step4_source_snapshot__engines.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "核心引擎：plan()/render()/声学与声码器调用、f0与durations构造、WAV输出",
+   "important": true,
+   "readable": true,
+   "size_bytes": 29772,
+   "content_url": ""
+  },
+  {
+   "filename": "phonemize.py",
+   "path": "diag_step4_source_snapshot__phonemize.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "歌词→拼音→音素→ID（读 dsdict-zh.yaml 与 phonemes.json）",
+   "important": true,
+   "readable": true,
+   "size_bytes": 4608,
+   "content_url": ""
+  },
+  {
+   "filename": "vocoder_io.json",
+   "path": "diag_vocoder_io.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 849,
+   "content_url": ""
+  },
+  {
+   "filename": "wav_audit.py",
+   "path": "diag_wav_audit.py",
+   "type": "py",
+   "stage": "stage3",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 19139,
+   "content_url": ""
+  },
+  {
+   "filename": "audio_diagnosis.md",
+   "path": "audio_diagnosis.md",
+   "type": "md",
+   "stage": "root",
+   "description": "第三阶段第一步：音频诊断（电平/连续性/低频/高频/代码审计）",
+   "important": true,
+   "readable": true,
+   "size_bytes": 35907,
+   "content_url": ""
+  },
+  {
+   "filename": "render_summary.json",
+   "path": "stage3__step2__render_once__render_summary.json",
+   "type": "json",
+   "stage": "stage3",
+   "description": "诊断数据 / 运行日志 JSON",
+   "important": false,
+   "readable": true,
+   "size_bytes": 4660,
+   "content_url": ""
+  },
+  {
+   "filename": "step2_report.md",
+   "path": "stage3__step2__step2_report.md",
+   "type": "md",
+   "stage": "stage3",
+   "description": "第三阶段第二步：受控修复与验证（电平修复成功、交界淡化无效）",
+   "important": true,
+   "readable": true,
+   "size_bytes": 27588,
+   "content_url": ""
+  },
+  {
+   "filename": "简洁总结.md",
+   "path": "stage3__step2__简洁总结.md",
+   "type": "md",
+   "stage": "stage3",
+   "description": "第三阶段第二步一页纸摘要",
+   "important": false,
+   "readable": true,
+   "size_bytes": 5412,
+   "content_url": ""
+  },
+  {
+   "filename": "README.md",
+   "path": "stage3__step3__README.md",
+   "type": "md",
+   "stage": "stage3",
+   "description": "项目文件",
+   "important": false,
+   "readable": true,
+   "size_bytes": 13781,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step3_diagnostic_report.md",
+   "path": "stage3__step3__stage3_step3_diagnostic_report.md",
+   "type": "md",
+   "stage": "stage3",
+   "description": "第三阶段第三步：静态诊断报告（条件输入造假、durations 疑点）",
+   "important": true,
+   "readable": true,
+   "size_bytes": 72476,
+   "content_url": ""
+  },
+  {
+   "filename": "stage3_step4_zero_render_validation_report.md",
+   "path": "stage3__step4__stage3_step4_zero_render_validation_report.md",
+   "type": "md",
+   "stage": "stage3",
+   "description": "第三阶段第四步：零渲染验证（E0/E2/E3 完成，E1 因内存门槛跳过）",
+   "important": true,
+   "readable": true,
+   "size_bytes": 10380,
+   "content_url": ""
+  },
+  {
+   "filename": "报告.md",
+   "path": "报告.md",
+   "type": "md",
+   "stage": "root",
+   "description": "第一阶段调研报告：Cantor/OpenUtau/UTAU/DiffSinger 方案对比与环境审查",
+   "important": true,
+   "readable": true,
+   "size_bytes": 75712,
+   "content_url": ""
+  },
+  {
+   "filename": "阶段2报告.md",
+   "path": "阶段2报告.md",
+   "type": "md",
+   "stage": "stage2",
+   "description": "第一阶段调研报告：Cantor/OpenUtau/UTAU/DiffSinger 方案对比与环境审查",
+   "important": true,
+   "readable": true,
+   "size_bytes": 35444,
+   "content_url": ""
+  },
+  {
+   "filename": "audio_metrics.py",
+   "path": "src__audio_metrics.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 9686,
+   "content_url": ""
+  },
+  {
+   "filename": "check_routes.py",
+   "path": "src__check_routes.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 7924,
+   "content_url": ""
+  },
+  {
+   "filename": "engines.py",
+   "path": "src__engines.py",
+   "type": "py",
+   "stage": "src",
+   "description": "核心引擎：plan()/render()/声学与声码器调用、f0与durations构造、WAV输出",
+   "important": true,
+   "readable": true,
+   "size_bytes": 29772,
+   "content_url": ""
+  },
+  {
+   "filename": "phonemize.py",
+   "path": "src__phonemize.py",
+   "type": "py",
+   "stage": "src",
+   "description": "歌词→拼音→音素→ID（读 dsdict-zh.yaml 与 phonemes.json）",
+   "important": true,
+   "readable": true,
+   "size_bytes": 4608,
+   "content_url": ""
+  },
+  {
+   "filename": "render_smoke.py",
+   "path": "src__render_smoke.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 4368,
+   "content_url": ""
+  },
+  {
+   "filename": "run_stage2_test.py",
+   "path": "src__run_stage2_test.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 5826,
+   "content_url": ""
+  },
+  {
+   "filename": "selfcheck_ae.py",
+   "path": "src__selfcheck_ae.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2548,
+   "content_url": ""
+  },
+  {
+   "filename": "song2midi.py",
+   "path": "src__song2midi.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 5233,
+   "content_url": ""
+  },
+  {
+   "filename": "song2ustx.py",
+   "path": "src__song2ustx.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 3922,
+   "content_url": ""
+  },
+  {
+   "filename": "validate_song.py",
+   "path": "src__validate_song.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 11793,
+   "content_url": ""
+  },
+  {
+   "filename": "verify_song_json.py",
+   "path": "src__verify_song_json.py",
+   "type": "py",
+   "stage": "src",
+   "description": "项目脚本",
+   "important": false,
+   "readable": true,
+   "size_bytes": 2402,
+   "content_url": ""
+  }
+ ],
+ "skipped_binary": [
+  {
+   "filename": "smoke.mid",
+   "path": "out/smoke.mid",
+   "type": "mid",
+   "size_bytes": 211,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "smoke.ustx",
+   "path": "out/smoke.ustx",
+   "type": "ustx",
+   "size_bytes": 1512,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "面包会有的smoketest_mock-sine_.wav",
+   "path": "out/面包会有的smoketest_mock-sine_.wav",
+   "type": "wav",
+   "size_bytes": 330794,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "面包会有的_steps40_short.wav",
+   "path": "out/面包会有的_steps40_short.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "面包会有的_steps40_温和版.wav",
+   "path": "out/面包会有的_steps40_温和版.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "面包会有的_steps8_short.wav",
+   "path": "out/面包会有的_steps8_short.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "candidate_A_peak_0.205.wav",
+   "path": "stage3/candidate_A_peak_0.205.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "candidate_B_rms_-16.wav",
+   "path": "stage3/candidate_B_rms_-16.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "candidate_C_rms_-20.wav",
+   "path": "stage3/candidate_C_rms_-20.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "SVS-Agent_Stage3_Review.zip",
+   "path": "stage3/SVS-Agent_Stage3_Review.zip",
+   "type": "zip",
+   "size_bytes": 2382637,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "p01_offline_from_steps40.wav",
+   "path": "stage3/step2/p01_offline_from_steps40.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "s3s2_fixed_steps20_舒适版.wav",
+   "path": "stage3/step2/s3s2_fixed_steps20_舒适版.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "s3s2_fixed_steps20_5notes.wav",
+   "path": "stage3/step2/render_once/s3s2_fixed_steps20_5notes.wav",
+   "type": "wav",
+   "size_bytes": 330796,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "s3s2_fixed_steps20_5notes_mel_n1.npy",
+   "path": "stage3/step2/render_once/s3s2_fixed_steps20_5notes_mel_n1.npy",
+   "type": "npy",
+   "size_bytes": 33408,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "s3s2_fixed_steps20_5notes_mel_n2.npy",
+   "path": "stage3/step2/render_once/s3s2_fixed_steps20_5notes_mel_n2.npy",
+   "type": "npy",
+   "size_bytes": 33408,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "s3s2_fixed_steps20_5notes_mel_n3.npy",
+   "path": "stage3/step2/render_once/s3s2_fixed_steps20_5notes_mel_n3.npy",
+   "type": "npy",
+   "size_bytes": 33408,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "s3s2_fixed_steps20_5notes_mel_n4.npy",
+   "path": "stage3/step2/render_once/s3s2_fixed_steps20_5notes_mel_n4.npy",
+   "type": "npy",
+   "size_bytes": 33408,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  },
+  {
+   "filename": "s3s2_fixed_steps20_5notes_mel_n5.npy",
+   "path": "stage3/step2/render_once/s3s2_fixed_steps20_5notes_mel_n5.npy",
+   "type": "npy",
+   "size_bytes": 33408,
+   "reason": "二进制（音频/数组/压缩包/乐谱二进制），无法转为可读文本",
+   "readable": false
+  }
+ ]
+}
