@@ -41,9 +41,9 @@
 | Stage 1 | 环境审查 + 技术调研（Cantor / OpenUtau / UTAU / DiffSinger 对比） | Cantor 是 Rust 写的完整 SVS 工作站（CLI+HTTP+MCP，纯 CPU），但**无预编译二进制、Windows 未测试、需自建**；OpenUtau 易用但**无 CLI**、且能完美复用现有声库 | `报告.md` |
 | Stage 2 | 补建数据层（song.json/校验器/MIDI/USTX/引擎适配层），跑通首次短片段渲染 | **成功**：3.75 s，steps=40，耗时 94.55 s，**5/5 音符音高误差 ≤3.1 cents**，无削波 | `阶段2报告.md` |
 | Stage 3-1 | 音频诊断（客观测量 + 代码审计） | 定位到 4 个交界谱相关下降、`xf_f` 交叉淡化**算了没用**、DC 与近削波问题 | `audio_diagnosis.md` |
-| Stage 3-2 | 受控修复（电平 + 交界淡化） | **电平修复成功**（Peak −0.01→−1.00 dBFS、近削波 7905→0、DC→0）；**交界淡化失败**（只覆盖 2/4 交界、各 1 帧，听感无改善） | `diagnostics/stage3/step2/step2_report.md` |
-| Stage 3-3 | 静态诊断（数据流 / 模型接口 / 逐音符结构 / dsdur 等） | 发现**条件输入造假**：`breathiness` 全 0、`voicing` 三档阶梯、`f0` 常数方波，而模型声明 `use_*_embed=true` | `diagnostics/stage3/step3/stage3_step3_diagnostic_report.md` |
-| Stage 3-4 | 零渲染验证（E0/E2/E3/E1） | E0/E2/E3 完成；**E1 因可用内存 1.47GB < 1.5GB 门槛，按规则跳过** | `diagnostics/stage3/step4/stage3_step4_zero_render_validation_report.md` |
+| Stage 3-2 | 受控修复（电平 + 交界淡化） | **电平修复成功**（Peak −0.01→−1.00 dBFS、近削波 7905→0、DC→0）；**交界淡化失败**（只覆盖 2/4 交界、各 1 帧，听感无改善） | `stage3__step2__step2_report.md` |
+| Stage 3-3 | 静态诊断（数据流 / 模型接口 / 逐音符结构 / dsdur 等） | 发现**条件输入造假**：`breathiness` 全 0、`voicing` 三档阶梯、`f0` 常数方波，而模型声明 `use_*_embed=true` | `stage3__step3__stage3_step3_diagnostic_report.md` |
+| Stage 3-4 | 零渲染验证（E0/E2/E3/E1） | E0/E2/E3 完成；**E1 因可用内存 1.47GB < 1.5GB 门槛，按规则跳过** | `stage3__step4__stage3_step4_zero_render_validation_report.md` |
 
 ---
 
@@ -51,11 +51,11 @@
 
 ### A 类 · 已确认事实（有直接源码/数据证据）
 
-1. **`sum(durations) ≡ 音符 slot 长度**（`engines.py` L201–239 由构造保证），模型输出长度被钉死，**不存在 rest 尾**。
+1. **`sum(durations) ≡ 音符 slot 长度**（`diag_step4_source_snapshot__engines.py` L201–239 由构造保证），模型输出长度被钉死，**不存在 rest 尾**。
 2. **`_f0_from_notes()` 是死代码**（L143 定义，零调用点），其 docstring 所称「过渡平滑」从未生效。
 3. **实际 f0 = 每个音符一个常数**（L310 `np.full`）；`vib`/`port`/`fall` 三个字段**全文件从未被读取** → **无颤音、无滑音、无 portamento**。
 4. **`voicing` 只有 3 个离散值**：清辅音 0.0 / 鼻音 0.55 / 其余 1.0，**阶梯无平滑**（L221–229、L319–325）。
-5. **`breathiness` 全曲 0.0**（`song.json` 的 `breath` 全为 0）。
+5. **`breathiness` 全曲 0.0**（`src__song.json` 的 `breath` 全为 0）。
 6. **辅音时长硬编码 5 帧 = 58.04 ms**，全曲统一（L205）。
 7. **音素 ID 表与声线库同源**（项目直接读声线库的 `phonemes.json`），149 条目 / 120 唯一 ID / **29 个跨语言共用 ID（设计如此，非错误）**。特殊音素齐全：AP=1、EP=2、GS=3、SP=4。
 8. **f0 曲线上无任何零值段**（音符首尾相接，无间隙）。
@@ -64,13 +64,13 @@
 
 ### B 类 · 高可信推测（多项证据，但未实际验证）
 
-1. **条件输入与训练分布不匹配是「刺耳/不自然」的主要嫌疑**：模型 `dsconfig.yaml` 声明 `use_breathiness_embed=true`、`use_voicing_embed=true`、`use_key_shift_embed=true`、`use_speed_embed=true`，而代码喂的是常数与阶梯。
+1. **条件输入与训练分布不匹配是「刺耳/不自然」的主要嫌疑**：模型 `stage3__step4__source_snapshot__voicebank_dsconfig.yaml` 声明 `use_breathiness_embed=true`、`use_voicing_embed=true`、`use_key_shift_embed=true`、`use_speed_embed=true`，而代码喂的是常数与阶梯。
 2. **逐音符独立前向**导致模型不知道下一个音，元音收尾按「结束方式」衰减，交界处谱相关下降（0.55–0.78 vs 全局中位 0.937）。
 3. **1 帧（11.61 ms）的 Mel 交叉淡化对 30–60 ms 尺度的断裂量级不够**。
 
 ### C 类 · 低可信推测
 
-1. `phonemize.py` 的极简 YAML 解析器（只认 `- grapheme:` / `  phonemes:` / `  - Y`）在复杂 YAML 上会失败（本曲未触发）。
+1. `diag_step4_source_snapshot__phonemize.py` 的极简 YAML 解析器（只认 `- grapheme:` / `  phonemes:` / `  - Y`）在复杂 YAML 上会失败（本曲未触发）。
 
 ### D 类 · 未验证问题
 
@@ -148,13 +148,13 @@ win / fft          = 2048 / 2048
 | 第一阶段调研 | `报告.md` |
 | 第二阶段报告 | `阶段2报告.md` |
 | 第三阶段第一步诊断 | `audio_diagnosis.md` |
-| 第三阶段第二步修复 | `diagnostics/stage3/step2/step2_report.md` |
-| 第三阶段第三部诊断 | `diagnostics/stage3/step3/stage3_step3_diagnostic_report.md` |
-| 第三阶段第四步验证 | `diagnostics/stage3/step4/stage3_step4_zero_render_validation_report.md` |
+| 第三阶段第二步修复 | `stage3__step2__step2_report.md` |
+| 第三阶段第三部诊断 | `stage3__step3__stage3_step3_diagnostic_report.md` |
+| 第三阶段第四步验证 | `stage3__step4__stage3_step4_zero_render_validation_report.md` |
 | 核心引擎源码 | `src__engines.py` |
 | 音素转换 | `src__phonemize.py` |
 | 音乐数据源 | `src__song.json` |
-| 声学模型配置 | `configs/voicebank_dsconfig.yaml`（若存在） |
+| 声学模型配置 | `stage3__step4__source_snapshot__voicebank_dsconfig.yaml`（若存在） |
 
 ---
 
