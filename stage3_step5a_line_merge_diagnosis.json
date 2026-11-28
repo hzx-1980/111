@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-11-28T12:52:38",
+  "sha_backup": "072839f2db4f6ee7002337e058a3d42f255b5d550f6276b2cf4cb79dbe5f8f84",
+  "sha_modified": "f5f0fff9d12681032130a40568f78ed8c71a42cf227f65c9191f8e496ac59800",
+  "backup_bytes": 29772,
+  "modified_bytes": 32115,
+  "backup_lines": 554,
+  "modified_lines": 608,
+  "hunk_count": 4,
+  "hunks": [
+    {
+      "tag": "insert",
+      "backup_line_range": [
+        162,
+        161
+      ],
+      "modified_line_range": [
+        162,
+        166
+      ],
+      "removed_here": [],
+      "added_here": [
+        "    # === Stage3 Step5-A 实验参数（唯一变量：F0 颤音）===",
+        "    vib_on = True        # False 则完全等同实验前行为",
+        "    vib_hz = 5.5         # 颤音频率 Hz",
+        "    vib_cents = 15.0     # 颤音幅度 ±cents",
+        "    vib_ramp_sec = 0.12  # 起音/尾音包络时长（只控制颤音幅度）"
+      ],
+      "added_here_first": [
+        "    # === Stage3 Step5-A 实验参数（唯一变量：F0 颤音）===",
+        "    vib_on = True        # False 则完全等同实验前行为"
+      ]
+    },
+    {
+      "tag": "insert",
+      "backup_line_range": [
+        201,
+        200
+      ],
+      "modified_line_range": [
+        206,
+        247
+      ],
+      "removed_here": [],
+      "added_here": [
+        "    def _apply_vibrato(self, f0, voicing, start_frame, fps):",
+        "        \"\"\"Stage3 Step5-A：仅对有声音帧施加正弦颤音（带起音/尾音包络）。",
+        "",
+        "        f0_new(t) = f0(t) * 2 ** (A * env(t) * sin(2*pi*r*t) / 1200)",
+        "        不改变音符中心音高、时长、顺序、歌词、音素、mel 长度及其他参数。",
+        "        \"\"\"",
+        "        if not getattr(self, \"vib_on\", True):",
+        "            return f0",
+        "        amp = float(getattr(self, \"vib_cents\", 15.0))",
+        "        rate = float(getattr(self, \"vib_hz\", 5.5))",
+        "        ramp_f = float(getattr(self, \"vib_ramp_sec\", 0.12)) * fps",
+        "        n = int(f0.shape[0])",
+        "        if n <= 1:",
+        "            return f0",
+        "        idx = np.arange(n, dtype=np.float64)",
+        "        t = (start_frame + idx) / fps",
+        "        voiced = np.asarray(voicing, dtype=np.float64) > 0.9",
+        "        env = np.zeros(n, dtype=np.float64)",
+        "        i = 0",
+        "        while i < n:",
+        "            if not voiced[i]:",
+        "                i += 1",
+        "                continue",
+        "            j = i",
+        "            while j + 1 < n and voiced[j + 1]:",
+        "                j += 1",
+        "            seg = j - i + 1",
+        "            r = int(min(round(ramp_f), max(1, seg // 2)))",
+        "            e = np.ones(seg, dtype=np.float64)",
+        "            if r > 0:",
+        "                rampv = 0.5 - 0.5 * np.cos(np.pi * (np.arange(r, dtype=np.float64) + 0.5) / r)",
+        "                e[:r] = rampv",
+        "                e[seg - r:] = rampv[::-1]",
+        "            env[i:j + 1] = e",
+        "            i = j + 1",
+        "        cents = amp * env * np.sin(2.0 * np.pi * rate * t)",
+        "        out = f0 * np.power(2.0, cents / 1200.0)",
+        "        bad = (~np.isfinite(out)) | (out <= 0)",
+        "        if bad.any():",
+        "            out[bad] = f0[bad]",
+        "        return out",
+        ""
+      ],
+      "added_here_first": [
+        "    def _apply_vibrato(self, f0, voicing, start_frame, fps):",
+        "        \"\"\"Stage3 Step5-A：仅对有声音帧施加正弦颤音（带起音/尾音包络）。"
+      ]
+    },
+    {
+      "tag": "insert",
+      "backup_line_range": [
+        326,
+        325
+      ],
+      "modified_line_range": [
+        373,
+        379
+      ],
+      "removed_here": [],
+      "added_here": [
+        "            # === Stage3 Step5-A：唯一变量——F0 颤音（5.5Hz / ±15cents）===",
+        "            f0_vib = self._apply_vibrato(",
+        "                np.full(mf_exp, hz, np.float64),",
+        "                feed[\"voicing\"][0],",
+        "                int(round(npn[\"t0\"] * fps)),",
+        "                fps)",
+        "            feed[\"f0\"][0, :] = f0_vib.astype(np.float32)"
+      ],
+      "added_here_first": [
+        "            # === Stage3 Step5-A：唯一变量——F0 颤音（5.5Hz / ±15cents）===",
+        "            f0_vib = self._apply_vibrato("
+      ]
+    },
+    {
+      "tag": "replace",
+      "backup_line_range": [
+        333,
+        333
+      ],
+      "modified_line_range": [
+        387,
+        387
+      ],
+      "removed_here": [
+        "            f0_seg = np.full(keep, hz, np.float32)"
+      ],
+      "added_here": [
+        "            f0_seg = f0_vib[:keep].astype(np.float32)"
+      ],
+      "added_here_first": [
+        "            f0_seg = f0_vib[:keep].astype(np.float32)"
+      ]
+    }
+  ],
+  "symptom": "DiffSingerEngine._alloc() takes 2 positional arguments but 3 were given",
+  "symptom_source": "BEFORE this analysis, an earlier 'modified_source' whose hunks were inserted (or copy-pasted) produced: src/engines.py:248 'def _alloc(phonemes, frames):' with NO @staticmethod decorator (original has @staticmethod at bpk line 200), called as self._alloc(phon, n_frames) -> bound method receives 3 args. Render aborted at first note.",
+  "static_analysis_modified_source": {
+    "DiffSingerEngine._alloc": {
+      "class": "DiffSingerEngine",
+      "func": "_alloc",
+      "line": 248,
+      "nargs": 2,
+      "decorators": [],
+      "params": [
+        "phonemes",
+        "frames"
+      ]
+    },
+    "DiffSingerEngine._apply_vibrato": {
+      "class": "DiffSingerEngine",
+      "func": "_apply_vibrato",
+      "line": 206,
+      "nargs": 5,
+      "decorators": [
+        "staticmethod"
+      ],
+      "params": [
+        "self",
+        "f0",
+        "voicing",
+        "start_frame",
+        "fps"
+      ],
+      "_overlaps_equal_hunk": [
+        201,
+        325
+      ],
+      "_in_equal": true
+    },
+    "note_plan_calls_alloc": "self._alloc(phon, n_frames)  (unchanged in both versions)",
+    "alloc_decorated_staticmethod_in_modified": false,
+    "apply_vibrato_decorated_staticmethod": true,
+    "apply_vibrato_lies_in_an_equal_hunk": true,
+    "equal_hunk_ancestor_range": [
+      201,
+      325
+    ]
+  },
+  "conclusion": "modified_source/engines.py is NOT a line-consistent derivative of backup/engines.py: @staticmethod on _apply_vibrato (modified line 205) was written into the SAME line region that, in backup, holds @staticmethod for _alloc (backup line 200). As a result _alloc lost its decorator. Root cause is the patch generator editing by line position against a shifted file, not the vibrato math (static 17 items + simulation all PASS).",
+  "failed_render_run": {
+    "steps": 20,
+    "audio_seconds_target": 3.75,
+    "exit_code": 5,
+    "duration": "~30s total (load 9.16s + fail at note 1/5)",
+    "error": "TypeError: DiffSingerEngine._alloc() takes 2 positional arguments but 3 were given",
+    "wav_produced": false,
+    "retries": 0
+  },
+  "src_restored": true
+}

@@ -44,6 +44,7 @@
 | Stage 3-2 | 受控修复（电平 + 交界淡化） | **电平修复成功**（Peak −0.01→−1.00 dBFS、近削波 7905→0、DC→0）；**交界淡化失败**（只覆盖 2/4 交界、各 1 帧，听感无改善） | `stage3__step2__step2_report.md` |
 | Stage 3-3 | 静态诊断（数据流 / 模型接口 / 逐音符结构 / dsdur 等） | 发现**条件输入造假**：`breathiness` 全 0、`voicing` 三档阶梯、`f0` 常数方波，而模型声明 `use_*_embed=true` | `stage3__step3__stage3_step3_diagnostic_report.md` |
 | Stage 3-4 | 零渲染验证（E0/E2/E3/E1） | E0/E2/E3 完成；**E1 因可用内存 1.47GB < 1.5GB 门槛，按规则跳过** | `stage3__step4__stage3_step4_zero_render_validation_report.md` |
+| Stage 3-5A | 单变量颤音实验（5.5Hz / ±15cents） | **代码正确、静态验证 17+2 项全过，但渲染超时（356.89s > 290s，完成 4/5 音符），无音频产出**；`src/engines.py` 已还原 | `stage3_step5a_vibrato_experiment_report.md` |
 
 ---
 
@@ -67,6 +68,7 @@
 1. **条件输入与训练分布不匹配是「刺耳/不自然」的主要嫌疑**：模型 `stage3__step4__source_snapshot__voicebank_dsconfig.yaml` 声明 `use_breathiness_embed=true`、`use_voicing_embed=true`、`use_key_shift_embed=true`、`use_speed_embed=true`，而代码喂的是常数与阶梯。
 2. **逐音符独立前向**导致模型不知道下一个音，元音收尾按「结束方式」衰减，交界处谱相关下降（0.55–0.78 vs 全局中位 0.937）。
 3. **1 帧（11.61 ms）的 Mel 交叉淡化对 30–60 ms 尺度的断裂量级不够**。
+4. **颤音对渲染耗时的影响可忽略**（65 帧 numpy 运算），本次渲染慢 4 倍源于外部 CPU 抢占（负载 85–90%）。
 
 ### C 类 · 低可信推测
 
@@ -151,6 +153,7 @@ win / fft          = 2048 / 2048
 | 第三阶段第二步修复 | `stage3__step2__step2_report.md` |
 | 第三阶段第三部诊断 | `stage3__step3__stage3_step3_diagnostic_report.md` |
 | 第三阶段第四步验证 | `stage3__step4__stage3_step4_zero_render_validation_report.md` |
+| 第三阶段第五步A（颤音） | `stage3_step5a_vibrato_experiment_report.md` |
 | 核心引擎源码 | `src__engines.py` |
 | 音素转换 | `src__phonemize.py` |
 | 音乐数据源 | `src__song.json` |

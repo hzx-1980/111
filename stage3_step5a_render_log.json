@@ -1,0 +1,190 @@
+{
+  "startedAt": "2026-11-28 13:12:48",
+  "steps": 20,
+  "timeoutSec": 290.0,
+  "notes": 5,
+  "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step5a\\renders\\stage3_step5a_vibrato_steps20.wav",
+  "mem": [
+    {
+      "t": 3.5,
+      "loadPct": 85,
+      "availMB": 1152
+    },
+    {
+      "t": 36.7,
+      "loadPct": 88,
+      "availMB": 922
+    },
+    {
+      "t": 393.6,
+      "loadPct": 89,
+      "availMB": 840
+    }
+  ],
+  "engineModule": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\src\\engines.py",
+  "vib": {
+    "vib_on": true,
+    "vib_hz": 5.5,
+    "vib_cents": 15.0,
+    "vib_ramp_sec": 0.12
+  },
+  "loadSec": 33.16,
+  "renderSec": 356.89,
+  "ok": false,
+  "error": "超时保护：已用时 350s > max_seconds=290s，已完成 4/5 个音符",
+  "report": {
+    "plan": {
+      "missing": [],
+      "fps": 86.1328125,
+      "totalFrames": 325,
+      "durationSec": 3.773,
+      "estAcousticSec": 66.1,
+      "estVocoderSec": 23.1
+    },
+    "notesDone": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "t0": 0.0,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "keepFull": 65,
+        "startFrame": 0,
+        "startFrameCeil": 0,
+        "endFrame": 65,
+        "prevEndFrameSlot": null,
+        "slotGapFrames": null,
+        "xfFrames": 0,
+        "acousticSec": 83.94
+      },
+      {
+        "note": 2,
+        "lyric": "包",
+        "midi": 64,
+        "t0": 0.75,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "keepFull": 65,
+        "startFrame": 65,
+        "startFrameCeil": 65,
+        "endFrame": 130,
+        "prevEndFrameSlot": 65,
+        "slotGapFrames": 0,
+        "xfFrames": 0,
+        "acousticSec": 83.56
+      },
+      {
+        "note": 3,
+        "lyric": "会",
+        "midi": 62,
+        "t0": 1.5,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "keepFull": 65,
+        "startFrame": 129,
+        "startFrameCeil": 130,
+        "endFrame": 194,
+        "prevEndFrameSlot": 130,
+        "slotGapFrames": -1,
+        "xfFrames": 1,
+        "acousticSec": 86.17
+      },
+      {
+        "note": 4,
+        "lyric": "有",
+        "midi": 60,
+        "t0": 2.25,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "keepFull": 65,
+        "startFrame": 194,
+        "startFrameCeil": 194,
+        "endFrame": 259,
+        "prevEndFrameSlot": 194,
+        "slotGapFrames": 0,
+        "xfFrames": 0,
+        "acousticSec": 91.32
+      }
+    ]
+  },
+  "noteTimings": [
+    {
+      "note": 1,
+      "lyric": "面",
+      "midi": 67,
+      "t0": 0.0,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "keepFull": 65,
+      "startFrame": 0,
+      "startFrameCeil": 0,
+      "endFrame": 65,
+      "prevEndFrameSlot": null,
+      "slotGapFrames": null,
+      "xfFrames": 0,
+      "acousticSec": 83.94,
+      "t": 132.6,
+      "loadPct": 89,
+      "availMB": 836
+    },
+    {
+      "note": 2,
+      "lyric": "包",
+      "midi": 64,
+      "t0": 0.75,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "keepFull": 65,
+      "startFrame": 65,
+      "startFrameCeil": 65,
+      "endFrame": 130,
+      "prevEndFrameSlot": 65,
+      "slotGapFrames": 0,
+      "xfFrames": 0,
+      "acousticSec": 83.56,
+      "t": 216.1,
+      "loadPct": 89,
+      "availMB": 828
+    },
+    {
+      "note": 3,
+      "lyric": "会",
+      "midi": 62,
+      "t0": 1.5,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "keepFull": 65,
+      "startFrame": 129,
+      "startFrameCeil": 130,
+      "endFrame": 194,
+      "prevEndFrameSlot": 130,
+      "slotGapFrames": -1,
+      "xfFrames": 1,
+      "acousticSec": 86.17,
+      "t": 302.3,
+      "loadPct": 90,
+      "availMB": 814
+    },
+    {
+      "note": 4,
+      "lyric": "有",
+      "midi": 60,
+      "t0": 2.25,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "keepFull": 65,
+      "startFrame": 194,
+      "startFrameCeil": 194,
+      "endFrame": 259,
+      "prevEndFrameSlot": 194,
+      "slotGapFrames": 0,
+      "xfFrames": 0,
+      "acousticSec": 91.32,
+      "t": 393.6,
+      "loadPct": 89,
+      "availMB": 840
+    }
+  ],
+  "finishedAt": "2026-11-28 13:19:18"
+}

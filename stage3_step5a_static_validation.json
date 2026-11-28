@@ -1,0 +1,397 @@
+{
+  "script": "static_validate.py",
+  "items": {
+    "01": {
+      "item": 1,
+      "name": "修改范围仅涉及颤音",
+      "passed": true,
+      "detail": "新增 54 行 / 删除 1 行 / hunk 4 个；与颤音无关的行数 = 0",
+      "evidence": {
+        "hunks": [
+          "@@ -161,0 +162,5 @@\n",
+          "@@ -197,0 +203,41 @@\n",
+          "@@ -325,0 +372,7 @@\n",
+          "@@ -333 +386 @@\n"
+        ],
+        "added_count": 54,
+        "removed_count": 1,
+        "call_site_lines": [
+          373,
+          377
+        ],
+        "apply_vibrato_lineno": [
+          204,
+          243
+        ],
+        "vib_param_lineno": [
+          163,
+          164,
+          165,
+          166
+        ],
+        "rule": "(a) 在 _apply_vibrato 函数体内 (b) 类级 vib_* 参数区 (c) 颤音调用点续行 (d) f0_seg 同源改写 (e) 含颤音标识",
+        "added": [
+          "    # === Stage3 Step5-A 实验参数（唯一变量：F0 颤音）===",
+          "    vib_on = True",
+          "    vib_hz = 5.5",
+          "    vib_cents = 15.0",
+          "    vib_ramp_sec = 0.12",
+          "",
+          "    def _apply_vibrato(self, f0, voicing, start_frame, fps):",
+          "        \"\"\"Stage3 Step5-A：仅对有声音帧施加正弦颤音（带起音/尾音包络）。",
+          "",
+          "        f0_new(t) = f0(t) * 2 ** (A * env(t) * sin(2*pi*r*t) / 1200)",
+          "        \"\"\"",
+          "        if not getattr(self, \"vib_on\", True):",
+          "            return f0",
+          "        amp = float(getattr(self, \"vib_cents\", 15.0))",
+          "        rate = float(getattr(self, \"vib_hz\", 5.5))",
+          "        ramp_f = float(getattr(self, \"vib_ramp_sec\", 0.12)) * fps",
+          "        n = int(f0.shape[0])",
+          "        if n <= 1:",
+          "            return f0",
+          "        idx = np.arange(n, dtype=np.float64)",
+          "        t = (start_frame + idx) / fps",
+          "        voiced = np.asarray(voicing, dtype=np.float64) > 0.9",
+          "        env = np.zeros(n, dtype=np.float64)",
+          "        i = 0",
+          "        while i < n:",
+          "            if not voiced[i]:",
+          "                i += 1",
+          "                continue",
+          "            j = i",
+          "            while j + 1 < n and voiced[j + 1]:",
+          "                j += 1",
+          "            seg = j - i + 1",
+          "            r = int(min(round(ramp_f), max(1, seg // 2)))",
+          "            e = np.ones(seg, dtype=np.float64)",
+          "            if r > 0:",
+          "                rampv = 0.5 - 0.5 * np.cos(np.pi * (np.arange(r, dtype=np.float64) + 0.5) / r)",
+          "                e[:r] = rampv",
+          "                e[seg - r:] = rampv[::-1]",
+          "            env[i:j + 1] = e",
+          "            i = j + 1",
+          "        cents = amp * env * np.sin(2.0 * np.pi * rate * t)",
+          "        out = f0 * np.power(2.0, cents / 1200.0)",
+          "        bad = (~np.isfinite(out)) | (out <= 0)",
+          "        if bad.any():",
+          "            out[bad] = f0[bad]",
+          "        return out",
+          "            # === Stage3 Step5-A：唯一变量——F0 颤音（5.5Hz / ±15cents）===",
+          "            f0_vib = self._apply_vibrato(",
+          "                np.full(mf_exp, hz, np.float64),",
+          "                feed[\"voicing\"][0],",
+          "                int(round(npn[\"t0\"] * fps)),",
+          "                fps)",
+          "            feed[\"f0\"][0, :] = f0_vib.astype(np.float32)",
+          "            f0_seg = f0_vib[:keep].astype(np.float32)"
+        ],
+        "removed": [
+          "            f0_seg = np.full(keep, hz, np.float32)"
+        ],
+        "non_vibrato_lines": []
+      }
+    },
+    "02": {
+      "item": 2,
+      "name": "原始 F0 基准保持不变（输入未被就地修改）",
+      "passed": true,
+      "detail": "调用前后输入数组逐元素相等 = True；输出为新对象 = True",
+      "evidence": {
+        "input_unchanged": true,
+        "output_is_new_object": true,
+        "input_first5": [
+          392.0,
+          392.0,
+          392.0,
+          392.0,
+          392.0
+        ],
+        "input_last3": [
+          392.0,
+          392.0,
+          392.0
+        ]
+      }
+    },
+    "03": {
+      "item": 3,
+      "name": "颤音只应用于有效有声区域（voicing<=0.9 的帧 cents 严格为 0）",
+      "passed": true,
+      "detail": "无声帧数 = 5；这些帧 |cents| 最大 = 4.61e-12（相对 15 cent 量级 = 3.08e-13，<1e-9 视为 0）；输出与输入逐元素 bitwise 相等 = True",
+      "evidence": {
+        "unvoiced_frames": 5,
+        "unvoiced_cents_max_abs": 4.6129341654934756e-12,
+        "unvoiced_cents_relative": 3.075289443662317e-13,
+        "unvoiced_bitwise_equal": true,
+        "voiced_modified_frames": 60
+      }
+    },
+    "04": {
+      "item": 4,
+      "name": "颤音频率为 5.5 Hz（稳态段 FFT 峰值，容差 ±0.5Hz）",
+      "passed": true,
+      "detail": "稳态帧数 = 40；FFT 峰值频率 = 5.5003 Hz；|Δ| = 0.0003 Hz；RAMP 帧 = 10",
+      "evidence": {
+        "steady_frames": 40,
+        "fft_peak_hz": 5.500271916389465,
+        "tolerance_hz": 0.5,
+        "ramp_frames": 10,
+        "sample_rate_fps": 86.1328125
+      }
+    },
+    "05": {
+      "item": 5,
+      "name": "颤音幅度为 ±15 cents（稳态段 |cents| 最大值，容差 ±1 cent）",
+      "passed": true,
+      "detail": "稳态段 |cents| 最大 = 14.9947，最小 = 0.1112（应接近 0）；|Δ| = 0.0053 cents",
+      "evidence": {
+        "steady_abs_cents_max": 14.994674172368331,
+        "steady_abs_cents_min": 0.11118847794672919,
+        "tolerance_cents": 1.0,
+        "ramp_frames": 10
+      }
+    },
+    "06": {
+      "item": 6,
+      "name": "无 NaN",
+      "passed": true,
+      "detail": "NaN 个数 = 0",
+      "evidence": {
+        "nan_count": 0
+      }
+    },
+    "07": {
+      "item": 7,
+      "name": "无 Inf",
+      "passed": true,
+      "detail": "Inf 个数 = 0",
+      "evidence": {
+        "inf_count": 0
+      }
+    },
+    "08": {
+      "item": 8,
+      "name": "无非正 F0",
+      "passed": true,
+      "detail": "f0<=0 的帧数 = 0；最小 F0 = 388.6194",
+      "evidence": {
+        "nonpositive_count": 0,
+        "f0_min": 388.61944580078125,
+        "f0_max": 395.4082336425781
+      }
+    },
+    "09": {
+      "item": 9,
+      "name": "不影响音符时长（durations/consFrames/vowelFrames 未被改动）",
+      "passed": true,
+      "detail": "diff 中涉及时长的增行 = 0，删行 = 0",
+      "evidence": {
+        "added": [],
+        "removed": []
+      }
+    },
+    "10": {
+      "item": 10,
+      "name": "不影响音符顺序",
+      "passed": true,
+      "detail": "diff 中涉及 notes 顺序的颤音无关行 = 0",
+      "evidence": {
+        "lines": []
+      }
+    },
+    "11": {
+      "item": 11,
+      "name": "不影响歌词",
+      "passed": true,
+      "detail": "diff 中涉及 lyric 的行 = 0",
+      "evidence": {
+        "lines": []
+      }
+    },
+    "12": {
+      "item": 12,
+      "name": "不影响音素",
+      "passed": true,
+      "detail": "diff 中涉及 phon/pinyin/token 的行 = 0",
+      "evidence": {
+        "lines": []
+      }
+    },
+    "13": {
+      "item": 13,
+      "name": "不影响 Mel 长度（mf_exp/keep 逻辑未变，f0_seg 长度仍为 keep）",
+      "passed": true,
+      "detail": "keep 赋值被删 = 0；mf_exp 行被删 = 0；f0_seg 增行 = ['            f0_seg = f0_vib[:keep].astype(np.float32)']；f0_seg 删行 = ['            f0_seg = np.full(keep, hz, np.float32)']；仍为 [:keep] 切片 = True",
+      "evidence": {
+        "keep_lines_touched": [],
+        "mf_exp_lines_touched": [],
+        "f0_seg_added": [
+          "            f0_seg = f0_vib[:keep].astype(np.float32)"
+        ],
+        "f0_seg_removed": [
+          "            f0_seg = np.full(keep, hz, np.float32)"
+        ],
+        "slice_keep_ok": true
+      }
+    },
+    "14": {
+      "item": 14,
+      "name": "未改变其他生成参数（breathiness/voicing/velocity/gender/depth/steps 构造代码原样）",
+      "passed": true,
+      "detail": "diff 中「以这些参数名定义/构造」的增删行 = 0（颤音内部行已排除）",
+      "evidence": {
+        "rule": "行以 <param> = 或 \"<param>\": 开头（构造赋值），且不属于颤音改动",
+        "lines": []
+      }
+    },
+    "15": {
+      "item": 15,
+      "name": "未改变声线或模型（路径常量原样）",
+      "passed": true,
+      "detail": "检查的路径/模型常量 = ['ACOUSTIC', 'VB_ROOT', 'VOCODER']；变更项 = 0",
+      "evidence": {
+        "modules_consts_checked": [
+          "ACOUSTIC",
+          "VB_ROOT",
+          "VOCODER"
+        ],
+        "changes": {}
+      }
+    },
+    "16": {
+      "item": 16,
+      "name": "未引入新依赖（import 集合完全相同）",
+      "passed": true,
+      "detail": "新增 import = []；移除 import = []",
+      "evidence": {
+        "added_imports": [],
+        "removed_imports": [],
+        "import_count_before": 10,
+        "import_count_after": 10
+      }
+    },
+    "17": {
+      "item": 17,
+      "name": "不影响静音区（f0_seg[keep - sil:] = 0.0 仍在 f0_seg 赋值之后）",
+      "passed": true,
+      "detail": "f0_seg 构造赋值行 = [386]；静音区清零行 = [390]；顺序正确 = True",
+      "evidence": {
+        "f0_seg_assign_lineno": [
+          386
+        ],
+        "silence_zero_lineno": [
+          390
+        ],
+        "silence_zero_source": [
+          "                f0_seg[keep - sil:] = 0.0"
+        ],
+        "order_ok": true
+      }
+    },
+    "18": {
+      "item": 18,
+      "name": "附加：vib_on=False 时与输入逐元素完全相同",
+      "passed": true,
+      "detail": "numpy.array_equal = True；最大差 = 0.0",
+      "evidence": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      }
+    },
+    "A1": {
+      "item": "A1",
+      "name": "附加：被测函数来自 modified_source 的真实 ast 源码",
+      "passed": true,
+      "detail": "抽取自 C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step5a\\modified_source\\engines.py 第 204-243 行，1571 字节",
+      "evidence": {
+        "source": "def _apply_vibrato(self, f0, voicing, start_frame, fps):\r\n        \"\"\"Stage3 Step5-A：仅对有声音帧施加正弦颤音（带起音/尾音包络）。\r\n\r\n        f0_new(t) = f0(t) * 2 ** (A * env(t) * sin(2*pi*r*t) / 1200)\r\n        \"\"\"\r\n        if not getattr(self, \"vib_on\", True):\r\n            return f0\r\n        amp = float(getattr(self, \"vib_cents\", 15.0))\r\n        rate = float(getattr(self, \"vib_hz\", 5.5))\r\n        ramp_f = float(getattr(self, \"vib_ramp_sec\", 0.12)) * fps\r\n        n = int(f0.shape[0])\r\n        if n <= 1:\r\n            return f0\r\n        idx = np.arange(n, dtype=np.float64)\r\n        t = (start_frame + idx) / fps\r\n        voiced = np.asarray(voicing, dtype=np.float64) > 0.9\r\n        env = np.zeros(n, dtype=np.float64)\r\n        i = 0\r\n        while i < n:\r\n            if not voiced[i]:\r\n                i += 1\r\n                continue\r\n            j = i\r\n            while j + 1 < n and voiced[j + 1]:\r\n                j += 1\r\n            seg = j - i + 1\r\n            r = int(min(round(ramp_f), max(1, seg // 2)))\r\n            e = np.ones(seg, dtype=np.float64)\r\n            if r > 0:\r\n                rampv = 0.5 - 0.5 * np.cos(np.pi * (np.arange(r, dtype=np.float64) + 0.5) / r)\r\n                e[:r] = rampv\r\n                e[seg - r:] = rampv[::-1]\r\n            env[i:j + 1] = e\r\n            i = j + 1\r\n        cents = amp * env * np.sin(2.0 * np.pi * rate * t)\r\n        out = f0 * np.power(2.0, cents / 1200.0)\r\n        bad = (~np.isfinite(out)) | (out <= 0)\r\n        if bad.any():\r\n            out[bad] = f0[bad]\r\n        return out",
+        "lineno": [
+          204,
+          243
+        ]
+      }
+    },
+    "A2": {
+      "item": "A2",
+      "name": "附加：输出符合定义式 f0*2**(A*env*sin(2πrt)/1200)（A=15, r=5.5）",
+      "passed": true,
+      "detail": "用反解 env 重算的最大绝对偏差 = 5.68e-14 Hz；稳态 env 与 1 的最大偏差 = 0.000525；有声区 env 范围 = [0.0062, 1.0005]",
+      "evidence": {
+        "max_abs_dev_hz": 5.684341886080802e-14,
+        "steady_env_max_dev": 0.0005248431314883728,
+        "env_range_voiced": [
+          0.006153437806335249,
+          1.0005248431314884
+        ],
+        "env_head10": [
+          0.0062,
+          0.0545,
+          0.1464,
+          0.2729,
+          0.4218,
+          0.5782,
+          0.727,
+          0.8536,
+          0.9455,
+          0.9939,
+          1.0,
+          1.0
+        ],
+        "env_tail6": [
+          0.5782,
+          0.4218,
+          0.273,
+          0.1465,
+          0.0545,
+          0.0062
+        ],
+        "unvoiced_env_all_zero": true
+      }
+    }
+  },
+  "gate": {
+    "17_items_passed": true,
+    "vib_off_equivalence_passed": true,
+    "all_checks_passed": true,
+    "failed_items": [],
+    "static_validation_result": "PASS"
+  },
+  "extracted_source": {
+    "_apply_vibrato": {
+      "lineno": [
+        204,
+        243
+      ],
+      "bytes": 1571
+    },
+    "class_params": {
+      "vib_on": true,
+      "vib_hz": 5.5,
+      "vib_cents": 15.0,
+      "vib_ramp_sec": 0.12
+    }
+  },
+  "fixture": {
+    "n_frames": 65,
+    "cons": 5,
+    "ramp_frames": 10,
+    "hz": 392.0,
+    "fps": 86.1328125,
+    "start_frame": 0,
+    "voicing_spec": "[0.0]*5+[1.0]*60",
+    "class_params_from_ast": {
+      "vib_on": true,
+      "vib_hz": 5.5,
+      "vib_cents": 15.0,
+      "vib_ramp_sec": 0.12
+    },
+    "voiced_segments": [
+      [
+        5,
+        64
+      ]
+    ],
+    "steady_frames": 40
+  }
+}
