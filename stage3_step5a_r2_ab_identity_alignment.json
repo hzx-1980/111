@@ -34,9 +34,33 @@
     }
   },
   "step2_source": {
-    "dir": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step2\\render_once",
-    "exists": false,
-    "files": []
+    "attempted_path": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step2\\render_once",
+    "verified_path": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\stage3\\step2\\render_once\\s3s2_fixed_steps20_5notes.wav",
+    "existence_status": {
+      "attempted_path_exists": false,
+      "verified_path_exists": true,
+      "original_record_said_exists": false,
+      "original_record_files": [],
+      "conclusion": "原记录的查找路径不存在（原 JSON 自身也标了 exists=false）；实际文件位于 svs-research\\stage3\\step2\\render_once\\，即仓库根目录下的 stage3\\step2，而不是 experiments\\stage3_step2\\"
+    },
+    "file_identity": {
+      "filename": "s3s2_fixed_steps20_5notes.wav",
+      "size_bytes": 330796,
+      "sha256": "248f68198bc2935d4c90d65bd65822b18b4902ade13a3f3fa6736d5bde17afd0",
+      "n_samples": 165376,
+      "duration_s": 3.75002,
+      "sample_rate": 44100,
+      "bits_per_sample": 16,
+      "channels": 1,
+      "note": "n_samples / duration_s 取自 R2 报告 §5.2 的独立重算（330796 B / 165376 样本 / 3.75002 s）；sha256 / size_bytes 为本次同步时的实测值"
+    },
+    "verification_evidence": [
+      "os.path.isdir(attempted_path) == False",
+      "os.path.isfile(verified_path) == True，size 330796 B",
+      "verified 文件前 66560 样本 × 0.227895 与 stage3_step5a_r_A_baseline_2notes.wav 相关系数 = 0.99999999（R2 报告 §5.2）",
+      "完整说明见 stage3_step5a_r2_ab_identity_alignment_PATH_CORRECTION.md"
+    ],
+    "correction_note": "原字段 dir 改名为 attempted_path，取值未改、未删除；本次为**追加式**纠正，identity / alignment 各测量值一字未改"
   },
   "alignment": {
     "A_vs_B_sample_xcorr": {
