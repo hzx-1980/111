@@ -45,6 +45,7 @@
 | Stage 3-3 | 静态诊断（数据流 / 模型接口 / 逐音符结构 / dsdur 等） | 发现**条件输入造假**：`breathiness` 全 0、`voicing` 三档阶梯、`f0` 常数方波，而模型声明 `use_*_embed=true` | `stage3__step3__stage3_step3_diagnostic_report.md` |
 | Stage 3-4 | 零渲染验证（E0/E2/E3/E1） | E0/E2/E3 完成；**E1 因可用内存 1.47GB < 1.5GB 门槛，按规则跳过** | `stage3__step4__stage3_step4_zero_render_validation_report.md` |
 | Stage 3-5A | 单变量颤音实验（5.5Hz / ±15cents） | **代码正确、静态验证 17+2 项全过，但渲染超时（356.89s > 290s，完成 4/5 音符），无音频产出**；`src/engines.py` 已还原 | `stage3_step5a_vibrato_experiment_report.md` |
+| Stage 3-5A-R | 2 音符极短颤音复验 | **渲染成功**：1.5093 s、steps=20、48.96 s、峰值 −1.00 dBFS、DC 0、无削波；关闭浏览器后内存 2276 MB、负载降到 76% | `stage3_step5a_r_vibrato_short_render_report.md` |
 
 ---
 
@@ -137,6 +138,13 @@ win / fft          = 2048 / 2048
 **冻结项**：Stage3-2 的交叉淡化代码不再修改（证据显示方向错误）。
 
 ---
+
+
+### 可试听音频（新增）
+
+- `stage3_step5a_r_A_baseline_2notes.wav` —— 基线，**无颤音**（取 Step2 steps=20 渲染的前 1.5093 s）
+- `stage3_step5a_r_B_vibrato_2notes.wav` —— 实验，**有 5.5Hz/±15cents 颤音**
+- 两者已统一到同一 RMS（−19.17 dBFS），**唯一差别是颤音**
 
 ## 7. 重要文件索引
 

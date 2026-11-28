@@ -1,0 +1,123 @@
+{
+  "script": "ast_assert.py",
+  "purpose": "re-verify decorator attribution of the reused v2 patch (v1 lesson)",
+  "orig_sha256": "072839f2db4f6ee7002337e058a3d42f255b5d550f6276b2cf4cb79dbe5f8f84",
+  "modified_sha256": "91041ceeb6415701c084babc6b05615cb1b3ba0bc6d81ee480f6846f8b448067",
+  "owner_class": "DiffSingerEngine",
+  "checks": {
+    "S0": {
+      "name": "src/engines.py 仍为已知原始 SHA",
+      "passed": true,
+      "detail": "072839f2db4f6ee7002337e058a3d42f255b5d550f6276b2cf4cb79dbe5f8f84"
+    },
+    "S1": {
+      "name": "modified_source/engines.py 仍为已验证 v2 SHA",
+      "passed": true,
+      "detail": "91041ceeb6415701c084babc6b05615cb1b3ba0bc6d81ee480f6846f8b448067"
+    },
+    "S2": {
+      "name": "能找到 _apply_vibrato 所属类",
+      "passed": true,
+      "detail": "DiffSingerEngine"
+    },
+    "A1": {
+      "name": "_alloc 必须有 @staticmethod",
+      "passed": true,
+      "detail": {
+        "method": "DiffSingerEngine._alloc",
+        "decorators": [
+          "staticmethod"
+        ],
+        "lineno": 247
+      }
+    },
+    "A2": {
+      "name": "_apply_vibrato 必须没有任何装饰器",
+      "passed": true,
+      "detail": {
+        "method": "DiffSingerEngine._apply_vibrato",
+        "decorators": [],
+        "lineno": 204
+      }
+    },
+    "A3": {
+      "name": "_apply_vibrato 参数为 (self, f0, voicing, start_frame, fps)",
+      "passed": true,
+      "detail": [
+        "self",
+        "f0",
+        "voicing",
+        "start_frame",
+        "fps"
+      ]
+    },
+    "A4": {
+      "name": "类级颤音参数 vib_on/vib_hz/vib_cents/vib_ramp_sec 值正确",
+      "passed": true,
+      "detail": {
+        "vib_on": true,
+        "vib_hz": 5.5,
+        "vib_cents": 15.0,
+        "vib_ramp_sec": 0.12
+      }
+    },
+    "A5": {
+      "name": "_apply_vibrato 调用点位于类方法内（render）",
+      "passed": true,
+      "detail": [
+        {
+          "class": "DiffSingerEngine",
+          "func": "render",
+          "lineno": 373
+        }
+      ]
+    },
+    "A6": {
+      "name": "原有 @staticmethod 集合无漂移（无丢失、无新增）",
+      "passed": true,
+      "detail": {
+        "orig_static_methods": 1,
+        "mod_static_methods": 1,
+        "drift": []
+      }
+    },
+    "A7": {
+      "name": "modified_source 可 compile()",
+      "passed": true,
+      "detail": "ok"
+    },
+    "A8": {
+      "name": "未新增 import（与原始相同 import 集合）",
+      "passed": true,
+      "detail": {
+        "orig": [
+          "json",
+          "numpy",
+          "onnxruntime",
+          "os",
+          "phonemize",
+          "shutil",
+          "sys",
+          "time",
+          "traceback",
+          "wave"
+        ],
+        "modified": [
+          "json",
+          "numpy",
+          "onnxruntime",
+          "os",
+          "phonemize",
+          "shutil",
+          "sys",
+          "time",
+          "traceback",
+          "wave"
+        ]
+      }
+    }
+  },
+  "failed_checks": [],
+  "ast_assert_result": "PASS",
+  "simulated_by_runner": true
+}

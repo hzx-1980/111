@@ -1,0 +1,215 @@
+{
+  "script": "static_validate_2notes.py",
+  "rev": 4,
+  "rev_notes": [
+    "f 改用类属性生产路径",
+    "g 真正调用 plan()"
+  ],
+  "modified_sha256": "91041ceeb6415701c084babc6b05615cb1b3ba0bc6d81ee480f6846f8b448067",
+  "vib_params_from_ast": {
+    "vib_on": true,
+    "vib_hz": 5.5,
+    "vib_cents": 15.0,
+    "vib_ramp_sec": 0.12
+  },
+  "fixture": {
+    "fps": 86.1328125,
+    "hz": 392.0,
+    "cons": 5,
+    "n_frames": 65,
+    "start_frame": 0,
+    "voicing_spec": "[0.0]*5+[1.0]*60"
+  },
+  "checks": {
+    "S0": {
+      "name": "modified_source SHA = v2",
+      "passed": true,
+      "detail": "91041ceeb6415701c084babc6b05615cb1b3ba0bc6d81ee480f6846f8b448067"
+    },
+    "a": {
+      "name": "只改 f0（入参/返回仅涉及 f0）",
+      "passed": true,
+      "detail": {
+        "args": [
+          "self",
+          "f0",
+          "voicing",
+          "start_frame",
+          "fps"
+        ],
+        "input_unchanged": true,
+        "note": "voicing 仅作为掩码读取，不被写回"
+      }
+    },
+    "b": {
+      "name": "只在有声区（voicing<=0.9 帧 cents 严格为 0）",
+      "passed": true,
+      "detail": {
+        "unvoiced_frames": 5,
+        "unvoiced_cents_max_abs": 0.0,
+        "unvoiced_bitwise_equal": true,
+        "voiced_frames": 60
+      }
+    },
+    "c": {
+      "name": "幅度 ±15 cents（稳态段 |cents|max，容差 ±1）",
+      "passed": true,
+      "detail": {
+        "vib_cents_param": 15.0,
+        "steady_abs_cents_max": 14.99467644992155,
+        "steady_abs_cents_min": 0.11113015204538143,
+        "ramp_frames": 10,
+        "dev_cents": 0.005323550078449202
+      }
+    },
+    "d": {
+      "name": "频率 5.5 Hz（稳态段 FFT 峰值，容差 ±0.5）",
+      "passed": true,
+      "detail": {
+        "vib_hz_param": 5.5,
+        "fft_peak_hz": 5.570183230217511,
+        "steady_frames": 40,
+        "dev_hz": 0.07018323021751094
+      }
+    },
+    "e": {
+      "name": "无 NaN/Inf/非正 F0",
+      "passed": true,
+      "detail": {
+        "nan": 0,
+        "inf": 0,
+        "nonpositive": 0,
+        "f0_min": 388.6194452895276,
+        "f0_max": 395.40823350130125
+      }
+    },
+    "f": {
+      "name": "vib_on=False 与输入逐元素相等（生产路径：类属性）",
+      "passed": true,
+      "detail": {
+        "class_attr_vib_on": false,
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0,
+        "returns_same_object": true
+      }
+    },
+    "fx": {
+      "name": "_alloc 仍是 @staticmethod（v1 崩点）",
+      "passed": true,
+      "detail": {
+        "decorators_ok": true
+      }
+    },
+    "g": {
+      "name": "2 音符 song 能被 plan() 正常解析（只调 plan，未跑模型）",
+      "passed": true,
+      "detail": {
+        "plan": {
+          "plan": {
+            "notes": [
+              {
+                "tokens": [
+                  29,
+                  86
+                ],
+                "phonemes": [
+                  "zh/m",
+                  "zh/ian"
+                ],
+                "ntok": 2,
+                "durations": [
+                  5,
+                  60
+                ],
+                "f0": [
+                  391.99543598174927,
+                  391.99543598174927
+                ],
+                "voicing": [
+                  0.55,
+                  1.0
+                ],
+                "breathiness": [
+                  0.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.0,
+                  1.0
+                ],
+                "gender": [
+                  0.0,
+                  0.0
+                ],
+                "consFrames": 5,
+                "vowelFrames": 60,
+                "frames": 65,
+                "t0": 0.0,
+                "dur": 0.75,
+                "midi": 67,
+                "lyric": "面",
+                "index": 0,
+                "pinyin": "mian"
+              },
+              {
+                "tokens": [
+                  66,
+                  10
+                ],
+                "phonemes": [
+                  "zh/b",
+                  "zh/ao"
+                ],
+                "ntok": 2,
+                "durations": [
+                  5,
+                  60
+                ],
+                "f0": [
+                  329.6275569128699,
+                  329.6275569128699
+                ],
+                "voicing": [
+                  0.0,
+                  1.0
+                ],
+                "breathiness": [
+                  0.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.0,
+                  1.0
+                ],
+                "gender": [
+                  0.0,
+                  0.0
+                ],
+                "consFrames": 5,
+                "vowelFrames": 60,
+                "frames": 65,
+                "t0": 0.75,
+                "dur": 0.75,
+                "midi": 64,
+                "lyric": "包",
+                "index": 1,
+                "pinyin": "bao"
+              }
+            ],
+            "missing": [],
+            "fps": 86.1328125,
+            "totalFrames": 130,
+            "durationSec": 1.509,
+            "estAcousticSec": 26.4,
+            "estVocoderSec": 9.2
+          },
+          "engines_file": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\src\\engines.py"
+        },
+        "error": null,
+        "note": "plan() 只做音素化与帧预算；不加载声学/声码器 ONNX"
+      }
+    }
+  },
+  "failed_checks": [],
+  "static_validation_result": "PASS"
+}

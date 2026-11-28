@@ -1,0 +1,192 @@
+{
+  "stage": "stage3_step5a_r",
+  "startedAt": "2026-11-28 14:12:04",
+  "steps": 20,
+  "hardCapSec": 120.0,
+  "mem": [
+    {
+      "t": 0.0,
+      "loadPct": 72,
+      "availMB": 2276
+    },
+    {
+      "t": 10.7,
+      "loadPct": 76,
+      "availMB": 1905
+    },
+    {
+      "t": 59.6,
+      "loadPct": 76,
+      "availMB": 1919
+    }
+  ],
+  "song": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step5a_r\\validation\\song_2notes.json",
+  "renderCount": 1,
+  "retries": 0,
+  "engineModule": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\src\\engines.py",
+  "vib": {
+    "vib_on": true,
+    "vib_hz": 5.5,
+    "vib_cents": 15.0,
+    "vib_ramp_sec": 0.12
+  },
+  "notes": 2,
+  "wav": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step5a_r\\renders\\stage3_step5a_r_vibrato_2notes_steps20.wav",
+  "loadSec": 9.97,
+  "renderSec": 48.96,
+  "ok": true,
+  "error": null,
+  "report": {
+    "engine": "diffsinger-onnx",
+    "steps": 20,
+    "depth": 0.6,
+    "layout": "per-note (T==F)",
+    "frames": 130,
+    "audioSec": 1.509,
+    "timeline": {
+      "fps": 86.1328,
+      "hop": 512,
+      "sampleRate": 44100,
+      "endSec": 1.5,
+      "totalFramesBefore": 131,
+      "melFrames": 130,
+      "f0Frames": 130,
+      "framesFromEndSec_round": 129,
+      "framesFromEndSec_ceil": 130,
+      "vocoderSamples": 66560,
+      "melFramesTimesHop": 66560,
+      "wavSamples": 66560,
+      "vocoderMinusMelHop": 0
+    },
+    "acousticSec": 35.43,
+    "vocoderSec": 11.2,
+    "totalSec": 46.63,
+    "realTimeFactor": 30.89,
+    "notes": [
+      {
+        "note": 1,
+        "lyric": "面",
+        "midi": 67,
+        "t0": 0.0,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "keepFull": 65,
+        "startFrame": 0,
+        "startFrameCeil": 0,
+        "endFrame": 65,
+        "prevEndFrameSlot": null,
+        "slotGapFrames": null,
+        "xfFrames": 0,
+        "acousticSec": 16.83
+      },
+      {
+        "note": 2,
+        "lyric": "包",
+        "midi": 64,
+        "t0": 0.75,
+        "melFrames": 65,
+        "slotFrames": 65,
+        "keepFull": 65,
+        "startFrame": 65,
+        "startFrameCeil": 65,
+        "endFrame": 130,
+        "prevEndFrameSlot": 65,
+        "slotGapFrames": 0,
+        "xfFrames": 0,
+        "acousticSec": 17.27
+      }
+    ],
+    "plan": {
+      "missing": [],
+      "fps": 86.1328125,
+      "totalFrames": 130,
+      "durationSec": 1.509,
+      "estAcousticSec": 26.4,
+      "estVocoderSec": 9.2
+    },
+    "crossfade": {
+      "enabled": true,
+      "xfFramesTarget": 1,
+      "xfMsTarget": 15.0,
+      "applied": [],
+      "appliedCount": 0,
+      "hardJointCount": 1
+    },
+    "peakPreNorm": 0.999775767326355,
+    "level": {
+      "dcRemoved": -0.023338694125413895,
+      "peakDcRemoved": 1.0231144428253174,
+      "ceiling": 0.8912509381337456,
+      "gain": 0.8711155867104833,
+      "rescaled": true,
+      "gainDb": -1.198
+    }
+  },
+  "noteTimings": [
+    {
+      "note": 1,
+      "lyric": "面",
+      "midi": 67,
+      "t0": 0.0,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "keepFull": 65,
+      "startFrame": 0,
+      "startFrameCeil": 0,
+      "endFrame": 65,
+      "prevEndFrameSlot": null,
+      "slotGapFrames": null,
+      "xfFrames": 0,
+      "acousticSec": 16.83,
+      "t": 31.1,
+      "loadPct": 77,
+      "availMB": 1863
+    },
+    {
+      "note": 2,
+      "lyric": "包",
+      "midi": 64,
+      "t0": 0.75,
+      "melFrames": 65,
+      "slotFrames": 65,
+      "keepFull": 65,
+      "startFrame": 65,
+      "startFrameCeil": 65,
+      "endFrame": 130,
+      "prevEndFrameSlot": 65,
+      "slotGapFrames": 0,
+      "xfFrames": 0,
+      "acousticSec": 17.27,
+      "t": 48.4,
+      "loadPct": 76,
+      "availMB": 1898
+    }
+  ],
+  "finishedAt": "2026-11-28 14:13:03",
+  "measures": {
+    "path": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step5a_r\\renders\\stage3_step5a_r_vibrato_2notes_steps20.wav",
+    "exists": true,
+    "sizeBytes": 133164,
+    "sha256": "afb610dfa9364785d97b04933fd5d22102a41ee5a04fc70bf963b894eb901eb0",
+    "channels": 1,
+    "sampleWidthBytes": 2,
+    "sampleRate": 44100,
+    "frameCount": 66560,
+    "durationSec": 1.509297,
+    "empty": false,
+    "allZero": false,
+    "peak": 0.8912353515625,
+    "peakDbFS": -1.000151903819357,
+    "rms": 0.48195361825127053,
+    "rmsDbFS": -6.3398950985744555,
+    "dc": 1.8339890700120193e-09,
+    "nan": 0,
+    "inf": 0,
+    "maxAbsInt": 29204,
+    "nearClip_thresh": 0.999,
+    "nearClip_count": 0,
+    "fullScale_count": 0,
+    "silenceRatio": 0.0002403846153846154,
+    "expectedDurationSec_est": 1.5
+  }
+}
