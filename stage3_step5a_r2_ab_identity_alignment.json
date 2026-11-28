@@ -1,0 +1,84 @@
+{
+  "identity": {
+    "B_raw_vs_B_experiment": {
+      "gain": 0.22820434274680446,
+      "gainDb": -12.8335219036122,
+      "resid_rms": 1.215592817549406e-05,
+      "resid_rel": 0.00011052460533830627,
+      "exact_equal": false,
+      "max_abs_sample_diff": 22539
+    },
+    "B_raw_vs_B_comfort": {
+      "gain": 0.22820434274680446,
+      "gainDb": -12.8335219036122,
+      "resid_rms": 1.215592817549406e-05,
+      "resid_rel": 0.00011052460533830627,
+      "exact_equal": false,
+      "max_abs_sample_diff": 22539
+    },
+    "A_baseline_vs_B_experiment": {
+      "gain": 0.13455192265444488,
+      "gainDb": -17.422201841728025,
+      "resid_rms": 0.10898377414478311,
+      "resid_rel": 0.9909065315073476,
+      "exact_equal": false,
+      "max_abs_sample_diff": 13059
+    },
+    "B_experiment_vs_B_comfort": {
+      "gain": 1.0,
+      "gainDb": 0.0,
+      "resid_rms": 0.0,
+      "resid_rel": 0.0,
+      "exact_equal": true,
+      "max_abs_sample_diff": 0
+    }
+  },
+  "step2_source": {
+    "dir": "C:\\Users\\730\\.dsh\\dsh_orb\\svs-research\\experiments\\stage3_step2\\render_once",
+    "exists": false,
+    "files": []
+  },
+  "alignment": {
+    "A_vs_B_sample_xcorr": {
+      "best_lag": -791,
+      "norm_peak": 0.23834370483521553,
+      "top5": [
+        [
+          -791,
+          0.23834
+        ],
+        [
+          -790,
+          0.23592
+        ],
+        [
+          -792,
+          0.23562
+        ],
+        [
+          -789,
+          0.22878
+        ],
+        [
+          -1462,
+          0.2279
+        ]
+      ],
+      "lag0_norm": 0.13456686902059692
+    },
+    "envelope_corr_20ms": 0.7985244686536387,
+    "envelope_max_abs_diff_db": 5.500966602479787,
+    "envelope_mean_abs_diff_db": 1.0004731640113658,
+    "envelope_best_lag_frames_20ms": 0,
+    "envelope_best_lag_ms": 0.0,
+    "envelope_best_corr": 0.7985244686536387,
+    "A_baseline_onset_sample": 0,
+    "B_experiment_onset_sample": 0,
+    "B_raw_onset_sample": 0,
+    "waveform_residual": {
+      "corr": 0.13456686902059675,
+      "resid_rel_rms": 1.3156356643720926,
+      "note": "周期波形对极小相位差极敏感；此值不得等同于音质差异"
+    }
+  }
+}

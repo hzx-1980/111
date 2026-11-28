@@ -45,7 +45,8 @@
 | Stage 3-3 | 静态诊断（数据流 / 模型接口 / 逐音符结构 / dsdur 等） | 发现**条件输入造假**：`breathiness` 全 0、`voicing` 三档阶梯、`f0` 常数方波，而模型声明 `use_*_embed=true` | `stage3__step3__stage3_step3_diagnostic_report.md` |
 | Stage 3-4 | 零渲染验证（E0/E2/E3/E1） | E0/E2/E3 完成；**E1 因可用内存 1.47GB < 1.5GB 门槛，按规则跳过** | `stage3__step4__stage3_step4_zero_render_validation_report.md` |
 | Stage 3-5A | 单变量颤音实验（5.5Hz / ±15cents） | **代码正确、静态验证 17+2 项全过，但渲染超时（356.89s > 290s，完成 4/5 音符），无音频产出**；`src/engines.py` 已还原 | `stage3_step5a_vibrato_experiment_report.md` |
-| Stage 3-5A-R | 2 音符极短颤音复验 | **渲染成功**：1.5093 s、steps=20、48.96 s、峰值 −1.00 dBFS、DC 0、无削波；关闭浏览器后内存 2276 MB、负载降到 76% | `stage3_step5a_r_vibrato_short_render_report.md` |
+| Stage 3-5A-R | 2 音符极短颤音复验 | **渲染成功**：1.5093 s、steps=20、48.96 s、峰值 −1.00 dBFS、DC 0、无削波；关闭浏览器后内存 2276 MB、负载降到 76% （⚠️ **RAM 1479–1514 MB < 2 GB 门槛，经主会话授权执行**；用户试听：**「没啥改变」**） | `stage3_step5a_r_vibrato_short_render_report.md` |
+| Stage 3-5A-R2 | 颤音输出离线核验（零渲染） | **输入 F0 确有 14.995 cents 颤音**（与公式 0 偏差）；**输出 WAV 检出 5.50 Hz 周期但幅度衰减到 10.2/12.7 cents（保留 68%/85%）**；A/B 身份与等响度已用原始文件重算确认 | `stage3_step5a_r2_offline_verification_report.md` |
 
 ---
 
@@ -62,6 +63,7 @@
 7. **音素 ID 表与声线库同源**（项目直接读声线库的 `phonemes.json`），149 条目 / 120 唯一 ID / **29 个跨语言共用 ID（设计如此，非错误）**。特殊音素齐全：AP=1、EP=2、GS=3、SP=4。
 8. **f0 曲线上无任何零值段**（音符首尾相接，无间隙）。
 9. **电平修复数据**：修复前 Peak −0.01 dBFS / RMS −5.40 dBFS / DC −0.014174 / 近削波 7905 样本 → 修复后 Peak −1.00 dBFS / RMS −6.72 dBFS / DC ≈0 / 近削波 0。
+11. **颤音已在输出中检出但被削弱**：输入 15.0 cents → 输出 10.2/12.7 cents（保留 68%/85%），衰减主要机制未验证。
 10. **声学模型原始输出峰值 ≈1.013（>1.0）**，这是旧代码做「整体归一」的直接原因。
 
 ### B 类 · 高可信推测（多项证据，但未实际验证）
@@ -144,7 +146,10 @@ win / fft          = 2048 / 2048
 
 - `stage3_step5a_r_A_baseline_2notes.wav` —— 基线，**无颤音**（取 Step2 steps=20 渲染的前 1.5093 s）
 - `stage3_step5a_r_B_vibrato_2notes.wav` —— 实验，**有 5.5Hz/±15cents 颤音**
-- 两者已统一到同一 RMS（−19.17 dBFS），**唯一差别是颤音**
+- 两者均由纯线性增益归一到 RMS −19.17 dBFS（无 EQ/压缩/限幅/高通）
+- ⚠️ **重要限制**：**A 来自前一个渲染批次**（Stage3 Step2，不同时间），**B 来自 Step5-A-R 本轮渲染**。二者虽同 steps=20、同 song、同源码，但**不是同一次运行的输出**，存在批次间差异。**不能声称"除颤音外完全一致"。**
+- 已核验（R2）：B = 原始渲染 ×0.228204（残差 1.1e−4）；A = Step2 前 66560 样本 ×0.227895（相关 0.99999999）；等响度差 0.00001 dB；两者均 66560 样本
+- 原始渲染（未归一化，−6.34 dBFS）：`stage3_step5a_r_ORIGINAL_render_-6.34dBFS.wav`
 
 ## 7. 重要文件索引
 

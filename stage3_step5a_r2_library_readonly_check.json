@@ -1,0 +1,114 @@
+{
+  "pages": {
+    "AI_CONTEXT.md": {
+      "url": "https://hzx-1980.github.io/111/AI_CONTEXT.md",
+      "status": 200,
+      "bytes": 11161,
+      "sha256": "37617bf4c037657de0a977f1d0b4923b355ca3377e1f049a7bf103a7d035abc1"
+    },
+    "index.html": {
+      "url": "https://hzx-1980.github.io/111/index.html",
+      "status": 200,
+      "bytes": 12913,
+      "sha256": "507ea554d0bf22955e143910c5e58b17c7028b2dc0e42dca4d2d382dc1bae642"
+    },
+    "timeline.md": {
+      "url": "https://hzx-1980.github.io/111/timeline.md",
+      "status": 200,
+      "bytes": 2941,
+      "sha256": "a14f177843feae49099d61ec2f4d3463a4589def8c1cf9b40446712d89eaa75f"
+    },
+    "README.md": {
+      "url": "https://hzx-1980.github.io/111/README.md",
+      "status": 200,
+      "bytes": 1287,
+      "sha256": "0e682a9d1e40cbfddfece940b8fe6636192e87fa9c16630298c3ec57a9e3a864"
+    },
+    "manifest.json": {
+      "url": "https://hzx-1980.github.io/111/manifest.json",
+      "status": 200,
+      "bytes": 23765,
+      "sha256": "18459dc4523d99ce6c086aac1503d70006430892d477c1a4810783215752d659"
+    },
+    "stage3_step5a_r_vibrato_short_render_report.md": {
+      "url": "https://hzx-1980.github.io/111/stage3_step5a_r_vibrato_short_render_report.md",
+      "status": 200,
+      "bytes": 20860,
+      "sha256": "02ee14238fae3a550a17fcdf76f5303bfc92c882003d154ee9efe11b8eea7858"
+    }
+  },
+  "presence_checks": {
+    "AI_CONTEXT.md": {
+      "Step5-A-R": false,
+      "5A-R": true,
+      "48.96": true,
+      "1.5093": true,
+      "回滚": false,
+      "还原": true,
+      "没啥改变": false,
+      "2GB": true,
+      "阶梯": true,
+      "门槛": true
+    },
+    "timeline.md": {
+      "Step5-A-R": false,
+      "5A-R": false,
+      "Step5-A": false,
+      "Step5": false
+    },
+    "index.html": {
+      "二进制未上传": true,
+      "未上传": true,
+      "A_基线": false,
+      "B_实验": false,
+      "颤音": true
+    },
+    "manifest.json": {
+      "48.96": false,
+      "1.5093": false,
+      "5-A-R": true,
+      "5A-R": false,
+      "sha256": false
+    },
+    "report.md": {
+      "没啥改变": true,
+      "高音": false,
+      "好听": false,
+      "48.96": true,
+      "2GB": false,
+      "A_基线": false,
+      "B_实验": false
+    }
+  },
+  "context_lines": {
+    "AI_CONTEXT.md": {
+      "A_基线": [],
+      "B_实验": [],
+      "15 cents": [
+        "| P1 | **只给 f0 加 5.5 Hz / ±15 cents 颤音**，其余不动 | 验证颤音是否改善「不自然」 | 1 次渲染，约 2–5 分钟 |"
+      ],
+      "5.5": [
+        "| Stage 3-5A | 单变量颤音实验（5.5Hz / ±15cents） | **代码正确、静态验证 17+2 项全过，但渲染超时（356.89s > 290s，完成 4/5 音符），无音频产出**；`src/engines.py` 已还原 | `stage3_step5a_vibrato_experiment_report.md` |",
+        "| P1 | **只给 f0 加 5.5 Hz / ±15 cents 颤音**，其余不动 | 验证颤音是否改善「不自然」 | 1 次渲染，约 2–5 分钟 |",
+        "- `stage3_step5a_r_B_vibrato_2notes.wav` —— 实验，**有 5.5Hz/±15cents 颤音**"
+      ]
+    },
+    "index.html": {
+      "二进制未上传": [
+        "<div class=\"foot\">只读静态站点，无 JavaScript、无登录、无追踪。原始项目文件未被修改，此处为副本。音频为二进制未上传。</div>"
+      ],
+      "未上传": [
+        "<div class=\"foot\">只读静态站点，无 JavaScript、无登录、无追踪。原始项目文件未被修改，此处为副本。音频为二进制未上传。</div>"
+      ]
+    },
+    "stage3_step5a_r_vibrato_short_render_report.md": {
+      "A_基线": [],
+      "B_实验": [],
+      "没啥改变": [
+        "| 是否改善 | **「没啥改变」** |",
+        "2. 因此「没啥改变」**不能**直接推出\"颤音对音质无用\"，只能推出\"**这个幅度 + 这个时长**下用户未察觉差异\"。"
+      ],
+      "2GB": []
+    }
+  }
+}
